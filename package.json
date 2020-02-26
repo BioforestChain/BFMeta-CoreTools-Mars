@@ -1,0 +1,40 @@
+{
+    "name": "@bfchain/genesisBlock",
+    "version": "1.0.0",
+    "description": "BFChain genesisBlock",
+    "main": "./build/cjs/index.js",
+    "types": "build/cjs/index.d.ts",
+    "dependencies": {
+        "@bfchain/core": "^5.4.5",
+        "@bfchain/protobuf": "^4.0.3",
+        "@bfchain/secret": "^2.0.5",
+        "@bfchain/util": "^4.2.20"
+    },
+    "devDependencies": {
+        "@bfchain/devkit": "^0.7.20",
+        "@types/node": "^12.12.28"
+    },
+    "scripts": {
+        "clear:build": "bdk-clear -p build",
+        "clear:secret": "bdk-clear -p secret",
+        "clear": "npm run clear:build && npm run clear:secret",
+        "dev": "bdk-tsc --build -w",
+        "dev:esm": "bdk-tsc --build tsconfig.esm.json -w",
+        "dev:all": "bdk-tsc --build tsconfig.all.json -w",
+        "publ": "npm run rebuild & npm publ",
+        "build": "bdk-tsc --build tsconfig.all.json",
+        "build:cjs": "bdk-tsc --build",
+        "build:esm": "bdk-tsc --build tsconfig.esm.json",
+        "rebuild": "npm run clear & npm run build",
+        "generate": "node build/cjs/scripts/generateBlock.js"
+    },
+    "repository": {
+        "type": "git",
+        "url": "ssh://xmn-tfs-isn01:22/tfs/DefaultCollection/BFChain/_git/BFChain-i18n"
+    },
+    "author": "BFChain Team",
+    "license": "ISC",
+    "files": [
+        "build/**/*"
+    ]
+}

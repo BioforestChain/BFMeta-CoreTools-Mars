@@ -1,0 +1,10 @@
+{
+    "extends": "../tsconfig-base",
+    "compilerOptions": {
+        "target": "esnext",
+        "rootDir": "./",
+        "outDir": "../build/test"
+    },
+    "files": ["test.ts"],
+    "references": [{ "path": "../src" }]
+}

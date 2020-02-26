@@ -1,0 +1,46 @@
+import * as fs from "fs";
+import * as path from "path";
+import { BNID_TYPE } from "@bfchain/core";
+const defaultPath = path.resolve(__dirname, "./genesisBlock");
+
+export class BFChainGenesisBlock {
+    private netType = "mainnet";
+    private chainName = "bfchain";
+    private chainAssetType = "bft";
+    private blockPerRound = 57;
+    private forgeInterval = 128;
+
+    constructor(options?: BFChainGenesisBlock.ConfigOptions) {
+        if (options) {
+            const { bnidType, chainName, chainAssetType, forgeInterval, blockPerRound } = options;
+            bnidType && bnidType === BNID_TYPE.TESTNET && (this.netType = "testnet");
+            chainName && (this.chainName = chainName.toLowerCase());
+            chainAssetType && (this.chainAssetType = chainAssetType.toLowerCase());
+            forgeInterval && (this.forgeInterval = Number(forgeInterval));
+            blockPerRound && (this.blockPerRound = Number(blockPerRound));
+        }
+    }
+
+    getGenesisBlock() {
+        const { netType, chainName, chainAssetType, forgeInterval, blockPerRound } = this;
+        const genesisBlockName = `${chainAssetType}-genesisBlock-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
+        const genesisBlockPath = `${defaultPath}/${genesisBlockName}`;
+
+        if (!fs.existsSync(genesisBlockPath)) {
+            throw new Error(`Genesis block not exists, ${genesisBlockName}`);
+        }
+
+        const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON> = require(genesisBlockPath);
+
+        if (!genesisBlock) {
+            throw new Error(`Failed to get genesisBlock, ${genesisBlockName}`);
+        }
+
+        const blockChainName = genesisBlock.remark.chainName.toLowerCase();
+        if (blockChainName !== chainName) {
+            throw new Error(`GenesisBlock chainName not match, expected ${chainName}, actually ${blockChainName}`);
+        }
+
+        return genesisBlock;
+    }
+}
