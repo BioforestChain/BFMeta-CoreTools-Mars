@@ -6,8 +6,8 @@ export const testnet: BFChainCore.GenesisBlockRemarkJSON = {
     assetType: "BFT",
     magic: "5F720C81E82CFC99",
     bnid: "c",
-    // beginEpochTime: 1546272000000,
-    beginEpochTime: new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
+    // beginEpochTime: new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
+    beginEpochTime: new Date(new Date("2020-01-01").setHours(0, 0, 0, 0)).getTime(),
     genesisNodeAddress: "bnqkl.bfchain",
     generateTotalAmount: "244645364561314071",
     minTransactionFeePerByte: {

@@ -329,10 +329,6 @@ class MyGenesisBlock extends TransactionBase {
                 await this.getUsernameTransaction(delegate, bfchainCore),
                 await this.getDelegateTransaction(delegate, bfchainCore),
                 await this.getAcceptVoteTransaction(delegate, bfchainCore),
-                // getSetLnsRecordValueTransaction(delegate, {
-                //     recordType: RECORD_TYPE.IPV4,
-                //     recordValue: ips[index],
-                // }),
             ];
             const totalFee = trsList.reduce((acc_fee, trs) => (BigInt(acc_fee) + BigInt(trs.fee)).toString(), "0");
             if (totalFee !== "0") {
@@ -425,6 +421,20 @@ class MyGenesisBlock extends TransactionBase {
         );
         statisticsInfo.unref("generateGenesisBlock");
         return { genesisBlock: this.genesisBlock, allAccount: this.allAccount };
+    }
+
+    getGenesisBlock() {
+        if (!this.genesisBlock) {
+            throw new Error("Please generate genesisBlock as first");
+        }
+        return this.genesisBlock.toJSON();
+    }
+
+    getAllAccount() {
+        if (!this.genesisBlock) {
+            throw new Error("Please generate genesisBlock as first");
+        }
+        return this.allAccount;
     }
 
     saveGenesisBlock(fileRootPath: string) {

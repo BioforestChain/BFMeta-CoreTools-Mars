@@ -41,6 +41,17 @@ export class BFChainGenesisBlock {
             throw new Error(`GenesisBlock chainName not match, expected ${chainName}, actually ${blockChainName}`);
         }
 
-        return genesisBlock;
+        const licenseName = `${chainAssetType}-license-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
+        const licensePath = `${defaultPath}/${licenseName}`;
+
+        if (fs.existsSync(licensePath)) {
+            const license: BFChainLicense.LicenseJSON = require(licensePath);
+            return {
+                license,
+                genesisBlock,
+            };
+        }
+
+        return { genesisBlock };
     }
 }

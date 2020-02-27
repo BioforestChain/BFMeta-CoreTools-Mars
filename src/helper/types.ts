@@ -19,6 +19,25 @@ declare namespace BFChainGenesisBlock {
         secretLanguage?: LANGUAGE_TYPE;
     };
 
+    type LicenseConfigOptions = {
+        companyName?: string;
+        creditNum?: string;
+        companyLocation?: string;
+        licenseExpiredHeight?: number;
+        maxPeerNum?: number;
+        maxTPS?: number;
+        transactionRange?: import("@bfchain/core").TRANSACTION_TYPES_BASE[];
+        licenseSecret: string;
+    };
+
+    type BlockInfoModel = {
+        magic: string;
+        assetType: string;
+        blockPerRound: number;
+        forgeInterval: number;
+        signature: string;
+    };
+
     type ConfigOptions = {
         bnidType?: BNID_TYPE;
         chainName?: string;

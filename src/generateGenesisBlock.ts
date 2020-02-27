@@ -1,8 +1,8 @@
 import * as fs from "fs";
 import * as path from "path";
-import { baseHelper, testnet, mainnet, subTestnet, subMainnet, CHAIN_TYPE } from "./helper";
-import { BFChainSecret, LANGUAGE_TYPE } from "@bfchain/secret";
 import { myGenesisBlock } from "./transaction";
+import { baseHelper, testnet, mainnet, subTestnet, subMainnet, CHAIN_TYPE, LicenseHelper } from "./helper";
+import { BFChainSecret, LANGUAGE_TYPE } from "@bfchain/secret";
 import { BNID_TYPE, BFChainCore, _0 } from "@bfchain/core";
 const config = baseHelper.getConfig();
 
@@ -89,7 +89,11 @@ export class GenerateGenesisBlock {
         return this._bfchainSecret;
     }
 
-    async generateGenesisBlock() {
+    /**
+     * 生成创世块
+     *
+     */
+    async generateGenesisBlock(license = true, licenseSecret = "123") {
         const { genesisSecret, delegatesSecret, secretLanguage, baseData, bfchainCore } = this;
         await myGenesisBlock.generateGenesisBlock(
             {
@@ -105,5 +109,31 @@ export class GenerateGenesisBlock {
         console.log(`写入创世块完成, ${genesisBlockPath}`);
         myGenesisBlock.saveAllAccounts(secretPath);
         console.log(`写入私钥信息完成, ${secretPath}`);
+        if (license) {
+            this.createLicense({ licenseSecret });
+        }
+    }
+
+    /**
+     * 生成创世块运行许可证
+     *
+     * @param licenseOptions
+     */
+    createLicense(licenseOptions: BFChainGenesisBlock.LicenseConfigOptions) {
+        const genesisBlock = myGenesisBlock.getGenesisBlock();
+        const remark = genesisBlock.remark;
+        const licenseHelper = new LicenseHelper(
+            licenseOptions,
+            {
+                magic: remark.magic,
+                assetType: remark.assetType.toLowerCase(),
+                blockPerRound: remark.blockPerRound,
+                forgeInterval: remark.forgeInterval,
+                signature: genesisBlock.signature,
+            },
+            this.netType
+        );
+
+        licenseHelper.createLicense();
     }
 }

@@ -3,15 +3,15 @@ import { BNID_TYPE } from "@bfchain/core";
 import { LANGUAGE_TYPE } from "@bfchain/secret";
 
 (async () => {
-    const generateBlockOptions: BFChainGenesisBlock.GenerateBlockConfigOptins = {
-        bnidType: BNID_TYPE.MAINNET,
-        chainType: CHAIN_TYPE.MAIN_CHAIN,
-        useLocalSecret: true,
-        randomMagic: false,
-        secretLanguage: LANGUAGE_TYPE.ENGLISH,
-    };
-    const generator = new GenerateGenesisBlock(/* generateBlockOptions */);
-    await generator.generateGenesisBlock();
+    // const generateBlockOptions: BFChainGenesisBlock.GenerateBlockConfigOptins = {
+    //     bnidType: BNID_TYPE.MAINNET,
+    //     chainType: CHAIN_TYPE.MAIN_CHAIN,
+    //     useLocalSecret: true,
+    //     randomMagic: false,
+    //     secretLanguage: LANGUAGE_TYPE.ENGLISH,
+    // };
+    // const generator = new GenerateGenesisBlock(/* generateBlockOptions */);
+    // await generator.generateGenesisBlock();
 
     const options: BFChainGenesisBlock.ConfigOptions = {
         bnidType: BNID_TYPE.MAINNET,
@@ -22,7 +22,9 @@ import { LANGUAGE_TYPE } from "@bfchain/secret";
     };
     const bfchainGenesisBlock = new BFChainGenesisBlock(/* options */);
 
-    const genesisBlock = bfchainGenesisBlock.getGenesisBlock();
+    const { genesisBlock, license } = bfchainGenesisBlock.getGenesisBlock();
 
     console.log(genesisBlock);
+
+    console.log(license);
 })();
