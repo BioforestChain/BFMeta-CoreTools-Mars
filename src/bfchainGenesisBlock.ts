@@ -44,14 +44,14 @@ export class BFChainGenesisBlock {
         const licenseName = `${chainAssetType}-license-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
         const licensePath = `${defaultPath}/${licenseName}`;
 
-        if (fs.existsSync(licensePath)) {
-            const license: BFChainLicense.LicenseJSON = require(licensePath);
-            return {
-                license,
-                genesisBlock,
-            };
+        if (!fs.existsSync(licensePath)) {
+            throw new Error(`Genesis block license not exists, ${licenseName}`);
         }
 
-        return { genesisBlock };
+        const license: BFChainLicense.LicenseJSON = require(licensePath);
+        return {
+            license,
+            genesisBlock,
+        };
     }
 }
