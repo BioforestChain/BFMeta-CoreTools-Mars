@@ -21,7 +21,7 @@ export class BFChainGenesisBlock {
         }
     }
 
-    getGenesisBlock() {
+    getGenesisInfo() {
         const { netType, chainName, chainAssetType, forgeInterval, blockPerRound } = this;
         const genesisBlockName = `${chainAssetType}-genesisBlock-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
         const genesisBlockPath = `${defaultPath}/${genesisBlockName}`;

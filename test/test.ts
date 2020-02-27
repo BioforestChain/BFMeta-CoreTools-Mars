@@ -22,7 +22,7 @@ import { LANGUAGE_TYPE } from "@bfchain/secret";
     };
     const bfchainGenesisBlock = new BFChainGenesisBlock(/* options */);
 
-    const { genesisBlock, license } = bfchainGenesisBlock.getGenesisBlock();
+    const { genesisBlock, license } = bfchainGenesisBlock.getGenesisInfo();
 
     console.log(genesisBlock);
 
