@@ -16,7 +16,7 @@ export type MyTransactionArgv = {
     sourceIP?: string;
     fromMagic?: string;
     toMagic?: string;
-    numberOfEffectiveBlocks?: number;
+    effectiveBlockHeight?: number;
     storage?: {
         key: string;
         value: string;
@@ -83,7 +83,7 @@ export abstract class TransactionBase {
         fromMagic: string;
         toMagic: string;
         applyBlockHeight: number;
-        numberOfEffectiveBlocks: number;
+        effectiveBlockHeight: number;
         storage?: BFChainCore.TransactionStorageJSON;
     }) {
         const txBody: BFChainCore.TxBodyJSON = {
@@ -107,11 +107,11 @@ export abstract class TransactionBase {
             sourceIP: argv.sourceIP, // 交易来源 ip
             fromMagic: argv.fromMagic, // 交易来源链的 magic
             toMagic: argv.toMagic, // 交易去往链的 magic
-            applyBlockHeight: argv.applyBlockHeight, // 交易发起高度
-            numberOfEffectiveBlocks: argv.numberOfEffectiveBlocks, // 交易有效区块数量
+            applyBlockHeight: argv.applyBlockHeight, // 交易发起区块高度
+            effectiveBlockHeight: argv.effectiveBlockHeight, // 交易有效区块高度
             storage: argv.storage,
         };
-        argv.numberOfEffectiveBlocks && (txBody.numberOfEffectiveBlocks = argv.numberOfEffectiveBlocks);
+        argv.effectiveBlockHeight && (txBody.effectiveBlockHeight = argv.effectiveBlockHeight);
         return txBody;
     }
 

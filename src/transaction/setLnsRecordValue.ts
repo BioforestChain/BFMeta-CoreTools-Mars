@@ -31,7 +31,7 @@ class MySetLnsRecordValue extends TransactionBase {
             fromMagic: argv.fromMagic || bfchainCore.config.magic,
             toMagic: argv.toMagic || bfchainCore.config.magic,
             applyBlockHeight: argv.applyBlockHeight,
-            numberOfEffectiveBlocks: argv.numberOfEffectiveBlocks || bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+            effectiveBlockHeight: argv.effectiveBlockHeight || bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
             storage: {
                 key: "name",
                 value: lnsRecordValue.name,
