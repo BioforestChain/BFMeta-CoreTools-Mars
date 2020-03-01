@@ -29,7 +29,7 @@ export const testnet: BFChainCore.GenesisBlockRemarkJSON = {
     blockPerRound: 57,
     delegates: 114,
     whetherToAllowDelegateContinusElections: false,
-    forgeInterval: 10,
+    forgeInterval: 128,
     rewardPercent: {
         votePercent: {
             numerator: 7,
