@@ -3,7 +3,7 @@ import { RANGE_TYPE, AcceptVoteTransaction, AcceptVoteTransactionFactory, BFChai
 
 class MyAcceptVote extends TransactionBase {
     async generateAcceptVote(argv: MyTransactionArgv, accountPowInfo: BFChainGenesisBlock.AccountPowInfoModel, bfchainCore: BFChainCore) {
-        const { address, publicKey, secondPublicKey, keypair, secondKeypair } = this.getAccountBySecretAndSecondSecret(
+        const { address, publicKey, secondPublicKey, keypair, secondKeypair } = await this.getAccountBySecretAndSecondSecret(
             bfchainCore,
             argv.secret,
             argv.secondSecret
@@ -30,7 +30,7 @@ class MyAcceptVote extends TransactionBase {
             storage: argv.storage,
         });
 
-        let trs = bfchainCore.transaction.createTransaction<AcceptVoteTransaction>(
+        let trs = await bfchainCore.transaction.createTransaction<AcceptVoteTransaction>(
             AcceptVoteTransactionFactory,
             txbody,
             {},

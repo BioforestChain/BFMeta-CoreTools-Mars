@@ -3,9 +3,9 @@ import { GenerateGenesisBlock } from "../generateGenesisBlock";
 import { BNID_TYPE } from "@bfchain/core";
 import { LANGUAGE_TYPE } from "@bfchain/secret";
 
-async function generateGenesisBlock(options: BFChainGenesisBlock.GenerateBlockConfigOptins) {
+async function generateGenesisBlock(options: BFChainGenesisBlock.GenerateBlockConfigOptins, blockPerRound = 57, forgeInterval = 128) {
     const generator = new GenerateGenesisBlock(options);
-    await generator.generateGenesisBlock();
+    await generator.generateGenesisBlock(undefined, undefined, blockPerRound, forgeInterval);
 }
 
 (async () => {
@@ -19,6 +19,10 @@ async function generateGenesisBlock(options: BFChainGenesisBlock.GenerateBlockCo
         };
 
         await generateGenesisBlock(testOptions);
+
+        await generateGenesisBlock(testOptions, 10, 10);
+
+        await generateGenesisBlock(testOptions, 57, 10);
 
         const mainOptions: BFChainGenesisBlock.GenerateBlockConfigOptins = {
             bnidType: BNID_TYPE.MAINNET,

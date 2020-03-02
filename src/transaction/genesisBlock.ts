@@ -280,12 +280,12 @@ class MyGenesisBlock extends TransactionBase {
         let genesisSecret = argv.genesisSecret;
         let delegatesSecret = argv.delegatesSecret;
         if (!genesisSecret) {
-            genesisSecret = bfchainSecret.generatePassphrase(argv.lang);
+            genesisSecret = await bfchainSecret.generatePassphrase(argv.lang);
         }
         if (!delegatesSecret) {
             delegatesSecret = [];
         }
-        const { address, publicKey, keypair } = this.getAccountBySecretAndSecondSecret(bfchainCore, genesisSecret);
+        const { address, publicKey, keypair } = await await this.getAccountBySecretAndSecondSecret(bfchainCore, genesisSecret);
         const genesisAccount = {
             secret: genesisSecret,
             address,
@@ -303,20 +303,20 @@ class MyGenesisBlock extends TransactionBase {
                 if (tempSecret.length === totalDelegates) {
                     break;
                 }
-                tempSecret[tempSecret.length] = bfchainSecret.generatePassphrase(argv.lang);
+                tempSecret[tempSecret.length] = await bfchainSecret.generatePassphrase(argv.lang);
             } while (true);
         }
 
         let index = 0;
         for (const secret of tempSecret) {
-            const address = bfchainCore.accountBaseHelper.getAddressFromSecret(secret);
+            const address = await bfchainCore.accountBaseHelper.getAddressFromSecret(secret);
             if (nextRoundDelegates.length < baseData.blockPerRound) {
                 nextRoundDelegates[nextRoundDelegates.length] = {
                     address,
                     equity: "0",
                 };
             }
-            const publicKey = bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(secret);
+            const publicKey = await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(secret);
             const delegate: AccountModel = {
                 secret,
                 address,
@@ -454,27 +454,6 @@ class MyGenesisBlock extends TransactionBase {
         fs.writeFileSync(realPath, JSON.stringify(this.allAccount, null, 4));
         console.debug(`write all account success`);
     }
-
-    // createLicense(
-    //     licenseJson: BFChainLicense.LicenseJSON,
-    //     licenseSecret: string,
-    //     genesisBlock: GenesisBlock | BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON>,
-    //     bfchainCore: BFChainCore
-    // ) {
-    //     const keypair = bfchainCore.accountBaseHelper.createSecretKeypair(licenseSecret);
-    //     licenseJson.genesisBlockHash = genesisBlock.signature;
-    //     licenseJson.genesisBlockMagic = genesisBlock.magic;
-    //     const license = new LicenseCreater(licenseJson, keypair, bfchainCore.keypairHelper).sign();
-    //     return JSON.stringify(license);
-    // }
-
-    // saveLicense(licenseJson: BFChainLicense.LicenseJSON, licenseSecret: string, fileRootPath: string, bfchainCore: BFChainCore) {
-    //     const realPath = `${fileRootPath}/license.json`;
-    //     console.debug(`begin to write license ${realPath}`);
-    //     const license = this.createLicense(licenseJson, licenseSecret, this.genesisBlock, bfchainCore);
-    //     fs.writeFileSync(realPath, license);
-    //     console.debug("write license success");
-    // }
 }
 
 export const myGenesisBlock = new MyGenesisBlock();

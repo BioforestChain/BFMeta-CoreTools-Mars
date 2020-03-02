@@ -3,23 +3,36 @@ import { keypairHelper } from "@bfchain/core-crypto-tweetnacl";
 import { ed2curveHelper } from "@bfchain/core-crypto-ed2curve";
 
 class CryptoHelper implements BFChainCore.CryptoHelperInterface {
-    sha256() {
-        return crypto.createHash("sha256");
+    sha256(): BFChainCore.CryptoAsyncHash;
+    sha256(data: BFChainUtil.BinaryLike): BFChainUtil.PromiseMaybe<Buffer>;
+    sha256(data?: any): any {
+        const hash = crypto.createHash("sha256");
+        if (data) {
+            return hash.update(data).digest();
+        }
+        return hash;
     }
-    sha512() {
-        return crypto.createHash("sha512");
+    md5(): BFChainCore.CryptoAsyncHash;
+    md5(data: BFChainUtil.BinaryLike): BFChainUtil.PromiseMaybe<Buffer>;
+    md5(data?: any): any {
+        const hash = crypto.createHash("md5");
+        if (data) {
+            return hash.update(data).digest();
+        }
+        return hash;
     }
-    md5() {
-        return crypto.createHash("md5");
-    }
-    ripemd160() {
-        return crypto.createHash("ripemd160");
+    ripemd160(): BFChainCore.CryptoAsyncHash;
+    ripemd160(data: BFChainUtil.BinaryLike): BFChainUtil.PromiseMaybe<Buffer>;
+    ripemd160(data?: any): any {
+        const hash = crypto.createHash("ripemd160");
+        if (data) {
+            return hash.update(data).digest();
+        }
+        return hash;
     }
 }
 
-export const NodeJsCryptoHelper: BFChainCore.CryptoHelperInterface & {
-    sha512(): BFChainUtil.Hash;
-} = new CryptoHelper();
+export const NodeJsCryptoHelper = new CryptoHelper();
 
 export const NodeJsKeypairHelper: BFChainCore.KeypairHelperInterface = keypairHelper;
 

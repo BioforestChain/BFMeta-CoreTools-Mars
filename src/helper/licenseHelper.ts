@@ -115,9 +115,9 @@ export class LicenseHelper {
      * 生成创世块证书
      *
      */
-    createLicense() {
-        const keypair = NodeJsKeypairHelper.create(
-            NodeJsCryptoHelper.sha256()
+    async createLicense() {
+        const keypair = await NodeJsKeypairHelper.create(
+            await NodeJsCryptoHelper.sha256()
                 .update(this.licenseSecret)
                 .digest()
         );
