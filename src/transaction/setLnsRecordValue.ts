@@ -8,7 +8,7 @@ class MySetLnsRecordValue extends TransactionBase {
         accountPowInfo: BFChainGenesisBlock.AccountPowInfoModel,
         bfchainCore: BFChainCore
     ) {
-        const { address, publicKey, secondPublicKey, keypair, secondKeypair } = this.getAccountBySecretAndSecondSecret(
+        const { address, publicKey, secondPublicKey, keypair, secondKeypair } = await this.getAccountBySecretAndSecondSecret(
             bfchainCore,
             argv.secret,
             argv.secondSecret
@@ -38,7 +38,7 @@ class MySetLnsRecordValue extends TransactionBase {
             },
         });
 
-        let trs = bfchainCore.transaction.createTransaction<SetLnsRecordValueTransaction>(
+        let trs = await bfchainCore.transaction.createTransaction<SetLnsRecordValueTransaction>(
             SetLnsRecordValueTransactionFactory,
             txbody,
             {

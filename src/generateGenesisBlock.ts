@@ -26,8 +26,8 @@ export class GenerateGenesisBlock {
     private _bfchainCore!: BFChainCore;
     private _bfchainSecret!: BFChainSecret;
 
-    private genesisSecret: string = "";
-    private delegatesSecret: string[] = [];
+    private _genesisSecret: string = "";
+    private _delegatesSecret: string[] = [];
 
     constructor(options?: BFChainGenesisBlock.GenerateBlockConfigOptins) {
         if (options) {
@@ -56,21 +56,37 @@ export class GenerateGenesisBlock {
         }
 
         if (this.useLocalSecret) {
-            this.genesisSecret = config.genesisSecret;
-            this.delegatesSecret = config.delegatesSecret;
-        } else {
-            const { delegates } = this.baseData;
-            const { secretLanguage, bfchainSecret } = this;
-            this.genesisSecret = bfchainSecret.generatePassphrase(secretLanguage);
-            for (let i = 0; i < delegates; i++) {
-                const newSecret = bfchainSecret.generatePassphrase(secretLanguage);
-                if (newSecret === this.genesisSecret) {
-                    i--;
-                    continue;
-                }
-                this.delegatesSecret[i] = newSecret;
-            }
+            this._genesisSecret = config.genesisSecret;
+            this._delegatesSecret = config.delegatesSecret;
         }
+    }
+
+    private async genesisSecret() {
+        if (!this._genesisSecret) {
+            this._genesisSecret = await this.bfchainSecret.generatePassphrase(this.secretLanguage);
+        }
+        return this._genesisSecret;
+    }
+
+    private async delegatesSecret() {
+        const { baseData, secretLanguage, _delegatesSecret } = this;
+        const { delegates } = baseData;
+        if (_delegatesSecret.length > delegates) {
+            return _delegatesSecret.slice(0, delegates);
+        }
+        if (_delegatesSecret.length < delegates) {
+            const genesisSecret = await this.genesisSecret();
+            do {
+                const newSecret = await this.bfchainSecret.generatePassphrase(secretLanguage);
+                if (newSecret !== genesisSecret) {
+                    _delegatesSecret[_delegatesSecret.length] = newSecret;
+                }
+                if (_delegatesSecret.length === delegates) {
+                    break;
+                }
+            } while (true);
+        }
+        return this._delegatesSecret;
     }
 
     get bfchainCore() {
@@ -93,8 +109,12 @@ export class GenerateGenesisBlock {
      * 生成创世块
      *
      */
-    async generateGenesisBlock(license = true, licenseSecret = "123") {
-        const { genesisSecret, delegatesSecret, secretLanguage, baseData, bfchainCore } = this;
+    async generateGenesisBlock(license = true, licenseSecret = "123", blockPerRound = 57, forgeInterval = 128) {
+        const { secretLanguage, baseData, bfchainCore } = this;
+        baseData.blockPerRound = blockPerRound;
+        baseData.forgeInterval = forgeInterval;
+        const genesisSecret = await this.genesisSecret();
+        const delegatesSecret = await this.delegatesSecret();
         await myGenesisBlock.generateGenesisBlock(
             {
                 genesisSecret,
