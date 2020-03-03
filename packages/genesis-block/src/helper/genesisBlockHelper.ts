@@ -21,7 +21,7 @@ import {
 import { BFChainSecret } from "@bfchain/secret";
 import { QueneEventEmitter, Resolve } from "@bfchain/util";
 
-export class GenesisBlockHelper extends TransactionBase {
+export class MyGenesisBlock extends TransactionBase {
   private allAccount: {
     genesisAccount: BFChainCoreTools.AccountModel;
     delegates: BFChainCoreTools.AccountModel[];
@@ -514,3 +514,5 @@ export class GenesisBlockHelper extends TransactionBase {
     console.debug(`write all account success`);
   }
 }
+
+export const myGenesisBlock = new MyGenesisBlock();

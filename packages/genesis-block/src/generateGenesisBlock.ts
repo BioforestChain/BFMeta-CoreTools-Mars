@@ -1,6 +1,6 @@
 import * as fs from "fs";
 import * as path from "path";
-import { GenesisBlockHelper } from "./helper";
+import { myGenesisBlock } from "./helper";
 import {
   baseHelper,
   testnet,
@@ -36,8 +36,6 @@ export class GenerateGenesisBlock {
 
   private _genesisSecret: string = "";
   private _delegatesSecret: string[] = [];
-
-  private genesisBlockHelper = new GenesisBlockHelper();
 
   constructor(options?: BFChainCoreTools.GenerateBlockConfigOptins) {
     if (options) {
@@ -125,12 +123,12 @@ export class GenerateGenesisBlock {
     blockPerRound = 57,
     forgeInterval = 128,
   ) {
-    const { secretLanguage, baseData, bfchainCore, genesisBlockHelper } = this;
+    const { secretLanguage, baseData, bfchainCore } = this;
     baseData.blockPerRound = blockPerRound;
     baseData.forgeInterval = forgeInterval;
     const genesisSecret = await this.genesisSecret();
     const delegatesSecret = await this.delegatesSecret();
-    await genesisBlockHelper.generateGenesisBlock(
+    await myGenesisBlock.generateGenesisBlock(
       {
         genesisSecret,
         delegatesSecret,
@@ -140,9 +138,9 @@ export class GenerateGenesisBlock {
       bfchainCore,
     );
     console.log("创建新的创世块完成");
-    genesisBlockHelper.saveGenesisBlock(genesisBlockPath);
+    myGenesisBlock.saveGenesisBlock(genesisBlockPath);
     console.log(`写入创世块完成, ${genesisBlockPath}`);
-    genesisBlockHelper.saveAllAccounts(secretPath);
+    myGenesisBlock.saveAllAccounts(secretPath);
     console.log(`写入私钥信息完成, ${secretPath}`);
     if (license) {
       this.createLicense({ licenseSecret });
@@ -155,7 +153,7 @@ export class GenerateGenesisBlock {
    * @param licenseOptions
    */
   createLicense(licenseOptions: BFChainCoreTools.LicenseConfigOptions) {
-    const genesisBlock = this.genesisBlockHelper.getGenesisBlock();
+    const genesisBlock = myGenesisBlock.getGenesisBlock();
     const remark = genesisBlock.remark;
     const licenseHelper = new LicenseHelper(
       licenseOptions,
