@@ -1,50 +1,52 @@
 {
-    "name": "@bfchain/coretools",
-    "private": true,
-    "workspaces": [
-        "packages/*"
-    ],
-    "version": "0.0.0",
-    "description": "bfchain coretools",
-    "bdkMono": {
-        "generateConfigFiles": [
-            {
-                "packages": "*",
-                "type": "mergejson",
-                "from": "$ROOT_PROJECT/config/tsconfig_template/tsconfig.cjs.json",
-                "to": "$PACKAGE/tsconfig.json"
-            },
-            {
-                "packages": "*,-test",
-                "type": "mergejson",
-                "from": "$ROOT_PROJECT/config/tsconfig_template/tsconfig.esm.json",
-                "to": "$PACKAGE/tsconfig.esm.json"
-            }
-        ]
-    },
-    "devDependencies": {
-        "@bfchain/devkit": "^0.7.20"
-    },
-    "scripts": {
-        "format": "bdk-format -m all",
-        "prepare": "yarn mono",
-        "mono": "bdk-mono",
-        "lsts": "bdk-lsts -p=./tsconfig.json",
-        "clear": "node ./scripts/rmBuild.js",
-        "npmignore": "node ./scripts/npmignore.js",
-        "dev": "bdk-tsc --build -w",
-        "dev:esm": "bdk-tsc --build tsconfig.esm.json -w",
-        "dev:all": "bdk-tsc --build tsconfig.all.json -w",
-        "publ": "npm run rebuild & npm publ",
-        "build": "bdk-tsc --build tsconfig.all.json && npm run npmignore",
-        "build:cjs": "bdk-tsc --build",
-        "build:esm": "bdk-tsc --build tsconfig.esm.json",
-        "rebuild": "npm run clear & npm run build"
-    },
-    "repository": {
-        "type": "git",
-        "url": "ssh://xmn-tfs-isn01:22/tfs/DefaultCollection/BFChain/_git/BFChain-GenesisBlock"
-    },
-    "author": "BFChain Team",
-    "license": "ISC"
+  "name": "@bfchain/coretools",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "version": "0.0.0",
+  "description": "bfchain coretools",
+  "bdkMono": {
+    "generateConfigFiles": [
+      {
+        "packages": "*",
+        "type": "mergejson",
+        "from": "$ROOT_PROJECT/config/tsconfig_template/tsconfig.cjs.json",
+        "to": "$PACKAGE/tsconfig.json"
+      },
+      {
+        "packages": "*,-test",
+        "type": "mergejson",
+        "from": "$ROOT_PROJECT/config/tsconfig_template/tsconfig.esm.json",
+        "to": "$PACKAGE/tsconfig.esm.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@bfchain/devkit": "^0.7.20",
+    "lerna": "^3.20.2"
+  },
+  "scripts": {
+    "format": "bdk-format -m all",
+    "prepare": "yarn mono",
+    "mono": "bdk-mono",
+    "lsts": "bdk-lsts -p=./tsconfig.json",
+    "clear": "node ./scripts/rmBuild.js",
+    "npmignore": "node ./scripts/npmignore.js",
+    "dev": "bdk-tsc --build -w",
+    "dev:esm": "bdk-tsc --build tsconfig.esm.json -w",
+    "dev:all": "bdk-tsc --build tsconfig.all.json -w",
+    "build": "bdk-tsc --build tsconfig.all.json && npm run npmignore",
+    "build:cjs": "bdk-tsc --build",
+    "build:esm": "bdk-tsc --build tsconfig.esm.json",
+    "rebuild": "npm run clear & npm run build",
+    "publ": "lerna publish",
+    "publ:force": "lerna publish --force-publish"
+  },
+  "repository": {
+    "type": "git",
+    "url": "ssh://xmn-tfs-isn01:22/tfs/DefaultCollection/BFChain/_git/BFChain-GenesisBlock"
+  },
+  "author": "BFChain Team",
+  "license": "ISC"
 }
