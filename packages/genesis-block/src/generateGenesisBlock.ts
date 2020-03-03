@@ -1,6 +1,6 @@
 import * as fs from "fs";
 import * as path from "path";
-import { myGenesisBlock } from "./helper";
+import { GenesisBlockHelper } from "./helper";
 import {
   baseHelper,
   testnet,
@@ -37,7 +37,9 @@ export class GenerateGenesisBlock {
   private _genesisSecret: string = "";
   private _delegatesSecret: string[] = [];
 
-  constructor(options?: BFChainGenesisBlock.GenerateBlockConfigOptins) {
+  private genesisBlockHelper = new GenesisBlockHelper();
+
+  constructor(options?: BFChainCoreTools.GenerateBlockConfigOptins) {
     if (options) {
       const { bnidType, chainType, useLocalSecret, randomMagic, secretLanguage } = options;
       bnidType === BNID_TYPE.MAINNET && (this.netType = "mainnet");
@@ -123,12 +125,12 @@ export class GenerateGenesisBlock {
     blockPerRound = 57,
     forgeInterval = 128,
   ) {
-    const { secretLanguage, baseData, bfchainCore } = this;
+    const { secretLanguage, baseData, bfchainCore, genesisBlockHelper } = this;
     baseData.blockPerRound = blockPerRound;
     baseData.forgeInterval = forgeInterval;
     const genesisSecret = await this.genesisSecret();
     const delegatesSecret = await this.delegatesSecret();
-    await myGenesisBlock.generateGenesisBlock(
+    await genesisBlockHelper.generateGenesisBlock(
       {
         genesisSecret,
         delegatesSecret,
@@ -138,9 +140,9 @@ export class GenerateGenesisBlock {
       bfchainCore,
     );
     console.log("创建新的创世块完成");
-    myGenesisBlock.saveGenesisBlock(genesisBlockPath);
+    genesisBlockHelper.saveGenesisBlock(genesisBlockPath);
     console.log(`写入创世块完成, ${genesisBlockPath}`);
-    myGenesisBlock.saveAllAccounts(secretPath);
+    genesisBlockHelper.saveAllAccounts(secretPath);
     console.log(`写入私钥信息完成, ${secretPath}`);
     if (license) {
       this.createLicense({ licenseSecret });
@@ -152,8 +154,8 @@ export class GenerateGenesisBlock {
    *
    * @param licenseOptions
    */
-  createLicense(licenseOptions: BFChainGenesisBlock.LicenseConfigOptions) {
-    const genesisBlock = myGenesisBlock.getGenesisBlock();
+  createLicense(licenseOptions: BFChainCoreTools.LicenseConfigOptions) {
+    const genesisBlock = this.genesisBlockHelper.getGenesisBlock();
     const remark = genesisBlock.remark;
     const licenseHelper = new LicenseHelper(
       licenseOptions,

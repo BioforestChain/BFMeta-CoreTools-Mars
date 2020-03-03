@@ -16,7 +16,7 @@ import { BNID_TYPE } from "@bfchain/core";
 import { LANGUAGE_TYPE } from "@bfchain/secret";
 
 (async () => {
-    const generateBlockOptions: BFChainGenesisBlock.GenerateBlockConfigOptins = {
+    const generateBlockOptions: BFChainCoreTools.GenerateBlockConfigOptins = {
         bnidType: BNID_TYPE.MAINNET,
         chainType: CHAIN_TYPE.MAIN_CHAIN,
         useLocalSecret: true,
@@ -26,7 +26,7 @@ import { LANGUAGE_TYPE } from "@bfchain/secret";
     const generator = new GenerateGenesisBlock(/* generateBlockOptions */);
     await generator.generateGenesisBlock();
 
-    const options: BFChainGenesisBlock.ConfigOptions = {
+    const options: BFChainCoreTools.ConfigOptions = {
         bnidType: BNID_TYPE.MAINNET,
         chainName: "bfchain",
         chainAssetType: "bft",

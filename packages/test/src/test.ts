@@ -1,8 +1,10 @@
 import { BNID_TYPE } from "@bfchain/core";
 import { BFChainGenesisBlock, FORGE_INTERVAL } from "@bfchain/coretools";
 
+import type {} from "@bfchain/coretools";
+
 (async () => {
-  const configOptions: BFChainGenesisBlock.ConfigOptions = {
+  const configOptions: BFChainCoreTools.ConfigOptions = {
     bnidType: BNID_TYPE.TESTNET,
     chainName: "bfchain",
     chainAssetType: "bft",

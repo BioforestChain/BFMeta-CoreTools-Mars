@@ -10,7 +10,7 @@ export class BFChainGenesisBlock {
   private blockPerRound = 57;
   private forgeInterval = 128;
 
-  constructor(options?: BFChainGenesisBlock.ConfigOptions) {
+  constructor(options?: BFChainCoreTools.ConfigOptions) {
     if (options) {
       const { bnidType, chainName, chainAssetType, forgeInterval, blockPerRound } = options;
       bnidType && bnidType === BNID_TYPE.TESTNET && (this.netType = "testnet");

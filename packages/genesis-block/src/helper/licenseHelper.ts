@@ -64,8 +64,8 @@ export class LicenseHelper {
   private netType: string;
 
   constructor(
-    options: BFChainGenesisBlock.LicenseConfigOptions,
-    blockInfo: BFChainGenesisBlock.BlockInfoModel,
+    options: BFChainCoreTools.LicenseConfigOptions,
+    blockInfo: BFChainCoreTools.BlockInfoModel,
     netType: string,
   ) {
     const {

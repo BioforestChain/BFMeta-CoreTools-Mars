@@ -21,25 +21,10 @@ import {
 import { BFChainSecret } from "@bfchain/secret";
 import { QueneEventEmitter, Resolve } from "@bfchain/util";
 
-type AccountModel = {
-  address?: string;
-  secret: string;
-  publicKey?: string;
-  secondSecret?: string;
-  secondPublicKey?: string;
-  username?: string;
-};
-
-type MyGenesisBlockArgv = {
-  genesisSecret?: string;
-  delegatesSecret?: string[];
-  lang: string;
-};
-
-class MyGenesisBlock extends TransactionBase {
+export class GenesisBlockHelper extends TransactionBase {
   private allAccount: {
-    genesisAccount: AccountModel;
-    delegates: AccountModel[];
+    genesisAccount: BFChainCoreTools.AccountModel;
+    delegates: BFChainCoreTools.AccountModel[];
   } = {
     genesisAccount: {
       secret: "",
@@ -53,7 +38,10 @@ class MyGenesisBlock extends TransactionBase {
 
   private accountAssetMap = new Map<string, any>();
   //#region 模拟账户表的变更
-  private initAccountAsset(genesisAccount: AccountModel, bfchainCore: BFChainCore) {
+  private initAccountAsset(
+    genesisAccount: BFChainCoreTools.AccountModel,
+    bfchainCore: BFChainCore,
+  ) {
     this.accountAssetMap.set(
       `${genesisAccount.address}_${bfchainCore.config.magic}_${bfchainCore.config.assetType}`,
       BigInt(bfchainCore.config.genesisBlock.remark.generateTotalAmount),
@@ -75,7 +63,10 @@ class MyGenesisBlock extends TransactionBase {
   }
   //#endregion
 
-  private async getUsernameTransaction(sender: AccountModel, bfchainCore: BFChainCore) {
+  private async getUsernameTransaction(
+    sender: BFChainCoreTools.AccountModel,
+    bfchainCore: BFChainCore,
+  ) {
     const createTrs = async (fee = "AUTO") => {
       return await myUsername.generateUsername(
         {
@@ -113,7 +104,10 @@ class MyGenesisBlock extends TransactionBase {
     );
   }
 
-  private async getDelegateTransaction(sender: AccountModel, bfchainCore: BFChainCore) {
+  private async getDelegateTransaction(
+    sender: BFChainCoreTools.AccountModel,
+    bfchainCore: BFChainCore,
+  ) {
     const createTrs = async (fee = "AUTO") => {
       return await myDelegate.generateDelegate(
         {
@@ -151,7 +145,10 @@ class MyGenesisBlock extends TransactionBase {
     );
   }
 
-  private async getAcceptVoteTransaction(sender: AccountModel, bfchainCore: BFChainCore) {
+  private async getAcceptVoteTransaction(
+    sender: BFChainCoreTools.AccountModel,
+    bfchainCore: BFChainCore,
+  ) {
     const createTrs = async (fee = "AUTO") => {
       return await myAcceptVote.generateAcceptVote(
         {
@@ -183,8 +180,8 @@ class MyGenesisBlock extends TransactionBase {
   }
 
   private async getTransferAssetTransaction(
-    sender: AccountModel,
-    recipient: AccountModel,
+    sender: BFChainCoreTools.AccountModel,
+    recipient: BFChainCoreTools.AccountModel,
     amount: string,
     bfchainCore: BFChainCore,
   ) {
@@ -229,7 +226,10 @@ class MyGenesisBlock extends TransactionBase {
     );
   }
 
-  private async getLocationNameTransaction(sender: AccountModel, bfchainCore: BFChainCore) {
+  private async getLocationNameTransaction(
+    sender: BFChainCoreTools.AccountModel,
+    bfchainCore: BFChainCore,
+  ) {
     const createTrs = async (fee = "AUTO") => {
       return await myLocationName.generateLocationName(
         {
@@ -271,7 +271,7 @@ class MyGenesisBlock extends TransactionBase {
   }
 
   private async getSetLnsRecordValueTransaction(
-    sender: AccountModel,
+    sender: BFChainCoreTools.AccountModel,
     record: BFChainCore.LocationNameRecordJSON,
     bfchainCore: BFChainCore,
   ) {
@@ -316,7 +316,7 @@ class MyGenesisBlock extends TransactionBase {
   }
 
   async generateGenesisBlock(
-    argv: MyGenesisBlockArgv,
+    argv: BFChainCoreTools.GenerateBlockArgv,
     baseData: BFChainCore.GenesisBlockRemarkJSON,
     bfchainCore: BFChainCore,
   ) {
@@ -365,7 +365,7 @@ class MyGenesisBlock extends TransactionBase {
         };
       }
       const publicKey = await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(secret);
-      const delegate: AccountModel = {
+      const delegate: BFChainCoreTools.AccountModel = {
         secret,
         address,
         publicKey,
@@ -514,5 +514,3 @@ class MyGenesisBlock extends TransactionBase {
     console.debug(`write all account success`);
   }
 }
-
-export const myGenesisBlock = new MyGenesisBlock();

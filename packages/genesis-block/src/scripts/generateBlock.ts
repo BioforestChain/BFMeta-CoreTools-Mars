@@ -4,7 +4,7 @@ import { BNID_TYPE } from "@bfchain/core";
 import { LANGUAGE_TYPE } from "@bfchain/secret";
 
 async function generateGenesisBlock(
-  options: BFChainGenesisBlock.GenerateBlockConfigOptins,
+  options: BFChainCoreTools.GenerateBlockConfigOptins,
   blockPerRound = 57,
   forgeInterval = 128,
 ) {
@@ -14,7 +14,7 @@ async function generateGenesisBlock(
 
 (async () => {
   try {
-    const testOptions: BFChainGenesisBlock.GenerateBlockConfigOptins = {
+    const testOptions: BFChainCoreTools.GenerateBlockConfigOptins = {
       bnidType: BNID_TYPE.TESTNET,
       chainType: CHAIN_TYPE.MAIN_CHAIN,
       useLocalSecret: true,
@@ -28,7 +28,7 @@ async function generateGenesisBlock(
 
     await generateGenesisBlock(testOptions, 57, 10);
 
-    const mainOptions: BFChainGenesisBlock.GenerateBlockConfigOptins = {
+    const mainOptions: BFChainCoreTools.GenerateBlockConfigOptins = {
       bnidType: BNID_TYPE.MAINNET,
       chainType: CHAIN_TYPE.MAIN_CHAIN,
       useLocalSecret: true,

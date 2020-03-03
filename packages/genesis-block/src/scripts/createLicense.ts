@@ -11,7 +11,7 @@ type BlockInfo = {
 };
 
 function createLicense(
-  licenseOptions: BFChainGenesisBlock.LicenseConfigOptions,
+  licenseOptions: BFChainCoreTools.LicenseConfigOptions,
   genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON>,
   netType: string,
 ) {
@@ -32,7 +32,7 @@ function createLicense(
 }
 
 function createOneLicense(
-  options: BFChainGenesisBlock.LicenseConfigOptions,
+  options: BFChainCoreTools.LicenseConfigOptions,
   blockInfo: BlockInfo,
   netType: string,
 ) {
@@ -47,7 +47,7 @@ function createOneLicense(
   createLicense(options, genesisBlock, netType);
 }
 
-function createTwoLicense(options: BFChainGenesisBlock.LicenseConfigOptions) {
+function createTwoLicense(options: BFChainCoreTools.LicenseConfigOptions) {
   const files = fs.readdirSync(defaultPath);
   for (const file of files) {
     if (file.includes("genesisBlock")) {
@@ -64,7 +64,7 @@ function createTwoLicense(options: BFChainGenesisBlock.LicenseConfigOptions) {
 (() => {
   const one = false;
 
-  const options: BFChainGenesisBlock.LicenseConfigOptions = {
+  const options: BFChainCoreTools.LicenseConfigOptions = {
     licenseSecret: "123",
   };
 
