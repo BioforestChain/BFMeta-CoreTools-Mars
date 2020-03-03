@@ -1,37 +1,49 @@
 {
-    "name": "@bfchain/genesisBlock",
-    "version": "1.3.0",
-    "description": "BFChain genesisBlock",
-    "main": "./build/cjs/index.js",
-    "types": "build/cjs/index.d.ts",
-    "dependencies": {
-        "@bfchain/core": "^5.7.1",
-        "@bfchain/license": "^2.0.3",
-        "@bfchain/protobuf": "^4.0.3",
-        "@bfchain/secret": "^2.1.2",
-        "@bfchain/util": "^4.2.20"
+    "name": "@bfchain/coretools",
+    "private": true,
+    "workspaces": [
+        "packages/*"
+    ],
+    "version": "0.0.0",
+    "description": "bfchain coretools",
+    "bdkMono": {
+        "generateConfigFiles": [
+            {
+                "packages": "*",
+                "type": "mergejson",
+                "from": "$ROOT_PROJECT/config/tsconfig_template/tsconfig.cjs.json",
+                "to": "$PACKAGE/tsconfig.json"
+            },
+            {
+                "packages": "*,-test",
+                "type": "mergejson",
+                "from": "$ROOT_PROJECT/config/tsconfig_template/tsconfig.esm.json",
+                "to": "$PACKAGE/tsconfig.esm.json"
+            }
+        ]
     },
     "devDependencies": {
-        "@bfchain/devkit": "^0.7.20",
-        "@types/node": "^12.12.28"
+        "@bfchain/devkit": "^0.7.20"
     },
     "scripts": {
-        "clear:build": "bdk-clear -p build",
-        "clear:secret": "bdk-clear -p secret",
-        "clear": "npm run clear:build && npm run clear:secret",
+        "format": "bdk-format -m all",
+        "prepare": "yarn mono",
+        "mono": "bdk-mono",
+        "lsts": "bdk-lsts -p=./tsconfig.json",
+        "clear": "node ./scripts/rmBuild.js",
+        "npmignore": "node ./scripts/npmignore.js",
         "dev": "bdk-tsc --build -w",
         "dev:esm": "bdk-tsc --build tsconfig.esm.json -w",
         "dev:all": "bdk-tsc --build tsconfig.all.json -w",
         "publ": "npm run rebuild & npm publ",
-        "build": "bdk-tsc --build tsconfig.all.json",
+        "build": "bdk-tsc --build tsconfig.all.json && npm run npmignore",
         "build:cjs": "bdk-tsc --build",
         "build:esm": "bdk-tsc --build tsconfig.esm.json",
-        "rebuild": "npm run clear & npm run build",
-        "generate": "node build/cjs/scripts/generateBlock.js"
+        "rebuild": "npm run clear & npm run build"
     },
     "repository": {
         "type": "git",
-        "url": "ssh://xmn-tfs-isn01:22/tfs/DefaultCollection/BFChain/_git/BFChain-i18n"
+        "url": "ssh://xmn-tfs-isn01:22/tfs/DefaultCollection/BFChain/_git/BFChain-GenesisBlock"
     },
     "author": "BFChain Team",
     "license": "ISC"

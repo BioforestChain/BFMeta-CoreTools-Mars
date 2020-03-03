@@ -1,0 +1,72 @@
+import { TransactionBase } from "./_txbase";
+import {
+  RANGE_TYPE,
+  EmigrateAssetTransaction,
+  EmigrateAssetTransactionFactory,
+  BFChainCore,
+} from "@bfchain/core";
+
+class MyEmigrateAsset extends TransactionBase {
+  async generateEmigrateAsset(
+    argv: BFChainCoreTools.MyTransactionArgv,
+    emigrateAsset: BFChainCore.EmigrateAssetJSON,
+    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
+    bfchainCore: BFChainCore,
+  ) {
+    const {
+      address,
+      publicKey,
+      secondPublicKey,
+      keypair,
+      secondKeypair,
+    } = await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
+    const txbody = this.getTransactionBody({
+      version: this.getVersion(),
+      type: bfchainCore.transactionHelper.EMIGRATE_ASSET,
+      senderId: address,
+      senderPublicKey: publicKey,
+      senderSecondPublicKey: secondPublicKey,
+      recipientId: argv.recipientId,
+      rangeType: RANGE_TYPE.EMPTY,
+      range: [],
+      timestamp: argv.timestamp,
+      fee: argv.fee,
+      remark: argv.remark || "",
+      dappid: argv.dappid || "",
+      lns: argv.lns || "",
+      sourceIP: argv.sourceIP || "",
+      fromMagic: argv.fromMagic || bfchainCore.config.magic,
+      toMagic: argv.toMagic || bfchainCore.config.magic,
+      applyBlockHeight: argv.applyBlockHeight,
+      effectiveBlockHeight:
+        argv.effectiveBlockHeight ||
+        argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+    });
+
+    let trs = await bfchainCore.transaction.createTransaction<EmigrateAssetTransaction>(
+      EmigrateAssetTransactionFactory,
+      txbody,
+      {
+        emigrateAsset,
+      },
+      keypair,
+      secondKeypair,
+      undefined,
+      undefined,
+    );
+
+    const pow = this.getPowInfo(bfchainCore, argv.applyBlockHeight, accountPowInfo);
+    if (pow) {
+      trs = await bfchainCore.transaction.transactionPowCalculator(
+        trs,
+        pow,
+        keypair,
+        secondKeypair,
+      );
+    }
+
+    return trs;
+  }
+}
+
+export const myEmigrateAsset = new MyEmigrateAsset();

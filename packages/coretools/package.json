@@ -1,0 +1,18 @@
+{
+  "name": "@bfchain/coretools",
+  "version": "1.0.0",
+  "description": "",
+  "main": "build/cjs/index.js",
+  "module": "build/esm/index.js",
+  "type": "build/cjs/index.d.ts",
+  "keywords": [
+    "core"
+  ],
+  "author": "BFChain Team",
+  "license": "MIT",
+  "dependencies": {
+    "@bfchain/coretools-genesis-block": "^1.0.0",
+    "@bfchain/coretools-transaction": "^1.0.0",
+    "@bfchain/coretools-typings": "^1.0.0"
+  }
+}

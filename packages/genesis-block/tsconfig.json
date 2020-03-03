@@ -1,0 +1,35 @@
+{
+  "extends": "../../config/tsconfig_base/base.tsconfig.cjs",
+  "compilerOptions": {
+    "outDir": "./build/cjs",
+    "rootDir": "./src"
+  },
+  "files": [
+    "src/@types.ts",
+    "src/bfchainGenesisBlock.ts",
+    "src/generateGenesisBlock.ts",
+    "src/helper/baseData.ts",
+    "src/helper/baseHelper.ts",
+    "src/helper/config.ts",
+    "src/helper/constants.ts",
+    "src/helper/coreHelper.ts",
+    "src/helper/genesisBlockHelper.ts",
+    "src/helper/heights.ts",
+    "src/helper/index.ts",
+    "src/helper/licenseHelper.ts",
+    "src/helper/rewards.ts",
+    "src/helper/subBaseData.ts",
+    "src/helper/types.ts",
+    "src/index.ts",
+    "src/scripts/createLicense.ts",
+    "src/scripts/generateBlock.ts"
+  ],
+  "references": [
+    {
+      "path": "../transaction/tsconfig.json"
+    },
+    {
+      "path": "../typings/tsconfig.json"
+    }
+  ]
+}

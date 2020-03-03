@@ -1,6 +1,8 @@
 {
-    "files": [],
-    "include": [],
-    "references": [{ "path": "./src/tsconfig.json" }, { "path": "./test/tsconfig.json" }]
-  }
-  
+  "files": [],
+  "include": [],
+  "references": [
+    { "path": "./packages/coretools/tsconfig.json" },
+    { "path": "./packages/test/tsconfig.json" }
+  ]
+}

@@ -1,0 +1,77 @@
+import { TransactionBase } from "./_txbase";
+import {
+  RANGE_TYPE,
+  SignForAssetTransaction,
+  SignForAssetTransactionFactory,
+  BFChainCore,
+} from "@bfchain/core";
+import { parseHexToArrayBuffer } from "@bfchain/util";
+
+class MySignForAsset extends TransactionBase {
+  async generateSignForAsset(
+    argv: BFChainCoreTools.MyTransactionArgv,
+    signForAsset: BFChainCore.SignForAssetJSON,
+    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
+    bfchainCore: BFChainCore,
+  ) {
+    const {
+      address,
+      publicKey,
+      secondPublicKey,
+      keypair,
+      secondKeypair,
+    } = await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
+    const txbody = this.getTransactionBody({
+      version: this.getVersion(),
+      type: bfchainCore.transactionHelper.SIGN_FOR_ASSET,
+      senderId: address,
+      senderPublicKey: publicKey,
+      senderSecondPublicKey: secondPublicKey,
+      recipientId: argv.recipientId,
+      rangeType: RANGE_TYPE.EMPTY,
+      range: [],
+      timestamp: argv.timestamp,
+      fee: argv.fee,
+      remark: argv.remark || "",
+      dappid: argv.dappid || "",
+      lns: argv.lns || "",
+      sourceIP: argv.sourceIP || "",
+      fromMagic: argv.fromMagic || bfchainCore.config.magic,
+      toMagic: argv.toMagic || bfchainCore.config.magic,
+      applyBlockHeight: argv.applyBlockHeight,
+      effectiveBlockHeight:
+        argv.effectiveBlockHeight ||
+        argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+      storage: {
+        key: "transactionSignature",
+        value: signForAsset.transactionSignature,
+      },
+    });
+
+    let trs = await bfchainCore.transaction.createTransaction<SignForAssetTransaction>(
+      SignForAssetTransactionFactory,
+      txbody,
+      {
+        signForAsset,
+      },
+      keypair,
+      secondKeypair,
+      undefined,
+      undefined,
+    );
+
+    const pow = this.getPowInfo(bfchainCore, argv.applyBlockHeight, accountPowInfo);
+    if (pow) {
+      trs = await bfchainCore.transaction.transactionPowCalculator(
+        trs,
+        pow,
+        keypair,
+        secondKeypair,
+      );
+    }
+
+    return trs;
+  }
+}
+
+export const mySignForAsset = new MySignForAsset();

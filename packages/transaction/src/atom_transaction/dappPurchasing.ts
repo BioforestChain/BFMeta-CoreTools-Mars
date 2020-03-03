@@ -1,0 +1,76 @@
+import { TransactionBase } from "./_txbase";
+import {
+  RANGE_TYPE,
+  DAppPurchasingTransaction,
+  DAppPurchasingTransactionFactory,
+  BFChainCore,
+} from "@bfchain/core";
+
+class MyDAppPurchasing extends TransactionBase {
+  async generateDapppurchasing(
+    argv: BFChainCoreTools.MyTransactionArgv,
+    dappPurchasing: BFChainCore.DAppPurchasingJSON,
+    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
+    bfchainCore: BFChainCore,
+  ) {
+    const {
+      address,
+      publicKey,
+      secondPublicKey,
+      keypair,
+      secondKeypair,
+    } = await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
+    const txbody = this.getTransactionBody({
+      version: this.getVersion(),
+      type: bfchainCore.transactionHelper.DAPP_PURCHASING,
+      senderId: address,
+      senderPublicKey: publicKey,
+      senderSecondPublicKey: secondPublicKey,
+      recipientId: argv.recipientId,
+      rangeType: RANGE_TYPE.EMPTY,
+      range: [],
+      timestamp: argv.timestamp,
+      fee: argv.fee,
+      remark: argv.remark || "",
+      dappid: argv.dappid || "",
+      lns: argv.lns || "",
+      sourceIP: argv.sourceIP || "",
+      fromMagic: argv.fromMagic || bfchainCore.config.magic,
+      toMagic: argv.toMagic || bfchainCore.config.magic,
+      applyBlockHeight: argv.applyBlockHeight,
+      effectiveBlockHeight:
+        argv.effectiveBlockHeight ||
+        argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+      storage: {
+        key: "dappid",
+        value: dappPurchasing.dappAsset.dappid,
+      },
+    });
+
+    let trs = await bfchainCore.transaction.createTransaction<DAppPurchasingTransaction>(
+      DAppPurchasingTransactionFactory,
+      txbody,
+      {
+        dappPurchasing,
+      },
+      keypair,
+      secondKeypair,
+      undefined,
+      undefined,
+    );
+
+    const pow = this.getPowInfo(bfchainCore, argv.applyBlockHeight, accountPowInfo);
+    if (pow) {
+      trs = await bfchainCore.transaction.transactionPowCalculator(
+        trs,
+        pow,
+        keypair,
+        secondKeypair,
+      );
+    }
+
+    return trs;
+  }
+}
+
+export const myDAppPurchasing = new MyDAppPurchasing();

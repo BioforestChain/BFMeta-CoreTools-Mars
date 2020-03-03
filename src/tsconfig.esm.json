@@ -1,7 +1,0 @@
-{
-  "extends": "./tsconfig",
-  "mixin": ["./tsconfig", "../base.tsconfig.esm"],
-  "compilerOptions": {
-    "outDir": "../build/esm"
-  }
-}
