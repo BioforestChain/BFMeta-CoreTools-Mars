@@ -33,6 +33,7 @@
     "lsts": "bdk-lsts -p=./tsconfig.json",
     "clear": "node ./scripts/rmBuild.js",
     "npmignore": "node ./scripts/npmignore.js",
+    "package": "node ./scripts/package.js",
     "generate": "node ./packages/genesis-block/build/cjs/scripts/generateBlock.js",
     "dev": "bdk-tsc --build -w",
     "dev:esm": "bdk-tsc --build tsconfig.esm.json -w",

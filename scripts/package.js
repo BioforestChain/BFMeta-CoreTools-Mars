@@ -4,7 +4,7 @@ const path = require("path");
 const rootpath = path.resolve(__dirname, "../packages");
 
 const dependencies = {
-  "@bfchain/core": "5.7.9",
+  "@bfchain/core": "5.7.15",
   "@bfchain/license": "^2.0.3",
   "@bfchain/protobuf": "^4.0.3",
   "@bfchain/secret": "^2.1.2",
@@ -17,7 +17,7 @@ function package() {
     const filepath = `${rootpath}/${file}/package.json`;
     const package = JSON.parse(fs.readFileSync(filepath).toString());
     for (const pkg in dependencies) {
-      if (package.dependencies[pkg]) {
+      if (package.dependencies && package.dependencies[pkg]) {
         package.dependencies[pkg] = dependencies[pkg];
       }
     }
