@@ -120,12 +120,14 @@ export class GenerateGenesisBlock {
   async generateGenesisBlock(
     license = true,
     licenseSecret = "123",
-    blockPerRound = 57,
-    forgeInterval = 128,
+    blockPerRound: number,
+    forgeInterval: number,
+    beginEpochTime: number,
   ) {
     const { secretLanguage, baseData, bfchainCore } = this;
     baseData.blockPerRound = blockPerRound;
     baseData.forgeInterval = forgeInterval;
+    baseData.beginEpochTime = beginEpochTime;
     const genesisSecret = await this.genesisSecret();
     const delegatesSecret = await this.delegatesSecret();
     await myGenesisBlock.generateGenesisBlock(
