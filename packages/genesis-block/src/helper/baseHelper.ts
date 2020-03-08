@@ -1,11 +1,8 @@
-import * as path from "path";
 import { BFChainCoreFactory, ConfigHelper } from "@bfchain/core";
 import { NodeJsCryptoHelper, NodeJsKeypairHelper, Ed2curveHelper } from "./coreHelper";
-import { subTestnet, subMainnet } from "./subBaseData";
 import { config } from "./config";
-import { CHAIN_TYPE } from "./constants";
 
-class BaseHelper {
+export class BaseHelper {
   getConfig() {
     return config;
   }
@@ -77,5 +74,3 @@ class BaseHelper {
     return newAssetType;
   }
 }
-
-export const baseHelper = new BaseHelper();

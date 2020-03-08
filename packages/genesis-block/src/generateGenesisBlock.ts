@@ -2,7 +2,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { myGenesisBlock } from "./helper";
 import {
-  baseHelper,
+  BaseHelper,
   testnet,
   mainnet,
   subTestnet,
@@ -12,6 +12,7 @@ import {
 } from "./helper";
 import { BFChainSecret, LANGUAGE_TYPE } from "@bfchain/coretools-secret";
 import { BNID_TYPE, BFChainCore, _0 } from "@bfchain/core";
+const baseHelper = new BaseHelper();
 const config = baseHelper.getConfig();
 
 const genesisBlockPath = path.resolve(__dirname, "./genesisBlock");
