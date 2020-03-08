@@ -1,10 +1,16 @@
 {
   "extends": "./tsconfig",
-  "mixin": ["./tsconfig.json", "../../config/tsconfig_base/base.tsconfig.esm.json"],
+  "mixin": [
+    "./tsconfig.json",
+    "../../config/tsconfig_base/base.tsconfig.esm.json"
+  ],
   "compilerOptions": {
     "outDir": "./build/esm"
   },
   "references": [
+    {
+      "path": "../secret/tsconfig.esm.json"
+    },
     {
       "path": "../transaction/tsconfig.esm.json"
     },

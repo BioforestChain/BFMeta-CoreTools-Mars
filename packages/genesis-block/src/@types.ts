@@ -3,7 +3,7 @@ declare namespace BFChainCoreTools {
 
   type BNID_TYPE = import("@bfchain/core").BNID_TYPE;
 
-  type LANGUAGE_TYPE = import("@bfchain/secret").LANGUAGE_TYPE;
+  type LANGUAGE_TYPE = import("@bfchain/coretools-secret").LANGUAGE_TYPE;
 
   type AccountModel = {
     address?: string;

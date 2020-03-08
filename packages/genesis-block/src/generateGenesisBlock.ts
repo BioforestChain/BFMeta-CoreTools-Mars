@@ -10,7 +10,7 @@ import {
   CHAIN_TYPE,
   LicenseHelper,
 } from "./helper";
-import { BFChainSecret, LANGUAGE_TYPE } from "@bfchain/secret";
+import { BFChainSecret, LANGUAGE_TYPE } from "@bfchain/coretools-secret";
 import { BNID_TYPE, BFChainCore, _0 } from "@bfchain/core";
 const config = baseHelper.getConfig();
 
