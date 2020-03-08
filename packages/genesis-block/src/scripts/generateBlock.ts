@@ -1,7 +1,7 @@
 import { CHAIN_TYPE } from "../helper";
 import { GenerateGenesisBlock } from "../generateGenesisBlock";
 import { BNID_TYPE } from "@bfchain/core";
-import { LANGUAGE_TYPE } from "@bfchain/secret";
+import { LANGUAGE_TYPE } from "@bfchain/coretools-secret";
 
 async function generateGenesisBlock(
   options: BFChainCoreTools.GenerateBlockConfigOptins,

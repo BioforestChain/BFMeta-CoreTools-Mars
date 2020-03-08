@@ -8,6 +8,7 @@ import {
   TransactionInBlock,
   GenesisBlockFactory,
   GenesisBlock,
+  TransferAssetTransaction,
 } from "@bfchain/core";
 import {
   myUsername,
@@ -18,7 +19,7 @@ import {
   mySetLnsRecordValue,
   TransactionBase,
 } from "@bfchain/coretools-transaction";
-import { BFChainSecret } from "@bfchain/secret";
+import { BFChainSecret } from "@bfchain/coretools-secret";
 import { QueneEventEmitter, Resolve } from "@bfchain/util";
 
 export class MyGenesisBlock extends TransactionBase {
@@ -31,6 +32,18 @@ export class MyGenesisBlock extends TransactionBase {
     },
     delegates: [],
   };
+
+  private _txs: { [address: string]: number } = {};
+
+  private getTxs(address: string) {
+    const count = this._txs[address] || 0;
+    this._txs[address] = count + 1;
+    return this._txs[address];
+  }
+
+  private setTxs() {
+    this._txs = {};
+  }
 
   private genesisBlock!: GenesisBlock;
 
@@ -96,12 +109,17 @@ export class MyGenesisBlock extends TransactionBase {
       );
     };
 
-    return await createTrs(
+    const trs = await createTrs(
       bfchainCore.transactionHelper.calcTransactionFee(
         await createTrs(),
         bfchainCore.config.minTransactionFeePerByte,
       ),
     );
+
+    return {
+      index: this.getTxs(trs.senderId),
+      trs,
+    };
   }
 
   private async getDelegateTransaction(
@@ -137,12 +155,17 @@ export class MyGenesisBlock extends TransactionBase {
       );
     };
 
-    return await createTrs(
+    const trs = await createTrs(
       bfchainCore.transactionHelper.calcTransactionFee(
         await createTrs(),
         bfchainCore.config.minTransactionFeePerByte,
       ),
     );
+
+    return {
+      index: this.getTxs(trs.senderId),
+      trs,
+    };
   }
 
   private async getAcceptVoteTransaction(
@@ -171,12 +194,17 @@ export class MyGenesisBlock extends TransactionBase {
       );
     };
 
-    return await createTrs(
+    const trs = await createTrs(
       bfchainCore.transactionHelper.calcTransactionFee(
         await createTrs(),
         bfchainCore.config.minTransactionFeePerByte,
       ),
     );
+
+    return {
+      index: this.getTxs(trs.senderId),
+      trs,
+    };
   }
 
   private async getTransferAssetTransaction(
@@ -218,12 +246,17 @@ export class MyGenesisBlock extends TransactionBase {
       );
     };
 
-    return await createTrs(
+    const trs = await createTrs(
       bfchainCore.transactionHelper.calcTransactionFee(
         await createTrs(),
         bfchainCore.config.minTransactionFeePerByte,
       ),
     );
+
+    return {
+      index: this.getTxs(trs.senderId),
+      trs,
+    };
   }
 
   private async getLocationNameTransaction(
@@ -262,12 +295,17 @@ export class MyGenesisBlock extends TransactionBase {
       );
     };
 
-    return await createTrs(
+    const trs = await createTrs(
       bfchainCore.transactionHelper.calcTransactionFee(
         await createTrs(),
         bfchainCore.config.minTransactionFeePerByte,
       ),
     );
+
+    return {
+      index: this.getTxs(trs.senderId),
+      trs,
+    };
   }
 
   private async getSetLnsRecordValueTransaction(
@@ -307,12 +345,17 @@ export class MyGenesisBlock extends TransactionBase {
         bfchainCore,
       );
     };
-    return await createTrs(
+    const trs = await createTrs(
       bfchainCore.transactionHelper.calcTransactionFee(
         await createTrs(),
         bfchainCore.config.minTransactionFeePerByte,
       ),
     );
+
+    return {
+      index: this.getTxs(trs.senderId),
+      trs,
+    };
   }
 
   async generateGenesisBlock(
@@ -341,8 +384,8 @@ export class MyGenesisBlock extends TransactionBase {
     };
     this.initAccountAsset(genesisAccount, bfchainCore);
     this.allAccount.genesisAccount = genesisAccount;
-    const txs: BFChainCore.Transaction<any>[] = [];
-    txs.push(await this.getLocationNameTransaction(genesisAccount, bfchainCore));
+    const txWithIndexList: { index: number; trs: BFChainCore.Transaction }[] = [];
+    txWithIndexList.push(await this.getLocationNameTransaction(genesisAccount, bfchainCore));
     const nextRoundDelegates: BFChainCore.NextRoundDelegateJSON[] = [];
     const totalDelegates = bfchainCore.config.genesisBlock.remark.delegates;
     const tempSecret = delegatesSecret.slice(0, totalDelegates);
@@ -373,23 +416,25 @@ export class MyGenesisBlock extends TransactionBase {
       };
       const d1 = Date.now();
       this.allAccount["delegates"].push(delegate);
-      const trsList = [
+      const tempTrsWithIndexList = [
         await this.getUsernameTransaction(delegate, bfchainCore),
         await this.getDelegateTransaction(delegate, bfchainCore),
         await this.getAcceptVoteTransaction(delegate, bfchainCore),
       ];
-      const totalFee = trsList.reduce(
-        (acc_fee, trs) => (BigInt(acc_fee) + BigInt(trs.fee)).toString(),
+      const totalFee = tempTrsWithIndexList.reduce(
+        (acc_fee, twi) => (BigInt(acc_fee) + BigInt(twi.trs.fee)).toString(),
         "0",
       );
       if (totalFee !== "0") {
-        txs.push(
+        txWithIndexList.push(
           await this.getTransferAssetTransaction(genesisAccount, delegate, totalFee, bfchainCore),
         );
       }
-      txs.push(...trsList);
+      txWithIndexList.push(...tempTrsWithIndexList);
       const d2 = Date.now();
-      console.debug(`生成第 ${index} 批交易 总交易数量 ${txs.length} 花费 ${d2 - d1} 毫秒`);
+      console.debug(
+        `生成第 ${index} 批交易 总交易数量 ${txWithIndexList.length} 花费 ${d2 - d1} 毫秒`,
+      );
       index++;
     }
     baseData.nextRoundDelegates = nextRoundDelegates;
@@ -407,12 +452,13 @@ export class MyGenesisBlock extends TransactionBase {
     const statistics = Resolve(BlockBaseStatisticsHelper, bfchainCore.moduleMap);
     const statisticsInfo = statistics.forceGetStatisticsInfoByBlock(height, "generateGenesisBlock");
     statistics.bindApplyTransactionEventEmiter(eventEmitter, statisticsInfo);
-    for (let i = 0; i < txs.length; i++) {
-      const { senderId, recipientId, type, fee, fromMagic } = txs[i];
+    for (let i = 0; i < txWithIndexList.length; i++) {
+      const { index, trs } = txWithIndexList[i];
+      const { senderId, recipientId, type, fee, fromMagic } = trs;
       const assetType = bfchainCore.config.assetType;
       let amount = "0";
       if (type === bfchainCore.transactionHelper.TRANSFER_ASSET) {
-        amount = txs[i].asset.transferAsset.amount;
+        amount = (trs as TransferAssetTransaction).asset.transferAsset.amount;
       }
       const chainAssetInfo = bfchainCore.chainAssetInfoHelper.getAssetInfo(fromMagic, assetType);
       statisticsInfo.initAssetStatistic(chainAssetInfo, count);
@@ -453,9 +499,10 @@ export class MyGenesisBlock extends TransactionBase {
       const trsWithIndex = TransactionInBlock.fromObject({
         index: i,
         height: 1,
+        indexOfSenderTransactions: index,
         transactionAssetChanges,
+        transaction: trs,
       });
-      trsWithIndex.transaction = txs[i];
       transactionInBlock[transactionInBlock.length] = trsWithIndex;
     }
     this.genesisBlock = await bfchainCore.block.generateBlock(
@@ -477,6 +524,9 @@ export class MyGenesisBlock extends TransactionBase {
       eventEmitter as any,
     );
     statisticsInfo.unref("generateGenesisBlock");
+
+    this.setTxs();
+
     return { genesisBlock: this.genesisBlock, allAccount: this.allAccount };
   }
 
