@@ -21,10 +21,10 @@ export class BFChainGenesisBlock {
     }
   }
 
-  getGenesisInfo() {
+  getGenesisInfo(rootPath = defaultPath) {
     const { netType, chainName, chainAssetType, forgeInterval, blockPerRound } = this;
     const genesisBlockName = `${chainAssetType}-genesisBlock-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
-    const genesisBlockPath = `${defaultPath}/${genesisBlockName}`;
+    const genesisBlockPath = `${rootPath}/${genesisBlockName}`;
 
     if (!fs.existsSync(genesisBlockPath)) {
       throw new Error(`Genesis block not exists, ${genesisBlockName}`);

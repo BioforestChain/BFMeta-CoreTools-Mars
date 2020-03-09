@@ -499,7 +499,7 @@ export class MyGenesisBlock extends TransactionBase {
       const trsWithIndex = TransactionInBlock.fromObject({
         index: i,
         height: 1,
-        indexOfSenderTransactions: index,
+        numberOfSenderTransactions: index,
         transactionAssetChanges,
         transaction: trs,
       });
