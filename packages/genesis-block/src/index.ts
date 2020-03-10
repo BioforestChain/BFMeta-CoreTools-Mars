@@ -1,5 +1,5 @@
 import type {} from '@bfchain/core-typings';
-import type {} from '@bfchain/license';
+import '@bfchain/license';
 export * from "./helper/coreHelper";
 
 import "./@types";

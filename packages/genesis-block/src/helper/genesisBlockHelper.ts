@@ -545,6 +545,9 @@ export class MyGenesisBlock extends TransactionBase {
   }
 
   saveGenesisBlock(fileRootPath: string) {
+    if (!fs.existsSync(fileRootPath)) {
+      fs.mkdirSync(fileRootPath, { recursive: true });
+    }
     const { remark } = this.genesisBlock;
     const realPath = `${fileRootPath}/${remark.assetType.toLowerCase()}-genesisBlock-${
       this.netType
@@ -555,6 +558,9 @@ export class MyGenesisBlock extends TransactionBase {
   }
 
   saveAllAccounts(fileRootPath: string) {
+    if (!fs.existsSync(fileRootPath)) {
+      fs.mkdirSync(fileRootPath, { recursive: true });
+    }
     const { remark } = this.genesisBlock;
     const realPath = `${fileRootPath}/${remark.assetType.toLowerCase()}-allAccount-${
       this.netType

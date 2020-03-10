@@ -1,4 +1,3 @@
-import * as fs from "fs";
 import * as path from "path";
 import { myGenesisBlock } from "./helper";
 import {
@@ -16,13 +15,7 @@ const baseHelper = new BaseHelper();
 const config = baseHelper.getConfig();
 
 const genesisBlockPath = path.resolve(__dirname, "./genesisBlock");
-if (!fs.existsSync(genesisBlockPath)) {
-  fs.mkdirSync(genesisBlockPath, { recursive: true });
-}
 const secretPath = path.resolve(__dirname, "../../secret");
-if (!fs.existsSync(secretPath)) {
-  fs.mkdirSync(secretPath, { recursive: true });
-}
 
 export class GenerateGenesisBlock {
   private netType = "testnet";
