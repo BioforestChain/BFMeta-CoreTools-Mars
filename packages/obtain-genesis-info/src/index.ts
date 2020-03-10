@@ -1,6 +1,6 @@
 import type {} from "@bfchain/coretools-typings";
 
-import {} from "@bfchain/license";
+import "@bfchain/license";
 
 import "./@types";
 
