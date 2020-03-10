@@ -1,21 +1,13 @@
 import * as path from "path";
 import { myGenesisBlock } from "./helper";
-import {
-  BaseHelper,
-  testnet,
-  mainnet,
-  subTestnet,
-  subMainnet,
-  CHAIN_TYPE,
-  LicenseHelper,
-} from "./helper";
+import { BaseHelper, testnet, mainnet, subTestnet, subMainnet, CHAIN_TYPE } from "./helper";
 import { BFChainSecret, LANGUAGE_TYPE } from "@bfchain/coretools-secret";
 import { BNID_TYPE, BFChainCore, _0 } from "@bfchain/core";
 const baseHelper = new BaseHelper();
 const config = baseHelper.getConfig();
 
-const genesisBlockPath = path.resolve(__dirname, "./genesisBlock");
-const secretPath = path.resolve(__dirname, "../../secret");
+const genesisBlockPath = path.resolve(__dirname, "../../../../genesisInfos");
+const secretPath = path.resolve(__dirname, "../../../../genesisSecrets");
 
 export class GenerateGenesisBlock {
   private netType = "testnet";
@@ -111,13 +103,7 @@ export class GenerateGenesisBlock {
    * 生成创世块
    *
    */
-  async generateGenesisBlock(
-    license = true,
-    licenseSecret = "123",
-    blockPerRound: number,
-    forgeInterval: number,
-    beginEpochTime: number,
-  ) {
+  async generateGenesisBlock(blockPerRound: number, forgeInterval: number, beginEpochTime: number) {
     const { secretLanguage, baseData, bfchainCore } = this;
     baseData.blockPerRound = blockPerRound;
     baseData.forgeInterval = forgeInterval;
@@ -138,31 +124,5 @@ export class GenerateGenesisBlock {
     console.log(`写入创世块完成, ${genesisBlockPath}`);
     myGenesisBlock.saveAllAccounts(secretPath);
     console.log(`写入私钥信息完成, ${secretPath}`);
-    if (license) {
-      this.createLicense({ licenseSecret });
-    }
-  }
-
-  /**
-   * 生成创世块运行许可证
-   *
-   * @param licenseOptions
-   */
-  createLicense(licenseOptions: BFChainCoreTools.LicenseConfigOptions) {
-    const genesisBlock = myGenesisBlock.getGenesisBlock();
-    const remark = genesisBlock.remark;
-    const licenseHelper = new LicenseHelper(
-      licenseOptions,
-      {
-        magic: remark.magic,
-        assetType: remark.assetType.toLowerCase(),
-        blockPerRound: remark.blockPerRound,
-        forgeInterval: remark.forgeInterval,
-        signature: genesisBlock.signature,
-      },
-      this.netType,
-    );
-
-    licenseHelper.createLicense();
   }
 }

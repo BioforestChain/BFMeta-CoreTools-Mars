@@ -1,0 +1,21 @@
+{
+  "extends": "../../config/tsconfig_base/base.tsconfig.cjs",
+  "compilerOptions": {
+    "outDir": "./build/cjs",
+    "rootDir": "./src"
+  },
+  "files": [
+    "src/@types.ts",
+    "src/generateGenesisBlockLicense.ts",
+    "src/index.ts",
+    "src/scripts/generateLicense.ts"
+  ],
+  "references": [
+    {
+      "path": "../generate-genesis-block/tsconfig.json"
+    },
+    {
+      "path": "../typings/tsconfig.json"
+    }
+  ]
+}

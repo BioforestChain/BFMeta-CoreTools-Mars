@@ -2,17 +2,17 @@ import * as fs from "fs";
 import * as path from "path";
 import { LicenseCreater } from "@bfchain/license";
 import { TRANSACTION_TYPES_BASE } from "@bfchain/core";
-import { NodeJsCryptoHelper, NodeJsKeypairHelper } from "./coreHelper";
-const licensePath = path.resolve(__dirname, "../genesisBlock");
+import { NodeJsCryptoHelper, NodeJsKeypairHelper } from "@bfchain/coretools-generate-genesis-block";
+const licensePath = path.resolve(__dirname, "../../../../genesisInfos");
+const secretPath = path.resolve(__dirname, "../../../../genesisSecrets");
 if (!fs.existsSync(licensePath)) {
   fs.mkdirSync(licensePath, { recursive: true });
 }
-const secretPath = path.resolve(__dirname, "../../../secret");
 if (!fs.existsSync(secretPath)) {
   fs.mkdirSync(secretPath, { recursive: true });
 }
 
-export class LicenseHelper {
+export class GenerateGenesisBlockLicense {
   private licenseConfig: BFChainLicense.LicenseJSON = {
     companyName: "厦门本能管家科技有限公司",
     creditNum: "88888888",

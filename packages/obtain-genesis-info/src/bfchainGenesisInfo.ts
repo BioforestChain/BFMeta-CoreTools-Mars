@@ -1,9 +1,9 @@
 import * as fs from "fs";
 import * as path from "path";
 import { BNID_TYPE } from "@bfchain/core";
-const defaultPath = path.resolve(__dirname, "./genesisBlock");
+const defaultPath = path.resolve(__dirname, "./genesisInfos");
 
-export class BFChainGenesisBlock {
+export class BFChainGenesisInfo {
   private netType = "mainnet";
   private chainName = "bfchain";
   private chainAssetType = "bft";

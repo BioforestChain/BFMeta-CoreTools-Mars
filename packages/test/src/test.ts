@@ -1,5 +1,5 @@
 import { BNID_TYPE } from "@bfchain/core";
-import { BFChainGenesisBlock, FORGE_INTERVAL, BaseHelper } from "@bfchain/coretools";
+import { BFChainGenesisInfo, FORGE_INTERVAL, BaseHelper } from "@bfchain/coretools";
 
 import type {} from "@bfchain/coretools";
 
@@ -14,7 +14,7 @@ import type {} from "@bfchain/coretools";
 
   const baseHelper = new BaseHelper();
 
-  const bfchainGenesisBlock = new BFChainGenesisBlock(configOptions);
+  const bfchainGenesisBlock = new BFChainGenesisInfo(configOptions);
 
   const { genesisBlock, license } = bfchainGenesisBlock.getGenesisInfo();
 
@@ -25,4 +25,8 @@ import type {} from "@bfchain/coretools";
   await bfchainCore.block.getBlockFactoryFromHeight(xx.height).verify(xx);
 
   await bfchainCore.blockHelper.verifyBlockSignature(xx);
+
+  console.log(genesisBlock);
+
+  console.log(license);
 })();

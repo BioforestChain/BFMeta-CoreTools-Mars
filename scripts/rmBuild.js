@@ -2,8 +2,8 @@
 const fs = require("fs");
 const path = require("path");
 const rootPath = path.resolve(__dirname, "../packages");
-const cachePath = path.resolve(__dirname, "../.cache");
-const typePath = path.resolve(rootPath, "__types");
+const genesisSecretsPath = path.resolve(__dirname, "../genesisSecrets");
+const genesisBlockPath = path.resolve(rootPath, "../genesisInfos");
 
 const { matchRemover } = require("@bfchain/devkit");
 
@@ -13,5 +13,5 @@ matchRemover(
     deep === 2 && fs.statSync(fullpath).isDirectory() && file.includes("build"),
   2,
 );
-matchRemover(cachePath, _ => true);
-matchRemover(typePath, (file, _, deep) => deep > 1 && file !== "package.json");
+matchRemover(genesisSecretsPath, _ => true);
+matchRemover(genesisBlockPath, _ => true);

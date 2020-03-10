@@ -5,6 +5,4 @@ export * from "./subBaseData";
 
 export * from "./baseHelper";
 
-export * from "./licenseHelper";
-
 export * from "./genesisBlockHelper";

@@ -10,13 +10,7 @@ async function generateGenesisBlock(
   beginEpochTime = new Date(new Date("2020-01-01").setHours(0, 0, 0, 0)).getTime(),
 ) {
   const generator = new GenerateGenesisBlock(options);
-  await generator.generateGenesisBlock(
-    undefined,
-    undefined,
-    blockPerRound,
-    forgeInterval,
-    beginEpochTime,
-  );
+  await generator.generateGenesisBlock(blockPerRound, forgeInterval, beginEpochTime);
 }
 
 (async () => {

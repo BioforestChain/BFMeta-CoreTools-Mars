@@ -1,8 +1,8 @@
 import * as fs from "fs";
 import * as path from "path";
-import { LicenseHelper } from "../helper";
+import { GenerateGenesisBlockLicense } from "../generateGenesisBlockLicense";
 
-const defaultPath = path.resolve(__dirname, "../genesisBlock");
+const defaultPath = path.resolve(__dirname, "../../../../../genesisInfos");
 
 type BlockInfo = {
   assetType: string;
@@ -16,7 +16,7 @@ function createLicense(
   netType: string,
 ) {
   const remark = genesisBlock.remark;
-  const licenseHelper = new LicenseHelper(
+  const licenseHelper = new GenerateGenesisBlockLicense(
     licenseOptions,
     {
       magic: remark.magic,
