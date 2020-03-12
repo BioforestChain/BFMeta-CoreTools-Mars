@@ -42,10 +42,6 @@ export class GenerateGenesisBlock {
       genesisSecret && (this._genesisSecret = genesisSecret);
       genesisDelegatesSecret && (this._delegatesSecret = genesisDelegatesSecret);
 
-      if (this.randomMagic) {
-        this.baseData.magic = baseHelper.getRandomMagic();
-      }
-
       if (this.useLocalSecret && !genesisSecret) {
         this._genesisSecret = config.genesisSecret;
       }
@@ -65,6 +61,10 @@ export class GenerateGenesisBlock {
       } else {
         this.baseData = subMainnet;
       }
+    }
+
+    if (this.randomMagic) {
+      this.baseData.magic = baseHelper.getRandomMagic();
     }
   }
 
