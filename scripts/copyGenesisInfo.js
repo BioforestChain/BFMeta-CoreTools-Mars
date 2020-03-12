@@ -2,6 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const rootPath = path.resolve(__dirname, "../genesisInfos");
+const olRootPath = path.resolve(__dirname, "../onlineGenesisInfo");
 const targetRootPath = path.resolve(__dirname, "../packages/obtain-genesis-info/build/cjs");
 if (!fs.existsSync(targetRootPath)) {
   throw new Error(`${targetRootPath} not exist, build at first`);
@@ -34,7 +35,7 @@ function removeFiles(targetPath) {
   }
 }
 
-function copyFile() {
+function copyFile(rootPath) {
   const files = fs.readdirSync(rootPath);
 
   for (const file of files) {
@@ -51,4 +52,6 @@ function copyFile() {
   }
 }
 
-copyFile();
+copyFile(rootPath);
+
+copyFile(olRootPath);
