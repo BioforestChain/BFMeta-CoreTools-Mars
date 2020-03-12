@@ -25,12 +25,34 @@ export class GenerateGenesisBlock {
 
   constructor(options?: BFChainCoreTools.GenerateBlockConfigOptins) {
     if (options) {
-      const { bnidType, chainType, useLocalSecret, randomMagic, secretLanguage } = options;
+      const {
+        bnidType,
+        chainType,
+        useLocalSecret,
+        randomMagic,
+        secretLanguage,
+        genesisSecret,
+        genesisDelegatesSecret,
+      } = options;
       bnidType === BNID_TYPE.MAINNET && (this.netType = "mainnet");
       chainType === CHAIN_TYPE.SUB_CHAIN && (this.chainType = chainType);
       useLocalSecret !== undefined && (this.useLocalSecret = useLocalSecret);
       randomMagic && (this.randomMagic = randomMagic);
       secretLanguage && (this.secretLanguage = secretLanguage);
+      genesisSecret && (this._genesisSecret = genesisSecret);
+      genesisDelegatesSecret && (this._delegatesSecret = genesisDelegatesSecret);
+
+      if (this.randomMagic) {
+        this.baseData.magic = baseHelper.getRandomMagic();
+      }
+
+      if (this.useLocalSecret && !genesisSecret) {
+        this._genesisSecret = config.genesisSecret;
+      }
+
+      if (this.useLocalSecret && genesisDelegatesSecret && genesisDelegatesSecret.length === 0) {
+        this._delegatesSecret = config.delegatesSecret;
+      }
     }
 
     if (this.chainType === CHAIN_TYPE.MAIN_CHAIN) {
@@ -43,15 +65,6 @@ export class GenerateGenesisBlock {
       } else {
         this.baseData = subMainnet;
       }
-    }
-
-    if (this.randomMagic) {
-      this.baseData.magic = baseHelper.getRandomMagic();
-    }
-
-    if (this.useLocalSecret) {
-      this._genesisSecret = config.genesisSecret;
-      this._delegatesSecret = config.delegatesSecret;
     }
   }
 
@@ -103,11 +116,16 @@ export class GenerateGenesisBlock {
    * 生成创世块
    *
    */
-  async generateGenesisBlock(blockPerRound: number, forgeInterval: number, beginEpochTime: number) {
-    const { secretLanguage, baseData, bfchainCore } = this;
-    baseData.blockPerRound = blockPerRound;
-    baseData.forgeInterval = forgeInterval;
-    baseData.beginEpochTime = beginEpochTime;
+  async generateGenesisBlock(
+    baseData = this.baseData,
+    blockPerRound?: number,
+    forgeInterval?: number,
+    beginEpochTime?: number,
+  ) {
+    const { secretLanguage, bfchainCore } = this;
+    blockPerRound && (baseData.blockPerRound = blockPerRound);
+    forgeInterval && (baseData.forgeInterval = forgeInterval);
+    beginEpochTime && (baseData.beginEpochTime = beginEpochTime);
     const genesisSecret = await this.genesisSecret();
     const delegatesSecret = await this.delegatesSecret();
     await myGenesisBlock.generateGenesisBlock(

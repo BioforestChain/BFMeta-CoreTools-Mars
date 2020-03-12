@@ -122,15 +122,15 @@ export class GenerateGenesisBlockLicense {
    * 生成创世块证书
    *
    */
-  async createLicense() {
+  async createLicense(licenseConfig = this.licenseConfig, licenseSecret = this.licenseSecret) {
     const keypair = await NodeJsKeypairHelper.create(
       await NodeJsCryptoHelper.sha256()
-        .update(this.licenseSecret)
+        .update(licenseSecret)
         .digest(),
     );
 
     const keypairJson = {
-      secret: this.licenseSecret,
+      secret: licenseSecret,
       secretKey: keypair.secretKey.toString("hex"),
       publicKey: keypair.publicKey.toString("hex"),
     };
@@ -138,7 +138,7 @@ export class GenerateGenesisBlockLicense {
     console.log(`私钥为 ${keypairJson.secret}`);
     console.log(`公钥为 ${keypairJson.publicKey}`);
 
-    const licenseCreater = new LicenseCreater(this.licenseConfig, keypair, NodeJsKeypairHelper);
+    const licenseCreater = new LicenseCreater(licenseConfig, keypair, NodeJsKeypairHelper);
 
     const licenseJson = licenseCreater.sign();
     console.log("创建新的证书完成");
