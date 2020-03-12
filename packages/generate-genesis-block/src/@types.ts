@@ -24,6 +24,8 @@ declare namespace BFChainCoreTools {
     useLocalSecret?: boolean;
     randomMagic?: boolean;
     secretLanguage?: LANGUAGE_TYPE;
+    genesisSecret?: string;
+    genesisDelegatesSecret?: string[];
   };
 
   type BlockInfoModel = {
