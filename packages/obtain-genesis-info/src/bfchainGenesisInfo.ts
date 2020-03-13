@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { BNID_TYPE } from "@bfchain/core";
-const defaultPath = path.resolve(process.cwd(), "./genesisInfos");
+const defaultPath = path.resolve(__dirname, "./genesisInfos");
 
 export class BFChainGenesisInfo {
   private netType = "mainnet";
