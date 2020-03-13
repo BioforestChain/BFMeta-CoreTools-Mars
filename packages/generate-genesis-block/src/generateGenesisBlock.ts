@@ -6,8 +6,8 @@ import { BNID_TYPE, BFChainCore, _0 } from "@bfchain/core";
 const baseHelper = new BaseHelper();
 const config = baseHelper.getConfig();
 
-const genesisBlockPath = path.resolve(__dirname, "../../../../genesisInfos");
-const secretPath = path.resolve(__dirname, "../../../../genesisSecrets");
+const genesisBlockPath = path.resolve(process.cwd(), "./genesisInfos");
+const secretPath = path.resolve(process.cwd(), "./genesisSecrets");
 
 export class GenerateGenesisBlock {
   private netType = "testnet";

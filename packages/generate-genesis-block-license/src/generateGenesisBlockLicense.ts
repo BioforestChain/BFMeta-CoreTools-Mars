@@ -3,8 +3,8 @@ import * as path from "path";
 import { LicenseCreater } from "@bfchain/license";
 import { TRANSACTION_TYPES_BASE } from "@bfchain/core";
 import { NodeJsCryptoHelper, NodeJsKeypairHelper } from "@bfchain/coretools-generate-genesis-block";
-const licensePath = path.resolve(__dirname, "../../../../genesisInfos");
-const secretPath = path.resolve(__dirname, "../../../../genesisSecrets");
+const licensePath = path.resolve(process.cwd(), "./genesisInfos");
+const secretPath = path.resolve(process.cwd(), "./genesisSecrets");
 
 export class GenerateGenesisBlockLicense {
   private licenseConfig: BFChainLicense.LicenseJSON = {
