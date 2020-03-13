@@ -3,9 +3,9 @@ declare namespace BFChainCoreTools {
     companyName?: string;
     creditNum?: string;
     companyLocation?: string;
-    licenseExpiredHeight?: number;
-    maxPeerNum?: number;
-    maxTPS?: number;
+    licenseExpiredHeight?: string;
+    maxPeerNum?: string;
+    maxTPS?: string;
     transactionRange?: import("@bfchain/core").TRANSACTION_TYPES_BASE[];
     licenseSecret: string;
   };

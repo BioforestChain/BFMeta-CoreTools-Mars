@@ -11,9 +11,9 @@ export class GenerateGenesisBlockLicense {
     companyName: "厦门本能管家科技有限公司",
     creditNum: "88888888",
     companyLocation: "禹州广场",
-    licenseExpiredHeight: 10000000,
-    maxPeerNum: 10000,
-    maxTPS: 1000,
+    licenseExpiredHeight: "10000000",
+    maxPeerNum: "10000",
+    maxTPS: "1000",
     transactionRange: [
       TRANSACTION_TYPES_BASE.SIGNATURE,
       TRANSACTION_TYPES_BASE.DELEGATE,
