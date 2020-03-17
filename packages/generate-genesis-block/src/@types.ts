@@ -15,7 +15,7 @@ declare namespace BFChainCoreTools {
   type GenerateBlockArgv = {
     genesisSecret?: string;
     delegatesSecret?: string[];
-    lang: string;
+    lang: LANGUAGE_TYPE;
   };
 
   type GenerateBlockConfigOptins = {

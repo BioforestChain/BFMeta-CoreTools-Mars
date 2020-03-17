@@ -1,4 +1,4 @@
-import { Mnemonic, LANG_MNEMONIC_WORD_MAP } from "./helper";
+import { Mnemonic, LANG_MNEMONIC_WORD_MAP, LANGUAGES, LANGUAGE_TYPE } from "./helper";
 
 export class BFChainSecret {
   mnemonic = new Mnemonic();
@@ -20,7 +20,11 @@ export class BFChainSecret {
    * @param params
    * @param divide
    */
-  async generatePassphrase(lang = "en", params: any = {}, divide = "@") {
+  async generatePassphrase(lang = LANGUAGE_TYPE.ENGLISH, params: any = {}, divide = "@") {
+    if (!LANGUAGES.includes(lang)) {
+      throw new Error(`Unknown language`);
+    }
+
     let cryptoOptStr = "";
     if (Object.keys(params).length > 0) {
       let optionStr = "";

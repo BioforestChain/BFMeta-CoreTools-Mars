@@ -1,42 +1,11 @@
-# @bfchain/genesisBlock
+# 通用的工具类
 
-    BFChain 创世块工具类。
+## 生成创世块
 
-# 安装
+## 生成创世块的授权文件
 
-    npm install --save @bfchain/genesisBlock
+## 获取创世块和创世块的授权文件
 
-# 使用
+## 生成交易
 
-    提供生成创世块的函数，根据配置导出一个存在包内的创世块。
-
-```js
-import { GenerateGenesisBlock, BFChainGenesisBlock, FORGE_INTERVAL, CHAIN_TYPE } from "@bfchain/genesisBlock";
-import { BNID_TYPE } from "@bfchain/core";
-import { LANGUAGE_TYPE } from "@bfchain/secret";
-
-(async () => {
-    const generateBlockOptions: BFChainCoreTools.GenerateBlockConfigOptins = {
-        bnidType: BNID_TYPE.MAINNET,
-        chainType: CHAIN_TYPE.MAIN_CHAIN,
-        useLocalSecret: true,
-        randomMagic: false,
-        secretLanguage: LANGUAGE_TYPE.ENGLISH,
-    };
-    const generator = new GenerateGenesisBlock(/* generateBlockOptions */);
-    await generator.generateGenesisBlock();
-
-    const options: BFChainCoreTools.ConfigOptions = {
-        bnidType: BNID_TYPE.MAINNET,
-        chainName: "bfchain",
-        chainAssetType: "bft",
-        blockPerRound: 57,
-        forgeInterval: FORGE_INTERVAL["128_SECONDS"],
-    };
-    const bfchainGenesisBlock = new BFChainGenesisBlock(/* options */);
-
-    const genesisBlock = bfchainGenesisBlock.getGenesisBlock();
-
-    console.log(genesisBlock);
-})();
-```
+## 构建密码
