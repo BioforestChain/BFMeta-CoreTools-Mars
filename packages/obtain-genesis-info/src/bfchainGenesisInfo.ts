@@ -1,7 +1,6 @@
 import * as fs from "fs";
-import * as path from "path";
 import { BNID_TYPE } from "@bfchain/core";
-const defaultPath = path.resolve(__dirname, "./genesisInfos");
+const defaultPath = "./genesisInfos";
 
 export class BFChainGenesisInfo {
   private netType = "mainnet";
@@ -25,17 +24,20 @@ export class BFChainGenesisInfo {
     const { netType, chainName, chainAssetType, forgeInterval, blockPerRound } = this;
     const genesisBlockName = `${chainAssetType}-genesisBlock-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
     const genesisBlockPath = `${rootPath}/${genesisBlockName}`;
-
     if (!fs.existsSync(genesisBlockPath)) {
       throw new Error(`Genesis block not exists, ${genesisBlockName}`);
     }
-
-    const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON> = require(genesisBlockPath);
-
-    if (!genesisBlock) {
+    // 前端请求方式
+    // fetch(genesisBlockPath)
+    //   .then(res => {})
+    //   .catch();
+    const genesisBlockData = fs.readFileSync(genesisBlockPath);
+    if (!genesisBlockData) {
       throw new Error(`Failed to get genesisBlock, ${genesisBlockName}`);
     }
-
+    const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON> = JSON.parse(
+      genesisBlockData.toString(),
+    );
     const blockChainName = genesisBlock.remark.chainName.toLowerCase();
     if (blockChainName !== chainName) {
       throw new Error(
@@ -49,8 +51,12 @@ export class BFChainGenesisInfo {
     if (!fs.existsSync(licensePath)) {
       throw new Error(`Genesis block license not exists, ${licenseName}`);
     }
+    const licenseData = fs.readFileSync(licensePath);
+    if (!licenseData) {
+      throw new Error(`Failed to get license, ${licenseName}`);
+    }
+    const license: BFChainLicense.LicenseJSON = JSON.parse(licenseData.toString());
 
-    const license: BFChainLicense.LicenseJSON = require(licensePath);
     return {
       license,
       genesisBlock,
