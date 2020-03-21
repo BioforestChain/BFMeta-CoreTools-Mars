@@ -367,12 +367,21 @@ export class MyGenesisBlock extends TransactionBase {
     const bfchainSecret = new BFChainSecret(bfchainCore.cryptoHelper.md5());
     let genesisSecret = argv.genesisSecret;
     let delegatesSecret = argv.delegatesSecret;
-    if (!genesisSecret) {
+    if (genesisSecret === undefined) {
       genesisSecret = await bfchainSecret.generatePassphrase(argv.lang);
     }
-    if (!delegatesSecret) {
+
+    if (delegatesSecret === undefined) {
       delegatesSecret = [];
     }
+
+    do {
+      if (!delegatesSecret.includes(genesisSecret)) {
+        break;
+      }
+      genesisSecret = await bfchainSecret.generatePassphrase(argv.lang);
+    } while (true);
+
     const { address, publicKey, keypair } = await await this.getAccountBySecretAndSecondSecret(
       bfchainCore,
       genesisSecret,
@@ -394,7 +403,10 @@ export class MyGenesisBlock extends TransactionBase {
         if (tempSecret.length === totalDelegates) {
           break;
         }
-        tempSecret[tempSecret.length] = await bfchainSecret.generatePassphrase(argv.lang);
+        const newSecret = await bfchainSecret.generatePassphrase(argv.lang);
+        if (!tempSecret.includes(newSecret)) {
+          tempSecret[tempSecret.length] = newSecret;
+        }
       } while (true);
     }
 

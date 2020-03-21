@@ -37,12 +37,12 @@ export class GenerateGenesisBlock {
       bnidType === BNID_TYPE.MAINNET && (this.netType = "mainnet");
       chainType === CHAIN_TYPE.SUB_CHAIN && (this.chainType = chainType);
       useLocalSecret !== undefined && (this.useLocalSecret = useLocalSecret);
-      randomMagic && (this.randomMagic = randomMagic);
-      secretLanguage && (this.secretLanguage = secretLanguage);
-      genesisSecret && (this._genesisSecret = genesisSecret);
+      randomMagic !== undefined && (this.randomMagic = randomMagic);
+      secretLanguage !== undefined && (this.secretLanguage = secretLanguage);
+      genesisSecret !== undefined && (this._genesisSecret = genesisSecret);
       genesisDelegatesSecret && (this._delegatesSecret = genesisDelegatesSecret);
 
-      if (this.useLocalSecret && !genesisSecret) {
+      if (this.useLocalSecret && genesisSecret === undefined) {
         this._genesisSecret = config.genesisSecret;
       }
 
@@ -72,7 +72,7 @@ export class GenerateGenesisBlock {
   }
 
   private async genesisSecret() {
-    if (!this._genesisSecret) {
+    if (this._genesisSecret === undefined) {
       this._genesisSecret = await this.bfchainSecret.generatePassphrase(this.secretLanguage);
     }
     return this._genesisSecret;
