@@ -20,8 +20,8 @@ export class GenerateGenesisBlock {
   private _bfchainCore!: BFChainCore;
   private _bfchainSecret!: BFChainSecret;
 
-  private _genesisSecret: string = "";
-  private _delegatesSecret: string[] = [];
+  private _genesisSecret!: string;
+  private _delegatesSecret!: string[];
 
   constructor(options?: BFChainCoreTools.GenerateBlockConfigOptins) {
     if (options) {
@@ -79,6 +79,9 @@ export class GenerateGenesisBlock {
   }
 
   private async delegatesSecret() {
+    if (!this._delegatesSecret) {
+      this._delegatesSecret = [] as any;
+    }
     const { baseData, secretLanguage, _delegatesSecret } = this;
     const { delegates } = baseData;
     if (_delegatesSecret.length > delegates) {
