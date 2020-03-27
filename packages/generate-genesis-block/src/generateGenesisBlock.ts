@@ -10,18 +10,19 @@ const genesisBlockPath = path.resolve(process.cwd(), "./genesisInfos");
 const secretPath = path.resolve(process.cwd(), "./genesisSecrets");
 
 export class GenerateGenesisBlock {
-  private netType = "testnet";
-  private chainType = CHAIN_TYPE.MAIN_CHAIN;
-  private useLocalSecret = true;
-  private randomMagic = false;
-  private secretLanguage = LANGUAGE_TYPE.ENGLISH;
-  private baseData = testnet;
+  private __netType = "testnet";
+  private __chainType = CHAIN_TYPE.MAIN_CHAIN;
+  private __useLocalSecret = true;
+  private __randomMagic = false;
+  private __secretLanguage = LANGUAGE_TYPE.ENGLISH;
+  private __saveToFile = true;
+  private __baseData = testnet;
 
-  private _bfchainCore!: BFChainCore;
-  private _bfchainSecret!: BFChainSecret;
+  private __bfchainCore!: BFChainCore;
+  private __bfchainSecret!: BFChainSecret;
 
-  private _genesisSecret!: string;
-  private _delegatesSecret!: string[];
+  private __genesisSecret!: string;
+  private __delegatesSecret!: string[];
 
   constructor(options?: BFChainCoreTools.GenerateBlockConfigOptins) {
     if (options) {
@@ -33,56 +34,62 @@ export class GenerateGenesisBlock {
         secretLanguage,
         genesisSecret,
         genesisDelegatesSecret,
+        saveToFile,
       } = options;
-      bnidType === BNID_TYPE.MAINNET && (this.netType = "mainnet");
-      chainType === CHAIN_TYPE.SUB_CHAIN && (this.chainType = chainType);
-      useLocalSecret !== undefined && (this.useLocalSecret = useLocalSecret);
-      randomMagic !== undefined && (this.randomMagic = randomMagic);
-      secretLanguage !== undefined && (this.secretLanguage = secretLanguage);
-      genesisSecret !== undefined && (this._genesisSecret = genesisSecret);
-      genesisDelegatesSecret && (this._delegatesSecret = genesisDelegatesSecret);
+      bnidType === BNID_TYPE.MAINNET && (this.__netType = "mainnet");
+      chainType === CHAIN_TYPE.SUB_CHAIN && (this.__chainType = chainType);
+      useLocalSecret !== undefined && (this.__useLocalSecret = useLocalSecret);
+      randomMagic !== undefined && (this.__randomMagic = randomMagic);
+      secretLanguage !== undefined && (this.__secretLanguage = secretLanguage);
+      saveToFile !== undefined && (this.__saveToFile = saveToFile);
+      genesisSecret !== undefined && (this.__genesisSecret = genesisSecret);
+      genesisDelegatesSecret && (this.__delegatesSecret = genesisDelegatesSecret);
 
-      if (this.useLocalSecret && genesisSecret === undefined) {
-        this._genesisSecret = config.genesisSecret;
+      if (this.__useLocalSecret && genesisSecret === undefined) {
+        this.__genesisSecret = config.genesisSecret;
       }
 
       if (
-        this.useLocalSecret &&
+        this.__useLocalSecret &&
         (!genesisDelegatesSecret || (genesisDelegatesSecret && genesisDelegatesSecret.length === 0))
       ) {
-        this._delegatesSecret = config.delegatesSecret;
+        this.__delegatesSecret = config.delegatesSecret;
       }
     }
 
-    if (this.chainType === CHAIN_TYPE.MAIN_CHAIN) {
-      if (this.netType === "mainnet") {
-        this.baseData = mainnet;
+    if (this.__chainType === CHAIN_TYPE.MAIN_CHAIN) {
+      if (this.__netType === "mainnet") {
+        this.__baseData = mainnet;
       }
     } else {
-      if (this.netType === "testnet") {
-        this.baseData = subTestnet;
+      if (this.__netType === "testnet") {
+        this.__baseData = subTestnet;
       } else {
-        this.baseData = subMainnet;
+        this.__baseData = subMainnet;
       }
     }
 
-    if (this.randomMagic) {
-      this.baseData.magic = baseHelper.getRandomMagic();
+    if (this.__randomMagic) {
+      this.__baseData.magic = baseHelper.getRandomMagic();
     }
   }
 
   private async genesisSecret() {
-    if (this._genesisSecret === undefined) {
-      this._genesisSecret = await this.bfchainSecret.generatePassphrase(this.secretLanguage);
+    if (this.__genesisSecret === undefined) {
+      this.__genesisSecret = await this.bfchainSecret.generatePassphrase(this.__secretLanguage);
     }
-    return this._genesisSecret;
+    return this.__genesisSecret;
   }
 
   private async delegatesSecret() {
-    if (!this._delegatesSecret) {
-      this._delegatesSecret = [] as any;
+    if (!this.__delegatesSecret) {
+      this.__delegatesSecret = [] as any;
     }
-    const { baseData, secretLanguage, _delegatesSecret } = this;
+    const {
+      __baseData: baseData,
+      __secretLanguage: secretLanguage,
+      __delegatesSecret: _delegatesSecret,
+    } = this;
     const { delegates } = baseData;
     if (_delegatesSecret.length > delegates) {
       return _delegatesSecret.slice(0, delegates);
@@ -99,23 +106,23 @@ export class GenerateGenesisBlock {
         }
       } while (true);
     }
-    return this._delegatesSecret;
+    return this.__delegatesSecret;
   }
 
   get bfchainCore() {
-    if (!this._bfchainCore) {
-      this._bfchainCore = baseHelper.getBFChainCoreFactory(this.netType, {
-        remark: this.baseData,
+    if (!this.__bfchainCore) {
+      this.__bfchainCore = baseHelper.getBFChainCoreFactory(this.__netType, {
+        remark: this.__baseData,
       } as any);
     }
-    return this._bfchainCore;
+    return this.__bfchainCore;
   }
 
   get bfchainSecret() {
-    if (!this._bfchainSecret) {
-      this._bfchainSecret = new BFChainSecret(this.bfchainCore.cryptoHelper.md5());
+    if (!this.__bfchainSecret) {
+      this.__bfchainSecret = new BFChainSecret(this.bfchainCore.cryptoHelper.md5());
     }
-    return this._bfchainSecret;
+    return this.__bfchainSecret;
   }
 
   /**
@@ -123,13 +130,13 @@ export class GenerateGenesisBlock {
    *
    */
   async generateGenesisBlock(
-    baseData = this.baseData,
+    baseData = this.__baseData,
     blockPerRound?: number,
     forgeInterval?: number,
     beginEpochTime?: number,
   ) {
-    baseData.magic = this.baseData.magic;
-    const { secretLanguage, bfchainCore } = this;
+    baseData.magic = this.__baseData.magic;
+    const { __secretLanguage: secretLanguage, bfchainCore } = this;
     blockPerRound && (baseData.blockPerRound = blockPerRound);
     forgeInterval && (baseData.forgeInterval = forgeInterval);
     beginEpochTime && (baseData.beginEpochTime = beginEpochTime);
@@ -145,9 +152,11 @@ export class GenerateGenesisBlock {
       bfchainCore,
     );
     console.log("创建新的创世块完成");
-    myGenesisBlock.saveGenesisBlock(genesisBlockPath);
-    console.log(`写入创世块完成, ${genesisBlockPath}`);
-    myGenesisBlock.saveAllAccounts(secretPath);
-    console.log(`写入私钥信息完成, ${secretPath}`);
+    if (this.__saveToFile) {
+      myGenesisBlock.saveGenesisBlock(genesisBlockPath);
+      console.log(`写入创世块完成, ${genesisBlockPath}`);
+      myGenesisBlock.saveAllAccounts(secretPath);
+      console.log(`写入私钥信息完成, ${secretPath}`);
+    }
   }
 }

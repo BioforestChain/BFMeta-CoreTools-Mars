@@ -26,6 +26,7 @@ declare namespace BFChainCoreTools {
     secretLanguage?: LANGUAGE_TYPE;
     genesisSecret?: string;
     genesisDelegatesSecret?: string[];
+    saveToFile?: boolean;
   };
 
   type BlockInfoModel = {

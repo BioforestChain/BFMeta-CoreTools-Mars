@@ -8,5 +8,6 @@ declare namespace BFChainCoreTools {
     maxTPS?: string;
     transactionRange?: import("@bfchain/core").TRANSACTION_TYPES_BASE[];
     licenseSecret: string;
+    saveToFile?: boolean;
   };
 }

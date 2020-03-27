@@ -7,7 +7,7 @@ const licensePath = path.resolve(process.cwd(), "./genesisInfos");
 const secretPath = path.resolve(process.cwd(), "./genesisSecrets");
 
 export class GenerateGenesisBlockLicense {
-  private licenseConfig: BFChainLicense.LicenseJSON = {
+  private __licenseConfig: BFChainLicense.LicenseJSON = {
     companyName: "厦门本能管家科技有限公司",
     creditNum: "88888888",
     companyLocation: "禹州广场",
@@ -49,13 +49,14 @@ export class GenerateGenesisBlockLicense {
     signature: "",
   };
 
-  private licenseSecret: string;
+  private __licenseSecret: string;
 
-  private assetType: string;
-  private blockPerRound: number;
-  private forgeInterval: number;
+  private __assetType: string;
+  private __blockPerRound: number;
+  private __forgeInterval: number;
+  private __saveToFile = true;
 
-  private netType: string;
+  private __netType: string;
 
   constructor(
     options: BFChainCoreTools.LicenseConfigOptions,
@@ -71,58 +72,60 @@ export class GenerateGenesisBlockLicense {
       maxTPS,
       transactionRange,
       licenseSecret,
+      saveToFile,
     } = options;
 
-    companyName && (this.licenseConfig.companyName = companyName);
-    creditNum && (this.licenseConfig.creditNum = creditNum);
-    companyLocation && (this.licenseConfig.companyLocation = companyLocation);
-    licenseExpiredHeight && (this.licenseConfig.licenseExpiredHeight = licenseExpiredHeight);
-    maxPeerNum && (this.licenseConfig.maxPeerNum = maxPeerNum);
-    maxTPS && (this.licenseConfig.maxTPS = maxTPS);
-    transactionRange && (this.licenseConfig.transactionRange = transactionRange);
+    companyName && (this.__licenseConfig.companyName = companyName);
+    creditNum && (this.__licenseConfig.creditNum = creditNum);
+    companyLocation && (this.__licenseConfig.companyLocation = companyLocation);
+    licenseExpiredHeight && (this.__licenseConfig.licenseExpiredHeight = licenseExpiredHeight);
+    maxPeerNum && (this.__licenseConfig.maxPeerNum = maxPeerNum);
+    maxTPS && (this.__licenseConfig.maxTPS = maxTPS);
+    transactionRange && (this.__licenseConfig.transactionRange = transactionRange);
+    saveToFile !== undefined && (this.__saveToFile = saveToFile);
 
     if (!licenseSecret) {
       throw new Error("Config licenseSecret is required");
     }
-    this.licenseSecret = licenseSecret;
+    this.__licenseSecret = licenseSecret;
 
     const { magic, assetType, blockPerRound, forgeInterval, signature } = blockInfo;
     if (!magic) {
       throw new Error("BlockInfo magic is required");
     }
-    this.licenseConfig.genesisBlockMagic = magic;
+    this.__licenseConfig.genesisBlockMagic = magic;
 
     if (!assetType) {
       throw new Error("BlockInfo assetType is required");
     }
-    this.assetType = assetType;
+    this.__assetType = assetType;
 
     if (!blockPerRound) {
       throw new Error("BlockInfo blockPerRound is required");
     }
-    this.blockPerRound = blockPerRound;
+    this.__blockPerRound = blockPerRound;
 
     if (!forgeInterval) {
       throw new Error("BlockInfo forgeInterval is required");
     }
-    this.forgeInterval = forgeInterval;
+    this.__forgeInterval = forgeInterval;
 
     if (!signature) {
       throw new Error("BlockInfo signature is required");
     }
-    this.licenseConfig.genesisBlockHash = signature;
+    this.__licenseConfig.genesisBlockHash = signature;
 
     if (!netType) {
       throw new Error("NetType is required");
     }
-    this.netType = netType;
+    this.__netType = netType;
   }
 
   /**
    * 生成创世块证书
    *
    */
-  async createLicense(licenseConfig = this.licenseConfig, licenseSecret = this.licenseSecret) {
+  async createLicense(licenseConfig = this.__licenseConfig, licenseSecret = this.__licenseSecret) {
     const keypair = await NodeJsKeypairHelper.create(
       await NodeJsCryptoHelper.sha256()
         .update(licenseSecret)
@@ -143,21 +146,25 @@ export class GenerateGenesisBlockLicense {
     const licenseJson = licenseCreater.sign();
     console.log("创建新的证书完成");
 
-    if (!fs.existsSync(licensePath)) {
-      fs.mkdirSync(licensePath, { recursive: true });
+    if (this.__saveToFile) {
+      if (!fs.existsSync(licensePath)) {
+        fs.mkdirSync(licensePath, { recursive: true });
+      }
+
+      const { __assetType, __blockPerRound, __forgeInterval, __netType } = this;
+      const licenseName = `${__assetType}-license-${__netType}-${__blockPerRound}b-${__forgeInterval}s.json`;
+      fs.writeFileSync(`${licensePath}/${licenseName}`, JSON.stringify(licenseJson, null, 4));
+      console.log(`写入新的证书完成, ${licenseName}`);
+
+      if (!fs.existsSync(secretPath)) {
+        fs.mkdirSync(secretPath, { recursive: true });
+      }
+
+      const licenseSecretName = `${__assetType}-licenseSecret-${__netType}-${__blockPerRound}b-${__forgeInterval}s.json`;
+      fs.writeFileSync(`${secretPath}/${licenseSecretName}`, JSON.stringify(keypairJson, null, 4));
+      console.log(`写入公私钥信息完成, ${licenseSecretName}`);
     }
 
-    const { assetType, blockPerRound, forgeInterval, netType } = this;
-    const licenseName = `${assetType}-license-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
-    fs.writeFileSync(`${licensePath}/${licenseName}`, JSON.stringify(licenseJson, null, 4));
-    console.log(`写入新的证书完成, ${licenseName}`);
-
-    if (!fs.existsSync(secretPath)) {
-      fs.mkdirSync(secretPath, { recursive: true });
-    }
-
-    const licenseSecretName = `${assetType}-licenseSecret-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
-    fs.writeFileSync(`${secretPath}/${licenseSecretName}`, JSON.stringify(keypairJson, null, 4));
-    console.log(`写入公私钥信息完成, ${licenseSecretName}`);
+    return licenseJson;
   }
 }
