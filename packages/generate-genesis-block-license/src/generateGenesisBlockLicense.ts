@@ -54,7 +54,7 @@ export class GenerateGenesisBlockLicense {
   private __assetType: string;
   private __blockPerRound: number;
   private __forgeInterval: number;
-  private __saveToFile = true;
+  private __saveToFile = false;
 
   private __netType: string;
 

@@ -66,6 +66,7 @@ function createTwoLicense(options: BFChainCoreTools.LicenseConfigOptions) {
 
   const options: BFChainCoreTools.LicenseConfigOptions = {
     licenseSecret: "123",
+    saveToFile: true,
   };
 
   if (one) {

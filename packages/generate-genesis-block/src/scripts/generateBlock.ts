@@ -21,6 +21,7 @@ async function generateGenesisBlock(
       useLocalSecret: true,
       randomMagic: false,
       secretLanguage: LANGUAGE_TYPE.ENGLISH,
+      saveToFile: true,
     };
 
     await generateGenesisBlock(testOptions);

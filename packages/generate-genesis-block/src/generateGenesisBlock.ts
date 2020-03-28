@@ -15,7 +15,7 @@ export class GenerateGenesisBlock {
   private __useLocalSecret = true;
   private __randomMagic = false;
   private __secretLanguage = LANGUAGE_TYPE.ENGLISH;
-  private __saveToFile = true;
+  private __saveToFile = false;
   private __baseData = testnet;
 
   private __bfchainCore!: BFChainCore;
@@ -142,7 +142,7 @@ export class GenerateGenesisBlock {
     beginEpochTime && (baseData.beginEpochTime = beginEpochTime);
     const genesisSecret = await this.genesisSecret();
     const delegatesSecret = await this.delegatesSecret();
-    await myGenesisBlock.generateGenesisBlock(
+    const { genesisBlock, allAccount } = await myGenesisBlock.generateGenesisBlock(
       {
         genesisSecret,
         delegatesSecret,
@@ -158,5 +158,6 @@ export class GenerateGenesisBlock {
       myGenesisBlock.saveAllAccounts(secretPath);
       console.log(`写入私钥信息完成, ${secretPath}`);
     }
+    return { genesisBlock, allAccount };
   }
 }
