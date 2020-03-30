@@ -18,13 +18,13 @@ import type {} from "@bfchain/coretools";
 
   const { genesisBlock, license } = bfchainGenesisBlock.getGenesisInfo();
 
-  // const bfchainCore = baseHelper.getBFChainCoreFactory("testnet", genesisBlock);
+  const bfchainCore = baseHelper.getBFChainCoreFactory("testnet", genesisBlock);
 
-  // const xx = await bfchainCore.block.recombineBlock(genesisBlock);
+  const xx = await bfchainCore.block.recombineBlock(genesisBlock);
 
-  // await bfchainCore.block.getBlockFactoryFromHeight(xx.height).verify(xx);
+  await bfchainCore.block.getBlockFactoryFromHeight(xx.height).verify(xx);
 
-  // await bfchainCore.blockHelper.verifyBlockSignature(xx);
+  await bfchainCore.blockHelper.verifyBlockSignature(xx);
 
   console.log(genesisBlock);
 
