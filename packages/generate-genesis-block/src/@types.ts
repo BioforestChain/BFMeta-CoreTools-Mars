@@ -1,6 +1,4 @@
 declare namespace BFChainCoreTools {
-  type CHAIN_TYPE = import("./helper/constants").CHAIN_TYPE;
-
   type LANGUAGE_TYPE = import("@bfchain/coretools-secret").LANGUAGE_TYPE;
 
   type AccountModel = {
@@ -20,7 +18,6 @@ declare namespace BFChainCoreTools {
 
   type GenerateBlockConfigOptins = {
     bnidType?: BNID_TYPE;
-    chainType?: CHAIN_TYPE;
     useLocalSecret?: boolean;
     randomMagic?: boolean;
     secretLanguage?: LANGUAGE_TYPE;

@@ -1,8 +1,8 @@
 import * as path from "path";
 import { myGenesisBlock } from "./helper";
-import { BaseHelper, testnet, mainnet, subTestnet, subMainnet, CHAIN_TYPE } from "./helper";
+import { BaseHelper, testnet, mainnet } from "./helper";
 import { BFChainSecret, LANGUAGE_TYPE } from "@bfchain/coretools-secret";
-import { BNID_TYPE, BFChainCore, _0 } from "@bfchain/core";
+import { BNID_TYPE, BFChainCore } from "@bfchain/core";
 const baseHelper = new BaseHelper();
 const config = baseHelper.getConfig();
 
@@ -11,7 +11,6 @@ const secretPath = path.resolve(process.cwd(), "./genesisSecrets");
 
 export class GenerateGenesisBlock {
   private __netType = "testnet";
-  private __chainType = CHAIN_TYPE.MAIN_CHAIN;
   private __useLocalSecret = true;
   private __randomMagic = false;
   private __secretLanguage = LANGUAGE_TYPE.ENGLISH;
@@ -28,7 +27,6 @@ export class GenerateGenesisBlock {
     if (options) {
       const {
         bnidType,
-        chainType,
         useLocalSecret,
         randomMagic,
         secretLanguage,
@@ -37,7 +35,6 @@ export class GenerateGenesisBlock {
         saveToFile,
       } = options;
       bnidType === BNID_TYPE.MAINNET && (this.__netType = "mainnet");
-      chainType === CHAIN_TYPE.SUB_CHAIN && (this.__chainType = chainType);
       useLocalSecret !== undefined && (this.__useLocalSecret = useLocalSecret);
       randomMagic !== undefined && (this.__randomMagic = randomMagic);
       secretLanguage !== undefined && (this.__secretLanguage = secretLanguage);
@@ -57,16 +54,8 @@ export class GenerateGenesisBlock {
       }
     }
 
-    if (this.__chainType === CHAIN_TYPE.MAIN_CHAIN) {
-      if (this.__netType === "mainnet") {
-        this.__baseData = mainnet;
-      }
-    } else {
-      if (this.__netType === "testnet") {
-        this.__baseData = subTestnet;
-      } else {
-        this.__baseData = subMainnet;
-      }
+    if (this.__netType === "mainnet") {
+      this.__baseData = mainnet;
     }
 
     if (this.__randomMagic) {

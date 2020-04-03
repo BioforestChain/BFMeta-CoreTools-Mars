@@ -277,13 +277,13 @@ export class MyGenesisBlock extends TransactionBase {
           sourceIP: "",
           storage: {
             key: "name",
-            value: `bnqkl.${bfchainCore.config.chainName}`,
+            value: bfchainCore.config.genesisBlock.remark.genesisNodeAddress,
           },
         },
         {
           sourceChainName: bfchainCore.config.chainName,
           sourceChainMagic: bfchainCore.config.magic,
-          name: `bnqkl.${bfchainCore.config.chainName}`,
+          name: bfchainCore.config.genesisBlock.remark.genesisNodeAddress,
           operationType: LOCATION_NAME_OPERATION_TYPE.REGISTRATION,
         },
         {
@@ -327,13 +327,13 @@ export class MyGenesisBlock extends TransactionBase {
           sourceIP: "",
           storage: {
             key: "name",
-            value: `bnqkl.${bfchainCore.config.chainName}`,
+            value: bfchainCore.config.genesisBlock.remark.genesisNodeAddress,
           },
         },
         {
           sourceChainName: bfchainCore.config.chainName,
           sourceChainMagic: bfchainCore.config.magic,
-          name: `bnqkl.${bfchainCore.config.chainName}`,
+          name: bfchainCore.config.genesisBlock.remark.genesisNodeAddress,
           operationType: RECORD_OPERATION_TYPE.ADD,
           addRecord: record,
         },
