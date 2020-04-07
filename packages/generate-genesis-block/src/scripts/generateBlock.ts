@@ -24,7 +24,12 @@ async function generateGenesisBlock(
 
     await generateGenesisBlock(testOptions);
 
-    await generateGenesisBlock(testOptions, 10, 10);
+    await generateGenesisBlock(
+      testOptions,
+      10,
+      10,
+      new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
+    );
 
     await generateGenesisBlock(
       testOptions,
