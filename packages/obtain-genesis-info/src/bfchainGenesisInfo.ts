@@ -21,9 +21,51 @@ export class BFChainGenesisInfo {
     }
   }
 
+  getGenesisBlockName(
+    netType = this.netType,
+    chainAssetType = this.chainAssetType,
+    forgeInterval = this.forgeInterval,
+    blockPerRound = this.blockPerRound,
+  ) {
+    return `${chainAssetType}-genesisBlock-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
+  }
+
+  getGenesisBlockLicenseName(
+    netType = this.netType,
+    chainAssetType = this.chainAssetType,
+    forgeInterval = this.forgeInterval,
+    blockPerRound = this.blockPerRound,
+  ) {
+    return `${chainAssetType}-license-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
+  }
+
+  getGenesisBlockList(rootPath = defaultPath) {
+    if (!fs.existsSync(rootPath)) {
+      throw new Error(`Genesis block directory not exists, ${rootPath}`);
+    }
+    const files = fs.readdirSync(rootPath);
+    return files;
+  }
+
+  getGenesisBlockFile(options: Required<BFChainCoreTools.ConfigOptions>, rootPath = defaultPath) {
+    const genesisBlockName = this.getGenesisBlockName(...(options as any));
+    const genesisBlockPath = `${rootPath}/${genesisBlockName}`;
+    if (!fs.existsSync(genesisBlockPath)) {
+      throw new Error(`Genesis block not exists, ${genesisBlockName}`);
+    }
+    const genesisBlockData = fs.readFileSync(genesisBlockPath);
+    if (!genesisBlockData) {
+      throw new Error(`Failed to get genesisBlock, ${genesisBlockName}`);
+    }
+    const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON> = JSON.parse(
+      genesisBlockData.toString(),
+    );
+    return genesisBlock;
+  }
+
   getGenesisInfo(rootPath = defaultPath) {
-    const { netType, chainName, chainAssetType, forgeInterval, blockPerRound } = this;
-    const genesisBlockName = `${chainAssetType}-genesisBlock-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
+    const { chainName } = this;
+    const genesisBlockName = this.getGenesisBlockName();
     const genesisBlockPath = `${rootPath}/${genesisBlockName}`;
     if (!fs.existsSync(genesisBlockPath)) {
       throw new Error(`Genesis block not exists, ${genesisBlockName}`);
@@ -46,7 +88,7 @@ export class BFChainGenesisInfo {
       );
     }
 
-    const licenseName = `${chainAssetType}-license-${netType}-${blockPerRound}b-${forgeInterval}s.json`;
+    const licenseName = this.getGenesisBlockLicenseName();
     const licensePath = `${rootPath}/${licenseName}`;
 
     if (!fs.existsSync(licensePath)) {
