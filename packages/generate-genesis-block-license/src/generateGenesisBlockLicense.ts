@@ -8,12 +8,12 @@ const secretPath = path.resolve(process.cwd(), "./genesisSecrets");
 
 export class GenerateGenesisBlockLicense {
   private __licenseConfig: BFChainLicense.LicenseJSON = {
-    companyName: "厦门本能管家科技有限公司",
-    creditNum: "88888888",
-    companyLocation: "禹州广场",
-    licenseExpiredHeight: "10000000",
-    maxPeerNum: "10000",
-    maxTPS: "1000",
+    companyName: "Instinct Blockchain Technology(Malta) Limited",
+    creditNum: "C83898",
+    companyLocation: "SmartCity Malta,SCM 01,Floor 4, 401, Ricasoli,ll-Kalkara,Malta",
+    licenseExpiredHeight: "10000000000000000000000000000000000000000000000000000000000000000",
+    maxPeerNum: "100000000000000000000000000000000",
+    maxTPS: "10000000",
     transactionRange: [
       TRANSACTION_TYPES_BASE.SIGNATURE,
       TRANSACTION_TYPES_BASE.DELEGATE,
