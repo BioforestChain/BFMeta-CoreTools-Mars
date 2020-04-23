@@ -2,7 +2,7 @@ import { Mnemonic, LANG_MNEMONIC_WORD_MAP, LANGUAGES, LANGUAGE_TYPE } from "./he
 
 export class BFChainSecret {
   mnemonic = new Mnemonic();
-  constructor(private md5: BFChainCore.CryptoAsyncHash) {}
+  constructor(private cryptoHelper: BFChainCore.CryptoHelperInterface) {}
 
   /**
    * 主密码是否合法
@@ -31,7 +31,10 @@ export class BFChainSecret {
       for (const key in params) {
         optionStr += params[key];
       }
-      cryptoOptStr = await this.md5.update(optionStr).digest("hex");
+      cryptoOptStr = await this.cryptoHelper
+        .md5()
+        .update(optionStr)
+        .digest("hex");
       const pattern = /.{4}/g;
       const cryptoArray = cryptoOptStr.match(pattern);
       if (cryptoArray && cryptoArray.length > 0) {

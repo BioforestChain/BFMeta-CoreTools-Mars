@@ -109,7 +109,7 @@ export class GenerateGenesisBlock {
 
   get bfchainSecret() {
     if (!this.__bfchainSecret) {
-      this.__bfchainSecret = new BFChainSecret(this.bfchainCore.cryptoHelper.md5());
+      this.__bfchainSecret = new BFChainSecret(this.bfchainCore.cryptoHelper);
     }
     return this.__bfchainSecret;
   }

@@ -364,7 +364,7 @@ export class MyGenesisBlock extends TransactionBase {
     bfchainCore: BFChainCore,
   ) {
     baseData.bnid === "b" && (this.netType = "mainnet");
-    const bfchainSecret = new BFChainSecret(bfchainCore.cryptoHelper.md5());
+    const bfchainSecret = new BFChainSecret(bfchainCore.cryptoHelper);
     let genesisSecret = argv.genesisSecret;
     let delegatesSecret = argv.delegatesSecret;
     if (genesisSecret === undefined) {
