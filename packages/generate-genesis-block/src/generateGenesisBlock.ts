@@ -125,6 +125,7 @@ export class GenerateGenesisBlock {
     beginEpochTime?: number,
   ) {
     baseData.magic = this.__baseData.magic;
+    this.__baseData = baseData;
     const { __secretLanguage: secretLanguage, bfchainCore } = this;
     blockPerRound && (baseData.blockPerRound = blockPerRound);
     forgeInterval && (baseData.forgeInterval = forgeInterval);
