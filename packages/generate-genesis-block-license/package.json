@@ -1,6 +1,6 @@
 {
   "name": "@bfchain/coretools-generate-genesis-block-license",
-  "version": "1.4.21",
+  "version": "1.4.22",
   "description": "",
   "main": "build/cjs/index.js",
   "module": "build/esm/index.js",
@@ -11,12 +11,15 @@
   "author": "BFChain Team",
   "license": "MIT",
   "dependencies": {
-    "@bfchain/core": "^5.12.24",
-    "@bfchain/coretools-generate-genesis-block": "1.4.21",
-    "@bfchain/coretools-typings": "1.4.21",
+    "@bfchain/core": "^5.12.32",
+    "@bfchain/coretools-generate-genesis-block": "1.4.22",
+    "@bfchain/coretools-typings": "1.4.22",
     "@bfchain/license": "^2.1.0",
-    "@bfchain/protobuf": "4.0.7",
-    "@bfchain/util": "^4.6.3"
+    "@bfchain/protobuf": "4.0.12",
+    "@bfchain/util": "^4.6.13"
   },
-  "gitHead": "513e507b1d7d451c8a2010e501bc28117cdfd0c1"
+  "gitHead": "513e507b1d7d451c8a2010e501bc28117cdfd0c1",
+  "files": [
+    "build"
+  ]
 }
