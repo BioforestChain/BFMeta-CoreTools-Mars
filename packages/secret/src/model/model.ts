@@ -5,7 +5,7 @@ declare module "unorm" {
   export = zz;
 }
 
-declare module "bitcore-lib" {
+declare module "bn.js" {
   const zz: any;
   export = zz;
 }

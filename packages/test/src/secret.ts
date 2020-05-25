@@ -6,13 +6,7 @@ const bfchainSecret = new BFChainSecret(NodeJsCryptoHelper);
   console.log(await bfchainSecret.generatePassphrase(LANGUAGE_TYPE.JAPANESE, { remark: "123" }));
   console.log(await bfchainSecret.generatePassphrase(LANGUAGE_TYPE.JAPANESE, { remark: "456" }));
   const xx =
-    "してい　あらすじ　はってん　かいすいよく　たやすい　たいえき　こちょう　ぱそこん　めずらしい　にちようび　おおう　ちるど　すわる　めまい　ふかい　はむかう　せすじ　こうどう　しゅらば　のこる　だいどころ　したぎ　こわもて　めいえん";
+    "qqq@してい　あらすじ　はってん　かいすいよく　たやすい　たいえき　こちょう　ぱそこん　めずらしい　にちようび　おおう　ちるど　すわる　めまい　ふかい　はむかう　せすじ　こうどう　しゅらば　のこる　だいどころ　したぎ　こわもて　めいえん";
 
-  console.log(bfchainSecret.isValidSecret(xx));
+  console.log(await bfchainSecret.isValidSecret(xx));
 })();
-
-class Test {
-  aa = 123;
-
-  constructor() {}
-}

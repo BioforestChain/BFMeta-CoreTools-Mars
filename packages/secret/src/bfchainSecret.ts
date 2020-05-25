@@ -1,7 +1,7 @@
 import { Mnemonic, LANG_MNEMONIC_WORD_MAP, LANGUAGES, LANGUAGE_TYPE } from "./helper";
 
 export class BFChainSecret {
-  mnemonic = new Mnemonic();
+  mnemonic = new Mnemonic(this.cryptoHelper);
   constructor(private cryptoHelper: BFChainCore.CryptoHelperInterface) {}
 
   /**
@@ -9,8 +9,8 @@ export class BFChainSecret {
    *
    * @param secret
    */
-  isValidSecret(secret: string): boolean {
-    return this.mnemonic.isValid(secret);
+  async isValidSecret(secret: string) {
+    return await this.mnemonic.isValid(secret);
   }
 
   /**
@@ -43,9 +43,7 @@ export class BFChainSecret {
       cryptoOptStr += divide;
     }
 
-    this.mnemonic.generateMnemonic(256, LANG_MNEMONIC_WORD_MAP.get(lang));
-
-    const password: string = this.mnemonic.toString();
+    const password = await this.mnemonic.generateMnemonic(256, LANG_MNEMONIC_WORD_MAP.get(lang));
 
     return cryptoOptStr + password;
   }
