@@ -13,6 +13,7 @@ export class GenerateGenesisBlock {
   private __netType = "testnet";
   private __useLocalSecret = true;
   private __randomMagic = false;
+  private __beginEpochTime!: number;
   private __secretLanguage = LANGUAGE_TYPE.ENGLISH;
   private __saveToFile = false;
   private __baseData = testnet;
@@ -33,6 +34,7 @@ export class GenerateGenesisBlock {
         genesisSecret,
         genesisDelegatesSecret,
         saveToFile,
+        beginEpochTime,
       } = options;
       bnidType === BNID_TYPE.MAINNET && (this.__netType = "mainnet");
       useLocalSecret !== undefined && (this.__useLocalSecret = useLocalSecret);
@@ -41,6 +43,7 @@ export class GenerateGenesisBlock {
       saveToFile !== undefined && (this.__saveToFile = saveToFile);
       genesisSecret !== undefined && (this.__genesisSecret = genesisSecret);
       genesisDelegatesSecret && (this.__delegatesSecret = genesisDelegatesSecret);
+      beginEpochTime && (this.__beginEpochTime = beginEpochTime);
 
       if (this.__useLocalSecret && genesisSecret === undefined) {
         this.__genesisSecret = config.genesisSecret;
@@ -60,6 +63,9 @@ export class GenerateGenesisBlock {
 
     if (this.__randomMagic) {
       this.__baseData.magic = baseHelper.getRandomMagic();
+    }
+    if (this.__beginEpochTime) {
+      this.__baseData.beginEpochTime = this.__beginEpochTime;
     }
   }
 
