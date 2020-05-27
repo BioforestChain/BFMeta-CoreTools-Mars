@@ -20,6 +20,7 @@ declare namespace BFChainCoreTools {
     bnidType?: BNID_TYPE;
     useLocalSecret?: boolean;
     randomMagic?: boolean;
+    beginEpochTime?: number;
     secretLanguage?: LANGUAGE_TYPE;
     genesisSecret?: string;
     genesisDelegatesSecret?: string[];
