@@ -1,11 +1,12 @@
 import { heights } from "./heights";
 import { rewards } from "./rewards";
+import { BNID_TYPE } from "@bfchain/core";
 
 export const testnet: BFChainCore.GenesisBlockRemarkJSON = {
   chainName: "bfchain",
   assetType: "BFT",
   magic: "5F720C81E82CFC99",
-  bnid: "c",
+  bnid: BNID_TYPE.TESTNET,
   // beginEpochTime: new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
   beginEpochTime: new Date(new Date("2020-01-01").setHours(0, 0, 0, 0)).getTime(),
   genesisNodeAddress: "ibt.bfchain",
@@ -124,7 +125,7 @@ export const mainnet: BFChainCore.GenesisBlockRemarkJSON = {
   chainName: "bfchain",
   assetType: "BFT",
   magic: "123456789A",
-  bnid: "b",
+  bnid: BNID_TYPE.MAINNET,
   beginEpochTime: new Date(new Date("2020-01-01").setHours(0, 0, 0, 0)).getTime(),
   genesisNodeAddress: "ibt.bfchain",
   generateTotalAmount: "244645364561314071",

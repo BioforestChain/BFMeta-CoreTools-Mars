@@ -453,7 +453,12 @@ export class MyGenesisBlock extends TransactionBase {
     let count = 0;
     const transactionInBlock: BFChainCore.TransactionInBlock[] = [];
     const height = 1;
+    const statistics = Resolve(BlockBaseStatisticsHelper, bfchainCore.moduleMap);
+    const taskname = `coretools-generateBlock-${height}-transactions-${Math.random()}`;
+    const statisticsInfoStr = `generateGenesisBlock`;
+    const statisticsInfo = statistics.forceGetStatisticsInfoByBlock(taskname, statisticsInfoStr);
     const eventEmitter = new QueneEventEmitter() as BFChainCore.ApplyTransactionEventEmitter<{}>;
+    eventEmitter.taskname = taskname;
     eventEmitter.on("verifyTransactionProfOfWork", ({ transaction, count }) => {
       return bfchainCore.transactionHelper.checkTransactionProfOfWork(
         transaction.signatureBuffer,
@@ -461,8 +466,6 @@ export class MyGenesisBlock extends TransactionBase {
         "0",
       );
     });
-    const statistics = Resolve(BlockBaseStatisticsHelper, bfchainCore.moduleMap);
-    const statisticsInfo = statistics.forceGetStatisticsInfoByBlock(height, "generateGenesisBlock");
     statistics.bindApplyTransactionEventEmiter(eventEmitter, statisticsInfo);
     for (let i = 0; i < txWithIndexList.length; i++) {
       const { index, trs } = txWithIndexList[i];
@@ -535,7 +538,7 @@ export class MyGenesisBlock extends TransactionBase {
       keypair,
       eventEmitter as any,
     );
-    statisticsInfo.unref("generateGenesisBlock");
+    statisticsInfo.unref(statisticsInfoStr);
 
     this.setTxs();
 

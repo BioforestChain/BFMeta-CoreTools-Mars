@@ -38,6 +38,13 @@ async function generateGenesisBlock(
       new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
     );
 
+    await generateGenesisBlock(
+      testOptions,
+      10,
+      128,
+      new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
+    );
+
     const mainOptions: BFChainCoreTools.GenerateBlockConfigOptins = {
       bnidType: BNID_TYPE.MAINNET,
       useLocalSecret: true,
