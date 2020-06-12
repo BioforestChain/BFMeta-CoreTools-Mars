@@ -22,8 +22,6 @@ async function generateGenesisBlock(
       saveToFile: true,
     };
 
-    await generateGenesisBlock(testOptions);
-
     await generateGenesisBlock(
       testOptions,
       10,
@@ -41,6 +39,13 @@ async function generateGenesisBlock(
     await generateGenesisBlock(
       testOptions,
       10,
+      128,
+      new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
+    );
+
+    await generateGenesisBlock(
+      testOptions,
+      57,
       128,
       new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
     );
