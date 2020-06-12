@@ -1,5 +1,5 @@
 declare namespace BFChainCoreTools {
-  type LANGUAGE_TYPE = import("@bfchain/coretools-secret").LANGUAGE_TYPE;
+  type SECRET_LANGUAGE_TYPE = import("@bfchain/coretools-secret").SECRET_LANGUAGE_TYPE;
 
   type AccountModel = {
     address?: string;
@@ -13,7 +13,7 @@ declare namespace BFChainCoreTools {
   type GenerateBlockArgv = {
     genesisSecret?: string;
     delegatesSecret?: string[];
-    lang: LANGUAGE_TYPE;
+    lang: SECRET_LANGUAGE_TYPE;
   };
 
   type GenerateBlockConfigOptins = {
@@ -21,7 +21,7 @@ declare namespace BFChainCoreTools {
     useLocalSecret?: boolean;
     randomMagic?: boolean;
     beginEpochTime?: number;
-    secretLanguage?: LANGUAGE_TYPE;
+    secretLanguage?: SECRET_LANGUAGE_TYPE;
     genesisSecret?: string;
     genesisDelegatesSecret?: string[];
     saveToFile?: boolean;

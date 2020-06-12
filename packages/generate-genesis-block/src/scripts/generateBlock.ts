@@ -1,6 +1,6 @@
 import { GenerateGenesisBlock } from "../generateGenesisBlock";
 import { BNID_TYPE } from "@bfchain/core";
-import { LANGUAGE_TYPE } from "@bfchain/coretools-secret";
+import { SECRET_LANGUAGE_TYPE } from "@bfchain/coretools-secret";
 
 async function generateGenesisBlock(
   options: BFChainCoreTools.GenerateBlockConfigOptins,
@@ -17,8 +17,8 @@ async function generateGenesisBlock(
     const testOptions: BFChainCoreTools.GenerateBlockConfigOptins = {
       bnidType: BNID_TYPE.TESTNET,
       useLocalSecret: true,
-      randomMagic: false,
-      secretLanguage: LANGUAGE_TYPE.ENGLISH,
+      randomMagic: true,
+      secretLanguage: SECRET_LANGUAGE_TYPE.ENGLISH,
       saveToFile: true,
     };
 
@@ -54,7 +54,7 @@ async function generateGenesisBlock(
       bnidType: BNID_TYPE.MAINNET,
       useLocalSecret: true,
       randomMagic: false,
-      secretLanguage: LANGUAGE_TYPE.ENGLISH,
+      secretLanguage: SECRET_LANGUAGE_TYPE.ENGLISH,
     };
 
     await generateGenesisBlock(mainOptions);

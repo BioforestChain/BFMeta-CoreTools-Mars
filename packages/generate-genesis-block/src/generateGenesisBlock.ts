@@ -1,7 +1,7 @@
 import * as path from "path";
 import { myGenesisBlock } from "./helper";
 import { BaseHelper, testnet, mainnet } from "./helper";
-import { BFChainSecret, LANGUAGE_TYPE } from "@bfchain/coretools-secret";
+import { BFChainSecret, SECRET_LANGUAGE_TYPE } from "@bfchain/coretools-secret";
 import { BNID_TYPE, BFChainCore } from "@bfchain/core";
 const baseHelper = new BaseHelper();
 const config = baseHelper.getConfig();
@@ -14,7 +14,7 @@ export class GenerateGenesisBlock {
   private __useLocalSecret = true;
   private __randomMagic = false;
   private __beginEpochTime!: number;
-  private __secretLanguage = LANGUAGE_TYPE.ENGLISH;
+  private __secretLanguage = SECRET_LANGUAGE_TYPE.ENGLISH;
   private __saveToFile = false;
   private __baseData = testnet;
 

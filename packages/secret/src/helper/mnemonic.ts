@@ -1,13 +1,12 @@
 import BN from "bn.js";
 import * as unorm from "unorm";
 import * as crypto from "crypto";
-import { LANG_MNEMONIC_WORD_MAP } from "./constants";
+import { SECRET_LANGUAGE_WORDS_MAP } from "./constants";
 import { BaseHelper } from "./baseHelper";
 
 export class Mnemonic {
   constructor(private cryptoHelper: BFChainCore.CryptoHelperInterface) {}
   private baseHelper = new BaseHelper();
-  phrase!: string;
 
   async fromSeed(seed: Buffer, wordlist: string[]) {
     if (!Buffer.isBuffer(seed)) {
@@ -25,7 +24,7 @@ export class Mnemonic {
     if (!mnemonic) {
       return undefined;
     }
-    for (const [name, dict] of LANG_MNEMONIC_WORD_MAP) {
+    for (const [name, dict] of SECRET_LANGUAGE_WORDS_MAP) {
       if (this._belongsToWordlist(mnemonic, dict)) {
         return dict;
       }
@@ -81,7 +80,7 @@ export class Mnemonic {
     }
 
     let ret = "";
-    if (wordlist === LANG_MNEMONIC_WORD_MAP.get("jp")) {
+    if (wordlist === SECRET_LANGUAGE_WORDS_MAP.get("jp")) {
       ret = mnemonic.join("\u3000");
     } else {
       ret = mnemonic.join(" ");
@@ -126,11 +125,12 @@ export class Mnemonic {
     // handle data overloading
     let ent = 0;
     let seed = Buffer.from("");
+    let phrase: string | undefined;
     if (Buffer.isBuffer(data)) {
       seed = data;
       ent = seed.length * 8;
     } else if (this.baseHelper.isString(data)) {
-      this.phrase = unorm.nfkd(data);
+      phrase = unorm.nfkd(data);
     } else if (this.baseHelper.isNaturalNumber(data)) {
       ent = data as number;
     } else if (data) {
@@ -139,12 +139,12 @@ export class Mnemonic {
     ent = ent || 128;
 
     // check and detect wordlist
-    wordlist = wordlist || this._getDictionary(this.phrase);
-    if (this.phrase && !wordlist) {
-      throw new Error(this.phrase);
+    wordlist = wordlist || this._getDictionary(phrase);
+    if (phrase && !wordlist) {
+      throw new Error(phrase);
     }
 
-    const defaultDirt = LANG_MNEMONIC_WORD_MAP.get("en");
+    const defaultDirt = SECRET_LANGUAGE_WORDS_MAP.get("en");
     if (!defaultDirt) {
       throw new Error(defaultDirt);
     }
@@ -152,21 +152,21 @@ export class Mnemonic {
     wordlist = wordlist || defaultDirt;
 
     if (seed && seed.length > 0) {
-      this.phrase = await this._entropy2mnemonic(seed, wordlist);
+      phrase = await this._entropy2mnemonic(seed, wordlist);
     }
 
     // validate phrase and ent
-    if (this.phrase && !this.isValid(this.phrase, wordlist)) {
-      throw new Error(this.phrase);
+    if (phrase && !this.isValid(phrase, wordlist)) {
+      throw new Error(phrase);
     }
 
     if (ent % 32 !== 0 || ent < 128 || ent > 256) {
       throw new Error("Values must be ENT > 128 and ENT < 256 and ENT % 32 == 0");
     }
 
-    if (!this.phrase) {
-      this.phrase = await this._mnemonic(ent, wordlist);
+    if (!phrase) {
+      phrase = await this._mnemonic(ent, wordlist);
     }
-    return this.phrase;
+    return phrase;
   }
 }

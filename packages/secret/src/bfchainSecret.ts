@@ -1,4 +1,9 @@
-import { Mnemonic, LANG_MNEMONIC_WORD_MAP, LANGUAGES, LANGUAGE_TYPE } from "./helper";
+import {
+  Mnemonic,
+  SECRET_LANGUAGE_WORDS_MAP,
+  SECRET_LANGUAGES,
+  SECRET_LANGUAGE_TYPE,
+} from "./helper";
 
 export class BFChainSecret {
   mnemonic = new Mnemonic(this.cryptoHelper);
@@ -20,8 +25,8 @@ export class BFChainSecret {
    * @param params
    * @param divide
    */
-  async generatePassphrase(lang = LANGUAGE_TYPE.ENGLISH, params: any = {}, divide = "@") {
-    if (!LANGUAGES.includes(lang)) {
+  async generatePassphrase(lang = SECRET_LANGUAGE_TYPE.ENGLISH, params: any = {}, divide = "@") {
+    if (!SECRET_LANGUAGES.includes(lang)) {
       throw new Error(`Unknown language`);
     }
 
@@ -31,10 +36,7 @@ export class BFChainSecret {
       for (const key in params) {
         optionStr += params[key];
       }
-      cryptoOptStr = await this.cryptoHelper
-        .md5()
-        .update(optionStr)
-        .digest("hex");
+      cryptoOptStr = await this.cryptoHelper.md5().update(optionStr).digest("hex");
       const pattern = /.{4}/g;
       const cryptoArray = cryptoOptStr.match(pattern);
       if (cryptoArray && cryptoArray.length > 0) {
@@ -43,7 +45,7 @@ export class BFChainSecret {
       cryptoOptStr += divide;
     }
 
-    const password = await this.mnemonic.generateMnemonic(256, LANG_MNEMONIC_WORD_MAP.get(lang));
+    const password = await this.mnemonic.generateMnemonic(256, SECRET_LANGUAGE_WORDS_MAP.get(lang));
 
     return cryptoOptStr + password;
   }
