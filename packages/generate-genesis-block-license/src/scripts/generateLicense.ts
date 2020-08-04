@@ -12,11 +12,11 @@ type BlockInfo = {
 
 function createLicense(
   licenseOptions: BFChainCoreTools.LicenseConfigOptions,
-  genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON>,
+  genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON>,
   netType: string,
 ) {
-  const remark = genesisBlock.remark;
-  const { chainName, assetType, magic, blockPerRound, forgeInterval } = remark;
+  const genesisAsset = genesisBlock.asset.genesisAsset;
+  const { chainName, assetType, magic, blockPerRound, forgeInterval } = genesisAsset;
   licenseOptions.assetRange = [`${magic}/${assetType}`, `${magic}/FTT`];
   const licenseHelper = new GenerateGenesisBlockLicense(
     licenseOptions,
@@ -44,7 +44,7 @@ function createOneLicense(
   if (!fs.existsSync(filepath)) {
     throw new Error(`genesisBlock not exists, ${filename}`);
   }
-  const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON> = JSON.parse(
+  const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON> = JSON.parse(
     fs.readFileSync(filepath).toString(),
   );
   createLicense(options, genesisBlock, netType);
@@ -56,7 +56,7 @@ function createTwoLicense(options: BFChainCoreTools.LicenseConfigOptions) {
     if (file.includes("genesisBlock")) {
       const nameArray = file.split("-");
       const filepath = `${defaultPath}/${file}`;
-      const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON> = JSON.parse(
+      const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON> = JSON.parse(
         fs.readFileSync(filepath).toString(),
       );
       createLicense(options, genesisBlock, nameArray[2]);

@@ -17,7 +17,7 @@ if (!fs.existsSync(genesisBlockPath)) {
     for (const file of files) {
       if (file.includes("genesisBlock")) {
         const filepath = `${genesisBlockJSONPath}/${file}`;
-        const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON> = JSON.parse(
+        const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON> = JSON.parse(
           fs.readFileSync(filepath).toString(),
         );
         const filename = file.slice(0, file.indexOf(".json"));

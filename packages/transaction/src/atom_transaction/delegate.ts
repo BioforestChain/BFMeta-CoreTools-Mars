@@ -9,9 +9,6 @@ import {
 class MyDelegate extends TransactionBase {
   async generateDelegate(
     argv: BFChainCoreTools.MyTransactionArgv,
-    delegate: {
-      username: string;
-    },
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
@@ -43,21 +40,13 @@ class MyDelegate extends TransactionBase {
       effectiveBlockHeight:
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
-      storage: {
-        key: "username",
-        value: delegate.username,
-      },
+      storage: argv.storage,
     });
 
     let trs = await bfchainCore.transaction.createTransaction<DelegateTransaction>(
       DelegateTransactionFactory,
       txbody,
-      {
-        delegate: {
-          publicKey,
-          username: delegate.username,
-        },
-      },
+      {},
       keypair,
       secondKeypair,
       undefined,

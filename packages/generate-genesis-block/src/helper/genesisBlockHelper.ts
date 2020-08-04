@@ -57,7 +57,7 @@ export class MyGenesisBlock extends TransactionBase {
   ) {
     this.accountAssetMap.set(
       `${genesisAccount.address}_${bfchainCore.config.magic}_${bfchainCore.config.assetType}`,
-      BigInt(bfchainCore.config.genesisBlock.remark.generateTotalAmount),
+      BigInt(bfchainCore.config.genesisBlock.asset.genesisAsset.generateTotalAmount),
     );
   }
 
@@ -138,13 +138,6 @@ export class MyGenesisBlock extends TransactionBase {
           dappid: "",
           lns: "",
           sourceIP: "",
-          storage: {
-            key: "username",
-            value: sender.username as string,
-          },
-        },
-        {
-          username: sender.username as string,
         },
         {
           round: 1,
@@ -278,13 +271,13 @@ export class MyGenesisBlock extends TransactionBase {
           sourceIP: "",
           storage: {
             key: "name",
-            value: bfchainCore.config.genesisBlock.remark.genesisNodeAddress,
+            value: bfchainCore.config.genesisBlock.asset.genesisAsset.genesisLocationName,
           },
         },
         {
           sourceChainName: bfchainCore.config.chainName,
           sourceChainMagic: bfchainCore.config.magic,
-          name: bfchainCore.config.genesisBlock.remark.genesisNodeAddress,
+          name: bfchainCore.config.genesisBlock.asset.genesisAsset.genesisLocationName,
           operationType: LOCATION_NAME_OPERATION_TYPE.REGISTRATION,
         },
         {
@@ -328,13 +321,13 @@ export class MyGenesisBlock extends TransactionBase {
           sourceIP: "",
           storage: {
             key: "name",
-            value: bfchainCore.config.genesisBlock.remark.genesisNodeAddress,
+            value: bfchainCore.config.genesisBlock.asset.genesisAsset.genesisLocationName,
           },
         },
         {
           sourceChainName: bfchainCore.config.chainName,
           sourceChainMagic: bfchainCore.config.magic,
-          name: bfchainCore.config.genesisBlock.remark.genesisNodeAddress,
+          name: bfchainCore.config.genesisBlock.asset.genesisAsset.genesisLocationName,
           operationType: RECORD_OPERATION_TYPE.ADD,
           addRecord: record,
         },
@@ -361,7 +354,7 @@ export class MyGenesisBlock extends TransactionBase {
 
   async generateGenesisBlock(
     argv: BFChainCoreTools.GenerateBlockArgv,
-    baseData: BFChainCore.GenesisBlockRemarkJSON,
+    baseData: BFChainCore.GenesisAssetJSON,
     bfchainCore: BFChainCore,
   ) {
     baseData.bnid === "b" && (this.netType = "mainnet");
@@ -397,7 +390,7 @@ export class MyGenesisBlock extends TransactionBase {
     const txWithIndexList: { index: number; trs: BFChainCore.Transaction }[] = [];
     txWithIndexList.push(await this.getLocationNameTransaction(genesisAccount, bfchainCore));
     const nextRoundDelegates: BFChainCore.NextRoundDelegateJSON[] = [];
-    const totalDelegates = bfchainCore.config.genesisBlock.remark.delegates;
+    const totalDelegates = bfchainCore.config.genesisBlock.asset.genesisAsset.delegates;
     const tempSecret = delegatesSecret.slice(0, totalDelegates);
     if (tempSecret.length < totalDelegates) {
       do {
@@ -461,11 +454,10 @@ export class MyGenesisBlock extends TransactionBase {
     const eventEmitter = new QueneEventEmitter() as BFChainCore.ApplyTransactionEventEmitter<{}>;
     eventEmitter.taskname = taskname;
     eventEmitter.on("verifyTransactionProfOfWork", ({ transaction, count }) => {
-      return bfchainCore.transactionHelper.checkTransactionProfOfWork(
-        transaction.signatureBuffer,
-        count,
-        "0",
-      );
+      return bfchainCore.transactionHelper.checkTransactionProfOfWork(transaction.signatureBuffer, {
+        accountParticipation: "0",
+        accountNumberOfTransactionInBlock: count,
+      });
     });
     statistics.bindApplyTransactionEventEmiter(eventEmitter, statisticsInfo);
     for (let i = 0; i < txWithIndexList.length; i++) {
@@ -528,15 +520,19 @@ export class MyGenesisBlock extends TransactionBase {
         height: 1,
         timestamp: 0,
         generatorPublicKey: genesisAccount.publicKey,
+        generatorEquity: "0",
         previousBlockSignature: "",
       },
-      baseData,
+      {
+        genesisAsset: baseData,
+      },
       (async function* jj() {
         for (const item of transactionInBlock) {
           yield item;
         }
       })(),
       keypair,
+      undefined,
       eventEmitter as any,
     );
     statisticsInfo.unref(statisticsInfoStr);
@@ -564,10 +560,10 @@ export class MyGenesisBlock extends TransactionBase {
     if (!fs.existsSync(fileRootPath)) {
       fs.mkdirSync(fileRootPath, { recursive: true });
     }
-    const { remark } = this.genesisBlock;
-    const realPath = `${fileRootPath}/${remark.assetType.toLowerCase()}-genesisBlock-${
+    const { genesisAsset } = this.genesisBlock.asset;
+    const realPath = `${fileRootPath}/${genesisAsset.assetType.toLowerCase()}-genesisBlock-${
       this.netType
-    }-${remark.blockPerRound}b-${remark.forgeInterval}s.json`;
+    }-${genesisAsset.blockPerRound}b-${genesisAsset.forgeInterval}s.json`;
     console.debug(`begin to write genesis block ${realPath}`);
     fs.writeFileSync(realPath, JSON.stringify(this.genesisBlock.toJSON(), null, 4));
     console.debug(`write genesis block success`);
@@ -577,10 +573,10 @@ export class MyGenesisBlock extends TransactionBase {
     if (!fs.existsSync(fileRootPath)) {
       fs.mkdirSync(fileRootPath, { recursive: true });
     }
-    const { remark } = this.genesisBlock;
-    const realPath = `${fileRootPath}/${remark.assetType.toLowerCase()}-allAccount-${
+    const { genesisAsset } = this.genesisBlock.asset;
+    const realPath = `${fileRootPath}/${genesisAsset.assetType.toLowerCase()}-allAccount-${
       this.netType
-    }-${remark.blockPerRound}b-${remark.forgeInterval}s.json`;
+    }-${genesisAsset.blockPerRound}b-${genesisAsset.forgeInterval}s.json`;
     console.debug(`begin to write all accounts ${realPath}`);
     fs.writeFileSync(realPath, JSON.stringify(this.allAccount, null, 4));
     console.debug(`write all account success`);

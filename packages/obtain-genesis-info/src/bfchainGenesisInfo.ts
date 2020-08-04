@@ -64,7 +64,7 @@ export class BFChainGenesisInfo {
     if (!genesisBlockData) {
       throw new Error(`Failed to get genesisBlock, ${genesisBlockPath}`);
     }
-    let genesisBlock!: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON>;
+    let genesisBlock!: BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON>;
     const blockString = genesisBlockData.toString();
     if (genesisBlockPath.endsWith(GENESIS_INFO_FILE_SUFFIX.FILE_JS)) {
       const genesisBlockObj = new Function(
@@ -127,7 +127,7 @@ export class BFChainGenesisInfo {
     //   .then(res => {})
     //   .catch();
     const genesisBlock = this.__readGenesisBlock(genesisBlockPath);
-    const blockChainName = genesisBlock.remark.chainName.toLowerCase();
+    const blockChainName = genesisBlock.asset.genesisAsset.chainName.toLowerCase();
     if (blockChainName !== chainName) {
       throw new Error(
         `GenesisBlock chainName not match, expected ${chainName}, actually ${blockChainName}`,
