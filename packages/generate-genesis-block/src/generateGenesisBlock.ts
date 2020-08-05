@@ -131,11 +131,11 @@ export class GenerateGenesisBlock {
     beginEpochTime?: number,
   ) {
     baseData.magic = this.__baseData.magic;
-    const { __secretLanguage: secretLanguage, bfchainCore } = this;
     blockPerRound && (baseData.blockPerRound = blockPerRound);
     forgeInterval && (baseData.forgeInterval = forgeInterval);
     beginEpochTime && (baseData.beginEpochTime = beginEpochTime);
     this.__baseData = baseData;
+    const { __secretLanguage: secretLanguage, bfchainCore } = this;
     const genesisSecret = await this.genesisSecret();
     const delegatesSecret = await this.delegatesSecret();
     const { genesisBlock, allAccount } = await myGenesisBlock.generateGenesisBlock(
