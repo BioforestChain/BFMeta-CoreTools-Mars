@@ -115,6 +115,7 @@ export const testnet: BFChainCore.GenesisBlockRemarkJSON = {
   transactionPowOfWorkConfig: {
     growthFactor: { numerator: "2718281828459045", denominator: "1000000000000000" },
     participationRatio: { numerator: 1, denominator: 1 },
+    averageComputingPower: 125,
   },
   // 难度豁免，默认 57，生成子链时允许配置，是正整数
   powOfWorkExemptionBlocks: 1000,
@@ -183,6 +184,7 @@ export const mainnet: BFChainCore.GenesisBlockRemarkJSON = {
   transactionPowOfWorkConfig: {
     growthFactor: { numerator: "2718281828459045", denominator: "1000000000000000" },
     participationRatio: { numerator: 1, denominator: 1 },
+    averageComputingPower: 125,
   },
   // 难度豁免，默认 57，生成子链时允许配置，是正整数
   powOfWorkExemptionBlocks: 1,
