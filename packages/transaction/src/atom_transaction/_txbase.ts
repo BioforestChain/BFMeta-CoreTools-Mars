@@ -14,7 +14,7 @@ export abstract class TransactionBase {
     }
     return applyBlockHeight > bfchainCore.config.powOfWorkExemptionBlocks
       ? {
-          count: accountPowInfo.txCount + 1,
+          count: accountPowInfo.txCount,
           participation: equity,
         }
       : undefined;
