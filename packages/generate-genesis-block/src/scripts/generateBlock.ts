@@ -7,9 +7,16 @@ async function generateGenesisBlock(
   blockPerRound = 57,
   forgeInterval = 128,
   beginEpochTime = new Date(new Date("2020-01-01").setHours(0, 0, 0, 0)).getTime(),
+  tpowOfWorkExemptionBlocks?: number,
 ) {
   const generator = new GenerateGenesisBlock(options);
-  await generator.generateGenesisBlock(undefined, blockPerRound, forgeInterval, beginEpochTime);
+  await generator.generateGenesisBlock(
+    undefined,
+    blockPerRound,
+    forgeInterval,
+    beginEpochTime,
+    tpowOfWorkExemptionBlocks,
+  );
 }
 
 (async () => {
@@ -41,6 +48,7 @@ async function generateGenesisBlock(
       10,
       128,
       new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
+      1,
     );
 
     await generateGenesisBlock(
@@ -48,6 +56,7 @@ async function generateGenesisBlock(
       57,
       128,
       new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
+      1000,
     );
 
     const mainOptions: BFChainCoreTools.GenerateBlockConfigOptins = {
@@ -57,7 +66,7 @@ async function generateGenesisBlock(
       secretLanguage: SECRET_LANGUAGE_TYPE.ENGLISH,
     };
 
-    await generateGenesisBlock(mainOptions);
+    await generateGenesisBlock(mainOptions, undefined, undefined, undefined, 1000);
   } catch (e) {
     console.log(e);
   }

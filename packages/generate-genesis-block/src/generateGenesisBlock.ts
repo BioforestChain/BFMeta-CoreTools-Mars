@@ -14,6 +14,7 @@ export class GenerateGenesisBlock {
   private __useLocalSecret = true;
   private __randomMagic = false;
   private __beginEpochTime!: number;
+  private __tpowOfWorkExemptionBlocks!: number;
   private __secretLanguage = SECRET_LANGUAGE_TYPE.ENGLISH;
   private __saveToFile = false;
   private __baseData = testnet;
@@ -35,6 +36,7 @@ export class GenerateGenesisBlock {
         genesisDelegatesSecret,
         saveToFile,
         beginEpochTime,
+        tpowOfWorkExemptionBlocks,
       } = options;
       bnidType === BNID_TYPE.MAINNET && (this.__netType = "mainnet");
       useLocalSecret !== undefined && (this.__useLocalSecret = useLocalSecret);
@@ -44,6 +46,7 @@ export class GenerateGenesisBlock {
       genesisSecret !== undefined && (this.__genesisSecret = genesisSecret);
       genesisDelegatesSecret && (this.__delegatesSecret = genesisDelegatesSecret);
       beginEpochTime && (this.__beginEpochTime = beginEpochTime);
+      tpowOfWorkExemptionBlocks && (this.__tpowOfWorkExemptionBlocks = tpowOfWorkExemptionBlocks);
 
       if (this.__useLocalSecret && genesisSecret === undefined) {
         this.__genesisSecret = config.genesisSecret;
@@ -64,8 +67,11 @@ export class GenerateGenesisBlock {
     if (this.__randomMagic) {
       this.__baseData.magic = baseHelper.getRandomMagic();
     }
-    if (this.__beginEpochTime) {
+    if (this.__beginEpochTime !== undefined) {
       this.__baseData.beginEpochTime = this.__beginEpochTime;
+    }
+    if (this.__tpowOfWorkExemptionBlocks !== undefined) {
+      this.__baseData.powOfWorkExemptionBlocks = this.__tpowOfWorkExemptionBlocks;
     }
   }
 
@@ -129,11 +135,13 @@ export class GenerateGenesisBlock {
     blockPerRound?: number,
     forgeInterval?: number,
     beginEpochTime?: number,
+    tpowOfWorkExemptionBlocks?: number,
   ) {
     baseData.magic = this.__baseData.magic;
     blockPerRound && (baseData.blockPerRound = blockPerRound);
     forgeInterval && (baseData.forgeInterval = forgeInterval);
     beginEpochTime && (baseData.beginEpochTime = beginEpochTime);
+    tpowOfWorkExemptionBlocks && (baseData.powOfWorkExemptionBlocks = tpowOfWorkExemptionBlocks);
     this.__baseData = baseData;
     const { __secretLanguage: secretLanguage, bfchainCore } = this;
     const genesisSecret = await this.genesisSecret();

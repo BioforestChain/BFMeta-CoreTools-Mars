@@ -25,6 +25,7 @@ declare namespace BFChainCoreTools {
     genesisSecret?: string;
     genesisDelegatesSecret?: string[];
     saveToFile?: boolean;
+    tpowOfWorkExemptionBlocks?: number;
   };
 
   type BlockInfoModel = {
