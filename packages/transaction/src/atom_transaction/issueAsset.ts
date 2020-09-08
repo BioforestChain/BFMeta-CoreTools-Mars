@@ -10,13 +10,7 @@ import {
 class MyIssueAsset extends TransactionBase {
   async generateAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
-    issueAsset: {
-      sourceChainName: string;
-      sourceChainMagic: string;
-      assetType: string;
-      expectedIssuedAssets: string;
-      genesisAddress: string;
-    },
+    issueAsset: BFChainCore.IssueAssetJSON,
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {

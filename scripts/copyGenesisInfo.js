@@ -4,6 +4,9 @@ const path = require("path");
 const rootPath = path.resolve(__dirname, "../genesisInfos");
 const olRootPath = path.resolve(__dirname, "../onlineGenesisInfo");
 const targetRootPath = path.resolve(__dirname, "../packages/obtain-genesis-info/build/cjs");
+if (!fs.existsSync(olRootPath)) {
+  fs.mkdirSync(olRootPath, { recursive: true });
+}
 if (!fs.existsSync(targetRootPath)) {
   throw new Error(`${targetRootPath} not exist, build at first`);
 }
@@ -12,7 +15,7 @@ const targetPath = targetRootPath + "/genesisInfos";
 if (fs.existsSync(targetPath)) {
   removeFiles(targetPath);
 }
-fs.mkdirSync(targetPath);
+fs.mkdirSync(targetPath, { recursive: true });
 
 function removeFiles(targetPath) {
   if (!fs.existsSync(targetPath)) {
