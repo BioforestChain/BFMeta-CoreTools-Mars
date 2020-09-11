@@ -29,8 +29,9 @@ declare namespace BFChainCoreTools {
   };
 
   type BlockInfoModel = {
-    magic: string;
+    chainName: string;
     assetType: string;
+    magic: string;
     blockPerRound: number;
     forgeInterval: number;
     signature: string;

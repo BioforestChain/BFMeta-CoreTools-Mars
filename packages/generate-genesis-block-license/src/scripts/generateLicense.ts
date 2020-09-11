@@ -16,13 +16,16 @@ function createLicense(
   netType: string,
 ) {
   const remark = genesisBlock.remark;
+  const { chainName, assetType, magic, blockPerRound, forgeInterval } = remark;
+  licenseOptions.assetRange = [`${magic}/${assetType}`, `${magic}/FTT`];
   const licenseHelper = new GenerateGenesisBlockLicense(
     licenseOptions,
     {
-      magic: remark.magic,
-      assetType: remark.assetType.toLowerCase(),
-      blockPerRound: remark.blockPerRound,
-      forgeInterval: remark.forgeInterval,
+      chainName,
+      assetType,
+      magic,
+      blockPerRound,
+      forgeInterval,
       signature: genesisBlock.signature,
     },
     netType,

@@ -268,6 +268,7 @@ export class MyGenesisBlock extends TransactionBase {
         {
           secret: sender.secret,
           secondSecret: sender.secondSecret,
+          recipientId: sender.address,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
           applyBlockHeight: 1,

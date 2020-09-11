@@ -43,8 +43,11 @@ export class GenerateGenesisBlockLicense {
       TRANSACTION_TYPES_BASE.SET_LNS_MANAGER,
       TRANSACTION_TYPES_BASE.CUSTOM,
     ],
+    assetRange: [],
     genesisBlockHash: "",
     genesisBlockMagic: "",
+    assetName: "",
+    chainName: "",
     publicKey: "",
     signature: "",
   };
@@ -71,6 +74,7 @@ export class GenerateGenesisBlockLicense {
       maxPeerNum,
       maxTPS,
       transactionRange,
+      assetRange,
       licenseSecret,
       saveToFile,
     } = options;
@@ -82,6 +86,7 @@ export class GenerateGenesisBlockLicense {
     maxPeerNum && (this.__licenseConfig.maxPeerNum = maxPeerNum);
     maxTPS && (this.__licenseConfig.maxTPS = maxTPS);
     transactionRange && (this.__licenseConfig.transactionRange = transactionRange);
+    assetRange && (this.__licenseConfig.assetRange = assetRange);
     saveToFile !== undefined && (this.__saveToFile = saveToFile);
 
     if (!licenseSecret) {
@@ -89,16 +94,22 @@ export class GenerateGenesisBlockLicense {
     }
     this.__licenseSecret = licenseSecret;
 
-    const { magic, assetType, blockPerRound, forgeInterval, signature } = blockInfo;
-    if (!magic) {
-      throw new Error("BlockInfo magic is required");
+    const { chainName, assetType, magic, blockPerRound, forgeInterval, signature } = blockInfo;
+    if (!chainName) {
+      throw new Error("BlockInfo chainName is required");
     }
-    this.__licenseConfig.genesisBlockMagic = magic;
+    this.__licenseConfig.chainName = chainName;
 
     if (!assetType) {
       throw new Error("BlockInfo assetType is required");
     }
     this.__assetType = assetType;
+    this.__licenseConfig.assetName = assetType;
+
+    if (!magic) {
+      throw new Error("BlockInfo magic is required");
+    }
+    this.__licenseConfig.genesisBlockMagic = magic;
 
     if (!blockPerRound) {
       throw new Error("BlockInfo blockPerRound is required");
@@ -127,9 +138,7 @@ export class GenerateGenesisBlockLicense {
    */
   async createLicense(licenseConfig = this.__licenseConfig, licenseSecret = this.__licenseSecret) {
     const keypair = await NodeJsKeypairHelper.create(
-      await NodeJsCryptoHelper.sha256()
-        .update(licenseSecret)
-        .digest(),
+      await NodeJsCryptoHelper.sha256().update(licenseSecret).digest(),
     );
 
     const keypairJson = {
@@ -152,7 +161,8 @@ export class GenerateGenesisBlockLicense {
       }
 
       const { __assetType, __blockPerRound, __forgeInterval, __netType } = this;
-      const licenseName = `${__assetType}-license-${__netType}-${__blockPerRound}b-${__forgeInterval}s.json`;
+      const formatAssetType = __assetType.toLowerCase();
+      const licenseName = `${formatAssetType}-license-${__netType}-${__blockPerRound}b-${__forgeInterval}s.json`;
       fs.writeFileSync(`${licensePath}/${licenseName}`, JSON.stringify(licenseJson, null, 4));
       console.log(`写入新的证书完成, ${licenseName}`);
 
@@ -160,7 +170,7 @@ export class GenerateGenesisBlockLicense {
         fs.mkdirSync(secretPath, { recursive: true });
       }
 
-      const licenseSecretName = `${__assetType}-licenseSecret-${__netType}-${__blockPerRound}b-${__forgeInterval}s.json`;
+      const licenseSecretName = `${formatAssetType}-licenseSecret-${__netType}-${__blockPerRound}b-${__forgeInterval}s.json`;
       fs.writeFileSync(`${secretPath}/${licenseSecretName}`, JSON.stringify(keypairJson, null, 4));
       console.log(`写入公私钥信息完成, ${licenseSecretName}`);
     }
