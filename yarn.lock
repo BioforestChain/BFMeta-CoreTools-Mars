@@ -530,17 +530,17 @@
     yaml "^1.10.0"
     yargs "^15.4.1"
 
-"@bfchain/license-typings@^2.1.1":
-  version "2.1.1"
-  resolved "http://192.168.250.245:4873/@bfchain%2flicense-typings/-/license-typings-2.1.1.tgz#395657547be778ea502626c16ccec9af9285d5c4"
-  integrity sha512-WYPw0TcrXXzcIHzOK4EUHNbT5NVlcnMN/BibnVUf6JM+xKaaS++Jybxtd68CtJMBv5VhbUkofCtJnOCQ9h1klA==
+"@bfchain/license-typings@^3.0.11":
+  version "3.0.11"
+  resolved "http://192.168.250.245:4873/@bfchain%2flicense-typings/-/license-typings-3.0.11.tgz#7278f5a17d690fc17af7cd5760f02e459a922bf8"
+  integrity sha512-VRQQIBdFXrTkn+gR02b3gm9DvHHWqB8FYXlSAO7VFXpn9QhSr4dTuRidDVTsune4nJfL/wC949soorwoi9mRWw==
 
-"@bfchain/license@^2.1.1":
-  version "2.1.1"
-  resolved "http://192.168.250.245:4873/@bfchain%2flicense/-/license-2.1.1.tgz#91a16b5fd3fc92d1c87ec2431bdb83cb1f70a822"
-  integrity sha512-ub68C/WG5dDnrPzRy/sPII9zbhkmCwYDJ8wHgg5P7p6g9VR8ZxG5NlgS2Sj8z8j4uGHzytCUW4Vq9vrNnv6bag==
+"@bfchain/license@^3.0.11":
+  version "3.0.11"
+  resolved "http://192.168.250.245:4873/@bfchain%2flicense/-/license-3.0.11.tgz#982b372f4a27aba718b702eccad09ce62c1827fd"
+  integrity sha512-PEg6y3AzIU41OP0VSZnetXv3jQhcELel9zqAUprMfvofxgCjaPGSOahKyV8KxKvFmlTTMJtV1GgmeHWTbJX4VQ==
   dependencies:
-    "@bfchain/license-typings" "^2.1.1"
+    "@bfchain/license-typings" "^3.0.11"
 
 "@bfchain/protobuf@4.1.6":
   version "4.1.6"
@@ -799,9 +799,9 @@
   integrity sha512-HAKFrSJWEIsJadE3jv4e66SqLgcf2rPJNRzqWybMsoo8IIx8puptsuSBquYzkYjS5Mg5OcJGDBXGRKBfasPqdA==
 
 "@bfchain/util@^4.10.5":
-  version "4.10.12"
-  resolved "http://192.168.250.245:4873/@bfchain%2futil/-/util-4.10.12.tgz#031061db9337bb555b1b07a16185f43d47c2e14a"
-  integrity sha512-CvcQU6oRnPILsQVBMNxpSrNpQMCtW0evKDovCQf430VkaJKliTx3x80eMgpe7dAD3TFk7WOUQPKnXnKB9QcLaQ==
+  version "4.10.13"
+  resolved "http://192.168.250.245:4873/@bfchain%2futil/-/util-4.10.13.tgz#c4ae2a7f45a8b9cff72c30b4b8022956e9e25a61"
+  integrity sha512-t4UpEewXOP456uE4QhVUDdhOXkFDToM9YJURcsjyFuTFAncUcLyFaQkMEU3JwHwDkHuHQzn2S419hZO0aczydw==
   dependencies:
     "@bfchain/util-aborter" "4.9.13"
     "@bfchain/util-buffer" "4.8.23"
@@ -1630,12 +1630,12 @@
     "@octokit/types" "^5.0.0"
 
 "@octokit/endpoint@^6.0.1":
-  version "6.0.5"
-  resolved "http://192.168.250.245:4873/@octokit%2fendpoint/-/endpoint-6.0.5.tgz#43a6adee813c5ffd2f719e20cfd14a1fee7c193a"
-  integrity sha1-Q6at7oE8X/0vcZ4gz9FKH+58GTo=
+  version "6.0.6"
+  resolved "http://192.168.250.245:4873/@octokit%2fendpoint/-/endpoint-6.0.6.tgz#4f09f2b468976b444742a1d5069f6fa45826d999"
+  integrity sha1-TwnytGiXa0RHQqHVBp9vpFgm2Zk=
   dependencies:
     "@octokit/types" "^5.0.0"
-    is-plain-object "^4.0.0"
+    is-plain-object "^5.0.0"
     universal-user-agent "^6.0.0"
 
 "@octokit/plugin-enterprise-rest@^6.0.1":
@@ -1682,15 +1682,15 @@
     once "^1.4.0"
 
 "@octokit/request@^5.2.0":
-  version "5.4.7"
-  resolved "http://192.168.250.245:4873/@octokit%2frequest/-/request-5.4.7.tgz#fd703ee092e0463ceba49ff7a3e61cb4cf8a0fde"
-  integrity sha1-/XA+4JLgRjzrpJ/3o+YctM+KD94=
+  version "5.4.8"
+  resolved "http://192.168.250.245:4873/@octokit%2frequest/-/request-5.4.8.tgz#13ad36e172bb57e78bacf02cd86210d1f7412f04"
+  integrity sha1-E6024XK7V+eLrPAs2GIQ0fdBLwQ=
   dependencies:
     "@octokit/endpoint" "^6.0.1"
     "@octokit/request-error" "^2.0.0"
     "@octokit/types" "^5.0.0"
     deprecation "^2.0.0"
-    is-plain-object "^4.0.0"
+    is-plain-object "^5.0.0"
     node-fetch "^2.3.0"
     once "^1.4.0"
     universal-user-agent "^6.0.0"
@@ -1815,14 +1815,14 @@
   integrity sha1-aaI6OtKcrwCX8G7aWbNh7i8GOfY=
 
 "@types/node@*", "@types/node@>= 8":
-  version "14.6.4"
-  resolved "http://192.168.250.245:4873/@types%2fnode/-/node-14.6.4.tgz#a145cc0bb14ef9c4777361b7bbafa5cf8e3acb5a"
-  integrity sha1-oUXMC7FO+cR3c2G3u6+lz446y1o=
+  version "14.10.0"
+  resolved "http://192.168.250.245:4873/@types%2fnode/-/node-14.10.0.tgz#15815dff82c8dc30827f6b1286f865902945095a"
+  integrity sha1-FYFd/4LI3DCCf2sShvhlkClFCVo=
 
 "@types/node@^13.7.7":
-  version "13.13.17"
-  resolved "http://192.168.250.245:4873/@types%2fnode/-/node-13.13.17.tgz#fba8bdd9be9a61adbceac654450673c2f520b0f0"
-  integrity sha1-+6i92b6aYa286sZURQZzwvUgsPA=
+  version "13.13.18"
+  resolved "http://192.168.250.245:4873/@types%2fnode/-/node-13.13.18.tgz#e932b06eb33294f5b97a67de3b820fc6f456ad1c"
+  integrity sha1-6TKwbrMylPW5emfeO4IPxvRWrRw=
 
 "@types/normalize-package-data@^2.4.0":
   version "2.4.0"
@@ -3799,9 +3799,9 @@ is-buffer@^1.1.5:
   integrity sha512-NcdALwpXkTm5Zvvbk7owOUSvVvBKDgKP5/ewfXEznmQFfs4ZRmanOeKBTjRVjka3QFoN6XJ+9F3USqfHqTaU5w==
 
 is-callable@^1.1.4, is-callable@^1.2.0:
-  version "1.2.0"
-  resolved "http://192.168.250.245:4873/is-callable/-/is-callable-1.2.0.tgz#83336560b54a38e35e3a2df7afd0454d691468bb"
-  integrity sha1-gzNlYLVKOONeOi33r9BFTWkUaLs=
+  version "1.2.1"
+  resolved "http://192.168.250.245:4873/is-callable/-/is-callable-1.2.1.tgz#4d1e21a4f437509d25ce55f8184350771421c96d"
+  integrity sha1-TR4hpPQ3UJ0lzlX4GENQdxQhyW0=
 
 is-ci@^2.0.0:
   version "2.0.0"
@@ -3939,10 +3939,10 @@ is-plain-object@^2.0.3, is-plain-object@^2.0.4:
   dependencies:
     isobject "^3.0.1"
 
-is-plain-object@^4.0.0:
-  version "4.1.1"
-  resolved "http://192.168.250.245:4873/is-plain-object/-/is-plain-object-4.1.1.tgz#1a14d6452cbd50790edc7fdaa0aed5a40a35ebb5"
-  integrity sha1-GhTWRSy9UHkO3H/aoK7VpAo167U=
+is-plain-object@^5.0.0:
+  version "5.0.0"
+  resolved "http://192.168.250.245:4873/is-plain-object/-/is-plain-object-5.0.0.tgz#4427f50ab3429e9025ea7d52e9043a9ef4159344"
+  integrity sha1-RCf1CrNCnpAl6n1S6QQ6nvQVk0Q=
 
 is-regex@^1.1.0:
   version "1.1.1"
