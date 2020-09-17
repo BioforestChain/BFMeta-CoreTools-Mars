@@ -4,7 +4,7 @@ const path = require("path");
 const rootpath = path.resolve(__dirname, "../packages");
 
 const dependencies = {
-  "@bfchain/core": "^5.18.6",
+  "@bfchain/core": "^5.18.13",
   "@bfchain/license": "^3.0.12",
   "@bfchain/protobuf": "4.1.6",
   "@bfchain/util": "^4.10.14",
