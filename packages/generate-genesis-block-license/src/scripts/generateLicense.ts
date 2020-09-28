@@ -2,7 +2,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { GenerateGenesisBlockLicense } from "../generateGenesisBlockLicense";
 
-const defaultPath = path.resolve(process.cwd(), "./genesisInfos");
+const defaultPath = path.resolve(process.cwd(), "./genesisInfosJSON");
 
 type BlockInfo = {
   assetType: string;

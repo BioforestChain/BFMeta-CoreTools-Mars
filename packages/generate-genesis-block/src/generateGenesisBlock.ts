@@ -6,7 +6,7 @@ import { BNID_TYPE, BFChainCore } from "@bfchain/core";
 const baseHelper = new BaseHelper();
 const config = baseHelper.getConfig();
 
-const genesisBlockPath = path.resolve(process.cwd(), "./genesisInfos");
+const genesisBlockJSONPath = path.resolve(process.cwd(), "./genesisInfosJSON");
 const secretPath = path.resolve(process.cwd(), "./genesisSecrets");
 
 export class GenerateGenesisBlock {
@@ -157,8 +157,8 @@ export class GenerateGenesisBlock {
     );
     console.log("创建新的创世块完成");
     if (this.__saveToFile) {
-      myGenesisBlock.saveGenesisBlock(genesisBlockPath);
-      console.log(`写入创世块完成, ${genesisBlockPath}`);
+      myGenesisBlock.saveGenesisBlock(genesisBlockJSONPath);
+      console.log(`写入创世块完成, ${genesisBlockJSONPath}`);
       myGenesisBlock.saveAllAccounts(secretPath);
       console.log(`写入私钥信息完成, ${secretPath}`);
     }

@@ -1,6 +1,6 @@
 import * as fs from "fs";
 import * as path from "path";
-import { BNID_TYPE } from "@bfchain/core";
+import { BNID_TYPE, GenesisBlock } from "@bfchain/core";
 const defaultPath = path.resolve(__dirname, "./genesisInfos");
 
 export class BFChainGenesisInfo {
@@ -49,18 +49,24 @@ export class BFChainGenesisInfo {
     return files;
   }
 
-  getGenesisBlockFile(genesisBlockName: string, rootPath = defaultPath) {
-    const genesisBlockPath = `${rootPath}/${genesisBlockName}`;
-    if (!fs.existsSync(genesisBlockPath)) {
-      throw new Error(`Genesis block not exists, ${genesisBlockName}`);
-    }
+  private __readGenesisBlock(genesisBlockPath: string) {
     const genesisBlockData = fs.readFileSync(genesisBlockPath);
     if (!genesisBlockData) {
-      throw new Error(`Failed to get genesisBlock, ${genesisBlockName}`);
+      throw new Error(`Failed to get genesisBlock, ${genesisBlockPath}`);
     }
-    const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON> = JSON.parse(
-      genesisBlockData.toString(),
-    );
+    const genesisBlockObj = JSON.parse(genesisBlockData.toString());
+    let genesisBlock!: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON>;
+    if (genesisBlockObj.type === "Buffer") {
+      genesisBlock = GenesisBlock.decode(Buffer.from(genesisBlockObj));
+    } else {
+      genesisBlock = genesisBlockObj;
+    }
+    return genesisBlock;
+  }
+
+  getGenesisBlockFile(genesisBlockName: string, rootPath = defaultPath) {
+    const genesisBlockPath = `${rootPath}/${genesisBlockName}`;
+    const genesisBlock = this.__readGenesisBlock(genesisBlockPath);
     return genesisBlock;
   }
 
@@ -75,13 +81,7 @@ export class BFChainGenesisInfo {
     // fetch(genesisBlockPath)
     //   .then(res => {})
     //   .catch();
-    const genesisBlockData = fs.readFileSync(genesisBlockPath);
-    if (!genesisBlockData) {
-      throw new Error(`Failed to get genesisBlock, ${genesisBlockName}`);
-    }
-    const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON> = JSON.parse(
-      genesisBlockData.toString(),
-    );
+    const genesisBlock = this.__readGenesisBlock(genesisBlockPath);
     const blockChainName = genesisBlock.remark.chainName.toLowerCase();
     if (blockChainName !== chainName) {
       throw new Error(
