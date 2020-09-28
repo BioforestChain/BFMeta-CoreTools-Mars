@@ -3,11 +3,11 @@ import { myGenesisBlock } from "./helper";
 import { BaseHelper, testnet, mainnet } from "./helper";
 import { BFChainSecret, SECRET_LANGUAGE_TYPE } from "@bfchain/coretools-secret";
 import { BNID_TYPE, BFChainCore } from "@bfchain/core";
+
 const baseHelper = new BaseHelper();
 const config = baseHelper.getConfig();
-
-const genesisBlockJSONPath = path.resolve(process.cwd(), "./genesisInfosJSON");
 const secretPath = path.resolve(process.cwd(), "./genesisSecrets");
+const genesisBlockJsonPath = path.resolve(process.cwd(), "./genesisInfosJson");
 
 export class GenerateGenesisBlock {
   private __netType = "testnet";
@@ -157,8 +157,8 @@ export class GenerateGenesisBlock {
     );
     console.log("创建新的创世块完成");
     if (this.__saveToFile) {
-      myGenesisBlock.saveGenesisBlock(genesisBlockJSONPath);
-      console.log(`写入创世块完成, ${genesisBlockJSONPath}`);
+      myGenesisBlock.saveGenesisBlock(genesisBlockJsonPath);
+      console.log(`写入创世块完成, ${genesisBlockJsonPath}`);
       myGenesisBlock.saveAllAccounts(secretPath);
       console.log(`写入私钥信息完成, ${secretPath}`);
     }

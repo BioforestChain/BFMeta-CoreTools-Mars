@@ -3,8 +3,9 @@ import * as path from "path";
 import { LicenseCreater } from "@bfchain/license";
 import { TRANSACTION_TYPES_BASE } from "@bfchain/core";
 import { NodeJsCryptoHelper, NodeJsKeypairHelper } from "@bfchain/coretools-generate-genesis-block";
-const licensePath = path.resolve(process.cwd(), "./genesisInfos");
+
 const secretPath = path.resolve(process.cwd(), "./genesisSecrets");
+const licenseJsonPath = path.resolve(process.cwd(), "./genesisInfosJson");
 
 export class GenerateGenesisBlockLicense {
   private __licenseConfig: BFChainLicense.LicenseJSON = {
@@ -156,14 +157,14 @@ export class GenerateGenesisBlockLicense {
     console.log("创建新的证书完成");
 
     if (this.__saveToFile) {
-      if (!fs.existsSync(licensePath)) {
-        fs.mkdirSync(licensePath, { recursive: true });
+      if (!fs.existsSync(licenseJsonPath)) {
+        fs.mkdirSync(licenseJsonPath, { recursive: true });
       }
 
       const { __assetType, __blockPerRound, __forgeInterval, __netType } = this;
       const formatAssetType = __assetType.toLowerCase();
       const licenseName = `${formatAssetType}-license-${__netType}-${__blockPerRound}b-${__forgeInterval}s.json`;
-      fs.writeFileSync(`${licensePath}/${licenseName}`, JSON.stringify(licenseJson, null, 4));
+      fs.writeFileSync(`${licenseJsonPath}/${licenseName}`, JSON.stringify(licenseJson, null, 4));
       console.log(`写入新的证书完成, ${licenseName}`);
 
       if (!fs.existsSync(secretPath)) {

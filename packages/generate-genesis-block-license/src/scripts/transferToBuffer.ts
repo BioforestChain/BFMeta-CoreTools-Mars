@@ -1,25 +1,26 @@
 import * as fs from "fs";
-import { GenesisBlock } from "@bfchain/core";
-const genesisInfosJSONPath = process.cwd() + "/genesisInfosJSON";
-const genesisBlockPath = process.cwd() + "/genesisInfos";
+
+const genesisInfosPath = process.cwd() + "/genesisInfos";
+const genesisInfosJsonPath = process.cwd() + "/genesisInfosJSON";
+
 (async () => {
   try {
     /**
-     * 这里将genesisInfosJSON中的license，转为buffer存到genesisInfos中
+     * 这里将 genesisInfosJSON 中的 license，转为 buffer 存到 genesisInfos 中
      */
-    const files = fs.readdirSync(genesisInfosJSONPath);
+    const files = fs.readdirSync(genesisInfosJsonPath);
     for (const file of files) {
-      if (file.includes("genesisBlock")) {
-        const nameArray = file.split("-");
-        const filepath = `${genesisInfosJSONPath}/${file}`;
-        // @TODO 还没实现
-        // const genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON> = JSON.parse(
-        //   fs.readFileSync(filepath).toString(),
-        // );
-        // createLicense(options, genesisBlock, nameArray[2]);
-        throw new Error(`not impl`)
-        // console.log(``)
-        // 
+      if (file.includes("license")) {
+        const filepath = `${genesisInfosJsonPath}/${file}`;
+        const licenseJson: BFChainLicense.LicenseJSON = JSON.parse(
+          fs.readFileSync(filepath).toString(),
+        );
+
+        fs.writeFileSync(
+          `${genesisInfosPath}/${file}`,
+          JSON.stringify(Buffer.from(JSON.stringify(licenseJson))),
+        );
+        console.log(`transfer ${file} to buffer`);
       }
     }
   } catch (e) {

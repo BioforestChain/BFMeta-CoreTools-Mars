@@ -70,6 +70,21 @@ export class BFChainGenesisInfo {
     return genesisBlock;
   }
 
+  private __readGenesisBlockLicense(genesisBlockLicensePath: string) {
+    const genesisBlockLicenseData = fs.readFileSync(genesisBlockLicensePath);
+    if (!genesisBlockLicenseData) {
+      throw new Error(`Failed to get genesisBlockLicense, ${genesisBlockLicensePath}`);
+    }
+    const genesisBlockLicenseObj = JSON.parse(genesisBlockLicenseData.toString());
+    let genesisBlockLicense!: BFChainLicense.LicenseJSON;
+    if (genesisBlockLicenseObj.type === "Buffer") {
+      genesisBlockLicense = JSON.parse(Buffer.from(genesisBlockLicenseObj).toString());
+    } else {
+      genesisBlockLicense = genesisBlockLicenseObj;
+    }
+    return genesisBlockLicense;
+  }
+
   getGenesisInfo(rootPath = defaultPath) {
     const { chainName } = this;
     const genesisBlockName = `${this.chainAssetType}-genesisBlock-${this.netType}-${this.blockPerRound}b-${this.forgeInterval}s.json`;
@@ -95,11 +110,7 @@ export class BFChainGenesisInfo {
     if (!fs.existsSync(licensePath)) {
       throw new Error(`Genesis block license not exists, ${licenseName}`);
     }
-    const licenseData = fs.readFileSync(licensePath);
-    if (!licenseData) {
-      throw new Error(`Failed to get license, ${licenseName}`);
-    }
-    const license: BFChainLicense.LicenseJSON = JSON.parse(licenseData.toString());
+    const license = this.__readGenesisBlockLicense(licensePath);
 
     return {
       license,
