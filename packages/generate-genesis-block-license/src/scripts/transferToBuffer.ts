@@ -3,6 +3,10 @@ import * as fs from "fs";
 const genesisInfosPath = process.cwd() + "/genesisInfos";
 const genesisInfosJsonPath = process.cwd() + "/genesisInfosJSON";
 
+if (!fs.existsSync(genesisInfosPath)) {
+  fs.mkdirSync(genesisInfosPath, { recursive: true });
+}
+
 (async () => {
   try {
     /**
@@ -15,11 +19,11 @@ const genesisInfosJsonPath = process.cwd() + "/genesisInfosJSON";
         const licenseJson: BFChainLicense.LicenseJSON = JSON.parse(
           fs.readFileSync(filepath).toString(),
         );
-
-        fs.writeFileSync(
-          `${genesisInfosPath}/${file}`,
-          JSON.stringify(Buffer.from(JSON.stringify(licenseJson))),
-        );
+        const filename = file.slice(0, file.indexOf(".json"));
+        const data = `exports.genesisBlockLicense = ${JSON.stringify(
+          Buffer.from(JSON.stringify(licenseJson)),
+        )}`;
+        fs.writeFileSync(`${genesisInfosPath}/${filename}.js`, data);
         console.log(`transfer ${file} to buffer`);
       }
     }

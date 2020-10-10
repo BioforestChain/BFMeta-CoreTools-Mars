@@ -5,5 +5,6 @@ declare namespace BFChainCoreTools {
     chainAssetType?: string;
     blockPerRound?: number;
     forgeInterval?: number;
+    fileSuffix?: import("./genesisInfo.constants").GENESIS_INFO_FILE_SUFFIX;
   };
 }

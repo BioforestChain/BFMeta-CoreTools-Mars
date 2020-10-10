@@ -1,23 +1,33 @@
 import * as fs from "fs";
 import * as path from "path";
+import { GENESIS_INFO_FILE_SUFFIX } from "./genesisInfo.constants";
 import { BNID_TYPE, GenesisBlock } from "@bfchain/core";
 const defaultPath = path.resolve(__dirname, "./genesisInfos");
 
 export class BFChainGenesisInfo {
-  private netType = "mainnet";
-  private chainName = "bfchain";
-  private chainAssetType = "bft";
-  private blockPerRound = 57;
-  private forgeInterval = 128;
+  private __netType = "mainnet";
+  private __chainName = "bfchain";
+  private __chainAssetType = "bft";
+  private __blockPerRound = 57;
+  private __forgeInterval = 128;
+  private __fileSuffix = GENESIS_INFO_FILE_SUFFIX.FILE_JS;
 
   constructor(options?: BFChainCoreTools.ConfigOptions) {
     if (options) {
-      const { bnidType, chainName, chainAssetType, forgeInterval, blockPerRound } = options;
-      bnidType && bnidType === BNID_TYPE.TESTNET && (this.netType = "testnet");
-      chainName && (this.chainName = chainName.toLowerCase());
-      chainAssetType && (this.chainAssetType = chainAssetType.toLowerCase());
-      forgeInterval && (this.forgeInterval = Number(forgeInterval));
-      blockPerRound && (this.blockPerRound = Number(blockPerRound));
+      const {
+        bnidType,
+        chainName,
+        chainAssetType,
+        forgeInterval,
+        blockPerRound,
+        fileSuffix,
+      } = options;
+      bnidType && bnidType === BNID_TYPE.TESTNET && (this.__netType = "testnet");
+      chainName && (this.__chainName = chainName.toLowerCase());
+      chainAssetType && (this.__chainAssetType = chainAssetType.toLowerCase());
+      forgeInterval && (this.__forgeInterval = Number(forgeInterval));
+      blockPerRound && (this.__blockPerRound = Number(blockPerRound));
+      fileSuffix && (this.__fileSuffix = fileSuffix);
     }
   }
 
@@ -28,7 +38,7 @@ export class BFChainGenesisInfo {
     >,
   ) {
     const netType = options.bnidType === BNID_TYPE.MAINNET ? "mainnet" : "testnet";
-    return `${options.chainAssetType}-genesisBlock-${netType}-${options.blockPerRound}b-${options.forgeInterval}s.json`;
+    return `${options.chainAssetType}-genesisBlock-${netType}-${options.blockPerRound}b-${options.forgeInterval}s${this.__fileSuffix}`;
   }
 
   getGenesisBlockLicenseName(
@@ -38,7 +48,7 @@ export class BFChainGenesisInfo {
     >,
   ) {
     const netType = options.bnidType === BNID_TYPE.MAINNET ? "mainnet" : "testnet";
-    return `${options.chainAssetType}-license-${netType}-${options.blockPerRound}b-${options.forgeInterval}s.json`;
+    return `${options.chainAssetType}-license-${netType}-${options.blockPerRound}b-${options.forgeInterval}s${this.__fileSuffix}`;
   }
 
   getGenesisBlockList(rootPath = defaultPath) {
@@ -54,12 +64,18 @@ export class BFChainGenesisInfo {
     if (!genesisBlockData) {
       throw new Error(`Failed to get genesisBlock, ${genesisBlockPath}`);
     }
-    const genesisBlockObj = JSON.parse(genesisBlockData.toString());
     let genesisBlock!: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON>;
-    if (genesisBlockObj.type === "Buffer") {
+    const blockString = genesisBlockData.toString();
+    if (genesisBlockPath.endsWith(GENESIS_INFO_FILE_SUFFIX.FILE_JS)) {
+      const genesisBlockObj = new Function(
+        "return " + blockString.slice(blockString.indexOf("= {") + 2),
+      )();
+      if (genesisBlockObj.type !== "Buffer") {
+        throw new Error(`GenesisBlock must be a buffer ${genesisBlockPath}`);
+      }
       genesisBlock = GenesisBlock.decode(Buffer.from(genesisBlockObj));
     } else {
-      genesisBlock = genesisBlockObj;
+      genesisBlock = JSON.parse(blockString);
     }
     return genesisBlock;
   }
@@ -75,19 +91,33 @@ export class BFChainGenesisInfo {
     if (!genesisBlockLicenseData) {
       throw new Error(`Failed to get genesisBlockLicense, ${genesisBlockLicensePath}`);
     }
-    const genesisBlockLicenseObj = JSON.parse(genesisBlockLicenseData.toString());
     let genesisBlockLicense!: BFChainLicense.LicenseJSON;
-    if (genesisBlockLicenseObj.type === "Buffer") {
+    const genesisBlockLicenseString = genesisBlockLicenseData.toString();
+    if (genesisBlockLicensePath.endsWith(GENESIS_INFO_FILE_SUFFIX.FILE_JS)) {
+      const genesisBlockLicenseObj = new Function(
+        "return " + genesisBlockLicenseString.slice(genesisBlockLicenseString.indexOf("= {") + 2),
+      )();
+      if (genesisBlockLicenseObj.type !== "Buffer") {
+        throw new Error(`GenesisBlockLicense must be a buffer ${genesisBlockLicensePath}`);
+      }
       genesisBlockLicense = JSON.parse(Buffer.from(genesisBlockLicenseObj).toString());
     } else {
-      genesisBlockLicense = genesisBlockLicenseObj;
+      genesisBlockLicense = JSON.parse(genesisBlockLicenseString);
     }
     return genesisBlockLicense;
   }
 
-  getGenesisInfo(rootPath = defaultPath) {
-    const { chainName } = this;
-    const genesisBlockName = `${this.chainAssetType}-genesisBlock-${this.netType}-${this.blockPerRound}b-${this.forgeInterval}s.json`;
+  getGenesisInfo(rootPath = defaultPath, suffix = this.__fileSuffix) {
+    const { __chainName: chainName } = this;
+    if (
+      suffix !== GENESIS_INFO_FILE_SUFFIX.FILE_JS &&
+      suffix !== GENESIS_INFO_FILE_SUFFIX.FILE_JSON
+    ) {
+      throw new Error(
+        `Suffix can only be ${GENESIS_INFO_FILE_SUFFIX.FILE_JS} or ${GENESIS_INFO_FILE_SUFFIX.FILE_JSON}`,
+      );
+    }
+    const genesisBlockName = `${this.__chainAssetType}-genesisBlock-${this.__netType}-${this.__blockPerRound}b-${this.__forgeInterval}s${suffix}`;
     const genesisBlockPath = `${rootPath}/${genesisBlockName}`;
     if (!fs.existsSync(genesisBlockPath)) {
       throw new Error(`Genesis block not exists, ${genesisBlockName}`);
@@ -104,7 +134,7 @@ export class BFChainGenesisInfo {
       );
     }
 
-    const licenseName = `${this.chainAssetType}-license-${this.netType}-${this.blockPerRound}b-${this.forgeInterval}s.json`;
+    const licenseName = `${this.__chainAssetType}-license-${this.__netType}-${this.__blockPerRound}b-${this.__forgeInterval}s${suffix}`;
     const licensePath = `${rootPath}/${licenseName}`;
 
     if (!fs.existsSync(licensePath)) {
