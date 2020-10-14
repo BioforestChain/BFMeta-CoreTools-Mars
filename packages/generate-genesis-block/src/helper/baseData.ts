@@ -98,12 +98,12 @@ export const testnet: BFChainCore.GenesisAssetJSON = {
     ],
   },
   accountParticipationWeightRatio: {
-    prevWeight: "10000",
-    nextWeight: "1",
+    balanceWeight: 5000,
+    numberOfTransactionsWeight: 1,
   },
   blockParticipationWeightRatio: {
-    prevWeight: "10000",
-    nextWeight: "1",
+    balanceWeight: 5000,
+    numberOfTransactionsWeight: 1,
   },
   // tpowDiffFormula: `${TPOW_AUXILIARY_SYMBOL.LEFT_BRACKET}${TPOW_PARAMETER.ACCOUNT_PARTICIPATION} ${TPOW_OPERATOR.MULTIPLY} ${TPOW_PARAMETER.ACCOUNT_NUMBER_OF_TRANSACTION_IN_BLOCK}${TPOW_AUXILIARY_SYMBOL.RIGHT_BRACKET}`,
   tpowOfWorkExemptionBlocks: 10000000,
@@ -164,12 +164,12 @@ export const mainnet: BFChainCore.GenesisAssetJSON = {
     rewards,
   },
   accountParticipationWeightRatio: {
-    prevWeight: "10000",
-    nextWeight: "1",
+    balanceWeight: 5000,
+    numberOfTransactionsWeight: 1,
   },
   blockParticipationWeightRatio: {
-    prevWeight: "10000",
-    nextWeight: "1",
+    balanceWeight: 5000,
+    numberOfTransactionsWeight: 1,
   },
   // tpowDiffFormula: `${TPOW_AUXILIARY_SYMBOL.LEFT_BRACKET}${TPOW_PARAMETER.ACCOUNT_PARTICIPATION} ${TPOW_OPERATOR.MULTIPLY} ${TPOW_PARAMETER.ACCOUNT_NUMBER_OF_TRANSACTION_IN_BLOCK}${TPOW_AUXILIARY_SYMBOL.RIGHT_BRACKET}`,
   // 难度豁免，默认 57，生成子链时允许配置，是正整数
