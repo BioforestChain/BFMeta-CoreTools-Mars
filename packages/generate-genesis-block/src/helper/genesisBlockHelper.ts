@@ -453,11 +453,18 @@ export class MyGenesisBlock extends TransactionBase {
     const statisticsInfo = statistics.forceGetStatisticsInfoByBlock(taskname, statisticsInfoStr);
     const eventEmitter = new QueneEventEmitter() as BFChainCore.ApplyTransactionEventEmitter<{}>;
     eventEmitter.taskname = taskname;
+    // eventEmitter.on("verifyTransactionProfOfWork", ({ transaction, count }) => {
+    //   return bfchainCore.transactionHelper.checkTransactionProfOfWork(transaction.signatureBuffer, {
+    //     accountParticipation: "0",
+    //     accountNumberOfTransactionInBlock: count,
+    //   });
+    // });
     eventEmitter.on("verifyTransactionProfOfWork", ({ transaction, count }) => {
-      return bfchainCore.transactionHelper.checkTransactionProfOfWork(transaction.signatureBuffer, {
-        accountParticipation: "0",
-        accountNumberOfTransactionInBlock: count,
-      });
+      return bfchainCore.transactionHelper.checkTransactionProfOfWork(
+        transaction.signatureBuffer,
+        count,
+        "0",
+      );
     });
     statistics.bindApplyTransactionEventEmiter(eventEmitter, statisticsInfo);
     for (let i = 0; i < txWithIndexList.length; i++) {
