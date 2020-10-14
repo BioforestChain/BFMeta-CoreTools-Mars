@@ -54,7 +54,6 @@ class MyUsername extends TransactionBase {
       txbody,
       {
         username: {
-          publicKey,
           alias: username.alias,
         },
       },

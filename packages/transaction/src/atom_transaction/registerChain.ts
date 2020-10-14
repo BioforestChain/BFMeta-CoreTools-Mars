@@ -11,7 +11,7 @@ class MyRegisterChain extends TransactionBase {
   async generateRegisterChain(
     argv: BFChainCoreTools.MyTransactionArgv,
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
-    genesisBlock: GenesisBlock | BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON>,
+    genesisBlock: GenesisBlock | BFChainCore.GenesisBlockJSON,
     bfchainCore: BFChainCore,
   ) {
     const {

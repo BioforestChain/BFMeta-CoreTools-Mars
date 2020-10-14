@@ -71,7 +71,7 @@ export class GenerateGenesisBlock {
       this.__baseData.beginEpochTime = this.__beginEpochTime;
     }
     if (this.__tpowOfWorkExemptionBlocks !== undefined) {
-      this.__baseData.powOfWorkExemptionBlocks = this.__tpowOfWorkExemptionBlocks;
+      this.__baseData.tpowOfWorkExemptionBlocks = this.__tpowOfWorkExemptionBlocks;
     }
   }
 
@@ -113,7 +113,9 @@ export class GenerateGenesisBlock {
   get bfchainCore() {
     if (!this.__bfchainCore) {
       this.__bfchainCore = baseHelper.getBFChainCoreFactory(this.__netType, {
-        remark: this.__baseData,
+        asset: {
+          genesisAsset: this.__baseData,
+        },
       } as any);
     }
     return this.__bfchainCore;
@@ -141,7 +143,7 @@ export class GenerateGenesisBlock {
     blockPerRound && (baseData.blockPerRound = blockPerRound);
     forgeInterval && (baseData.forgeInterval = forgeInterval);
     beginEpochTime && (baseData.beginEpochTime = beginEpochTime);
-    tpowOfWorkExemptionBlocks && (baseData.powOfWorkExemptionBlocks = tpowOfWorkExemptionBlocks);
+    tpowOfWorkExemptionBlocks && (baseData.tpowOfWorkExemptionBlocks = tpowOfWorkExemptionBlocks);
     this.__baseData = baseData;
     const { __secretLanguage: secretLanguage, bfchainCore } = this;
     const genesisSecret = await this.genesisSecret();

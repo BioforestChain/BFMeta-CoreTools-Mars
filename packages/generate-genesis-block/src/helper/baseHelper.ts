@@ -1,4 +1,4 @@
-import { BFChainCoreFactory, ConfigHelper } from "@bfchain/core";
+import { BFChainCoreFactory, ConfigHelper, PARITY_BIT_MAPPING } from "@bfchain/core";
 import { NodeJsCryptoHelper, NodeJsKeypairHelper, Ed2curveHelper } from "./coreHelper";
 import { config } from "./config";
 
@@ -9,7 +9,7 @@ export class BaseHelper {
 
   getBFChainCoreFactory(
     netType: string,
-    genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockRemarkJSON>,
+    genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON>,
   ) {
     return BFChainCoreFactory({
       config: new ConfigHelper(genesisBlock, netType),
@@ -34,14 +34,17 @@ export class BaseHelper {
     return arr;
   }
 
-  /**
-   * 获取随机的网络标识符
-   *
-   */
-  getRandomMagic() {
-    // 9 - 16
-    const magicLength = 9 + Math.floor(Math.random() * 8);
-    const words: (number | string)[] = [];
+  calcParityBit(magic: string) {
+    let sumMagic = 0;
+    for (let i = 0; i < magic.length; i++) {
+      sumMagic += magic.charCodeAt(i);
+    }
+    return sumMagic % 36;
+  }
+
+  getRandomString(strLength: number) {
+    // magic 4 位
+    const words: (string | number)[] = [];
     for (let i = 0; i < 10; i++) {
       words[words.length] = i;
     }
@@ -50,10 +53,29 @@ export class BaseHelper {
     }
     const randomWrods = this.shuffle(words);
     let newMagic = "";
-    for (let i = 0; i < magicLength; i++) {
-      newMagic += randomWrods[Math.floor(Math.random() * magicLength)];
+    for (let i = 0; i < strLength; i++) {
+      newMagic += randomWrods[Math.floor(Math.random() * strLength)];
     }
+    const parityBitCode = this.calcParityBit(newMagic);
+    const mapKey = `P_${parityBitCode}` as BFChainCore.PARITY_BIT_MAPPING;
+    newMagic += PARITY_BIT_MAPPING[mapKey];
     return newMagic;
+  }
+
+  /**
+   * 获取随机的网络标识符
+   *
+   */
+  getRandomMagic() {
+    return this.getRandomString(4);
+  }
+
+  /**
+   * 获取随机的 dappid
+   *
+   */
+  getRandomDAppid() {
+    return this.getRandomString(7);
   }
 
   /**

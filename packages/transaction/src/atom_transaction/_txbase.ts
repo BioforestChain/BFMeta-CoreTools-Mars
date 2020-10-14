@@ -12,10 +12,10 @@ export abstract class TransactionBase {
     if (curRound - 1 === accountPowInfo.round) {
       equity = accountPowInfo.equity;
     }
-    return applyBlockHeight > bfchainCore.config.powOfWorkExemptionBlocks
+    return applyBlockHeight > bfchainCore.config.tpowOfWorkExemptionBlocks
       ? {
-          count: accountPowInfo.txCount,
-          participation: equity,
+          accountNumberOfTransactionInBlock: accountPowInfo.txCount,
+          accountParticipation: equity,
         }
       : undefined;
   }
