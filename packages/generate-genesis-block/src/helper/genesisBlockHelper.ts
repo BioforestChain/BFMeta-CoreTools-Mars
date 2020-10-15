@@ -57,7 +57,7 @@ export class MyGenesisBlock extends TransactionBase {
   ) {
     this.accountAssetMap.set(
       `${genesisAccount.address}_${bfchainCore.config.magic}_${bfchainCore.config.assetType}`,
-      BigInt(bfchainCore.config.genesisBlock.asset.genesisAsset.generateTotalAmount),
+      BigInt(bfchainCore.config.genesisBlock.asset.genesisAsset.genesisAmount),
     );
   }
 

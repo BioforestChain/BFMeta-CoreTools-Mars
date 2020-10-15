@@ -10,7 +10,7 @@ export const testnet: BFChainCore.GenesisAssetJSON = {
   // beginEpochTime: new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
   beginEpochTime: new Date(new Date("2020-01-01").setHours(0, 0, 0, 0)).getTime(),
   genesisLocationName: "ibt.bfchain",
-  generateTotalAmount: "244645364561314071",
+  genesisAmount: "244645364561314071",
   minTransactionFeePerByte: {
     numerator: 100,
     denominator: 1024,
@@ -127,7 +127,7 @@ export const mainnet: BFChainCore.GenesisAssetJSON = {
   bnid: BNID_TYPE.MAINNET,
   beginEpochTime: new Date(new Date("2020-01-01").setHours(0, 0, 0, 0)).getTime(),
   genesisLocationName: "ibt.bfchain",
-  generateTotalAmount: "244645364561314071",
+  genesisAmount: "244645364561314071",
   minTransactionFeePerByte: {
     numerator: 100,
     denominator: 1024,

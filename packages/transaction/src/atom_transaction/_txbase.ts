@@ -113,44 +113,6 @@ export abstract class TransactionBase {
     return txBody;
   }
 
-  async getThirdPartySignature(
-    thirdParty: { secret: string; secondSecret?: string },
-    senderId: string,
-    recipientId: string,
-    transactionSignature: string,
-    bfchainCore: BFChainCore,
-  ) {
-    const { secret, secondSecret } = thirdParty;
-    const transactionSignatureBuffer = parseHexToArrayBuffer(transactionSignature);
-    const accountKeypair = await bfchainCore.accountBaseHelper.createSecretKeypair(secret);
-    const signature = await bfchainCore.transactionHelper.thirdPartySignature({
-      secretKeyBuffer: accountKeypair.secretKey,
-      transactionSignatureBuffer,
-      senderId,
-      recipientId,
-    });
-    const thirdPartySignature: BFChainCore.AccountSignatureJSON = {
-      publicKey: accountKeypair.publicKey.toString("hex"),
-      signature: signature.toString("hex"),
-    };
-    if (secondSecret) {
-      const accountSecondKeypair = await bfchainCore.accountBaseHelper.createSecondSecretKeypair(
-        secret,
-        secondSecret,
-      );
-      const signSignature = await bfchainCore.transactionHelper.thirdPartySignature({
-        secretKeyBuffer: accountSecondKeypair.secretKey,
-        transactionSignatureBuffer,
-        senderId,
-        recipientId,
-        thirdPartySignatureBuffer: signature,
-      });
-      thirdPartySignature.secondPublicKey = accountSecondKeypair.publicKey.toString("hex");
-      thirdPartySignature.signSignature = signSignature.toString("hex");
-    }
-    return thirdPartySignature;
-  }
-
   async getCiphertextSignature(
     ciphertext: string,
     senderId: string,
