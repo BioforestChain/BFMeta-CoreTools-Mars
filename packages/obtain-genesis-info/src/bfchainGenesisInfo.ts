@@ -2,6 +2,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { GENESIS_INFO_FILE_SUFFIX } from "./genesisInfo.constants";
 import { BNID_TYPE, GenesisBlock } from "@bfchain/core";
+
 const defaultPath = path.resolve(__dirname, "./genesisInfos");
 
 export class BFChainGenesisInfo {
@@ -12,7 +13,20 @@ export class BFChainGenesisInfo {
   private __forgeInterval = 128;
   private __fileSuffix = GENESIS_INFO_FILE_SUFFIX.FILE_JS;
 
-  constructor(options?: BFChainCoreTools.ConfigOptions) {
+  private __envParams: {
+    envType: "DEVELOPMENT" | "PRODUCTION";
+    sourceRootPath?: string;
+  };
+
+  constructor(
+    options?: BFChainCoreTools.ConfigOptions,
+    envParams: {
+      envType: "DEVELOPMENT" | "PRODUCTION";
+      sourceRootPath?: string;
+    } = {
+      envType: "DEVELOPMENT",
+    },
+  ) {
     if (options) {
       const {
         bnidType,
@@ -29,6 +43,13 @@ export class BFChainGenesisInfo {
       blockPerRound && (this.__blockPerRound = Number(blockPerRound));
       fileSuffix && (this.__fileSuffix = fileSuffix);
     }
+
+    const envType = envParams.envType;
+    if (!(envType === "DEVELOPMENT" || envType === "PRODUCTION")) {
+      throw new Error(`Invalid envType ${envType}, just can ben 'DEVELOPMENT' or 'PRODUCTION'`);
+    }
+
+    this.__envParams = envParams;
   }
 
   getGenesisBlockName(
@@ -117,6 +138,10 @@ export class BFChainGenesisInfo {
         `Suffix can only be ${GENESIS_INFO_FILE_SUFFIX.FILE_JS} or ${GENESIS_INFO_FILE_SUFFIX.FILE_JSON}`,
       );
     }
+
+    const { envType, sourceRootPath } = this.__envParams;
+    envType === "PRODUCTION" && sourceRootPath && (rootPath = sourceRootPath);
+
     const genesisBlockName = `${this.__chainAssetType}-genesisBlock-${this.__netType}-${this.__blockPerRound}b-${this.__forgeInterval}s${suffix}`;
     const genesisBlockPath = `${rootPath}/${genesisBlockName}`;
     if (!fs.existsSync(genesisBlockPath)) {

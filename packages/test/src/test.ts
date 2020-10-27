@@ -14,7 +14,10 @@ import type {} from "@bfchain/coretools";
 
   const baseHelper = new BaseHelper();
 
-  const bfchainGenesisBlock = new BFChainGenesisInfo(configOptions);
+  const bfchainGenesisBlock = new BFChainGenesisInfo(configOptions, {
+    envType: "PRODUCTION",
+    sourceRootPath: process.cwd() + "/genesisInfos",
+  });
 
   const { genesisBlock, license } = bfchainGenesisBlock.getGenesisInfo();
 
