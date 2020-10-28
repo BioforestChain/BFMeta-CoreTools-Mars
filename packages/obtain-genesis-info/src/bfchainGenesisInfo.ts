@@ -44,9 +44,12 @@ export class BFChainGenesisInfo {
       fileSuffix && (this.__fileSuffix = fileSuffix);
     }
 
-    const envType = envParams.envType;
+    const { envType, sourceRootPath } = envParams;
     if (!(envType === "DEVELOPMENT" || envType === "PRODUCTION")) {
       throw new Error(`Invalid envType ${envType}, just can ben 'DEVELOPMENT' or 'PRODUCTION'`);
+    }
+    if (sourceRootPath && !fs.existsSync(sourceRootPath)) {
+      throw new Error(`The specified path dose not exist: ${sourceRootPath}`);
     }
 
     this.__envParams = envParams;
