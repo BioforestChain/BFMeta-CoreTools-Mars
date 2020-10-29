@@ -9,10 +9,10 @@ import {
 class MyBeExchangeAsset extends TransactionBase {
   async generateBeExchangeAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
-    cipiertext: string,
     beExchangeAsset: BFChainCore.BeExchangeAssetJSON,
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
+    ciphertext?: string,
   ) {
     const {
       address,
@@ -48,9 +48,12 @@ class MyBeExchangeAsset extends TransactionBase {
       },
     });
 
-    if (cipiertext) {
+    if (beExchangeAsset.exchangeAsset.cipherPublicKeys.length > 0) {
+      if (!ciphertext) {
+        throw new Error(`ciphertext is required`);
+      }
       beExchangeAsset.ciphertextSignature = await this.getCiphertextSignature(
-        cipiertext,
+        ciphertext,
         address,
         beExchangeAsset.transactionSignature,
         bfchainCore,

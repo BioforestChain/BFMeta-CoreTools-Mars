@@ -9,10 +9,10 @@ import {
 class MyGrabAsset extends TransactionBase {
   async generateGrabAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
-    ciphertext: string,
     grabAsset: BFChainCore.GrabAssetJSON,
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
+    ciphertext?: string,
   ) {
     const {
       address,
@@ -48,7 +48,10 @@ class MyGrabAsset extends TransactionBase {
       },
     });
 
-    if (ciphertext) {
+    if (grabAsset.giftAsset.cipherPublicKeys.length > 0) {
+      if (!ciphertext) {
+        throw new Error(`ciphertext is required`);
+      }
       grabAsset.ciphertextSignature = await this.getCiphertextSignature(
         ciphertext,
         address,
