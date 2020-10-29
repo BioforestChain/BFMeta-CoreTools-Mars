@@ -62,6 +62,12 @@ export class GenerateGenesisBlockLicense {
 
   private __netType: string;
 
+  private __keypairJson!: {
+    secret: string;
+    secretKey: string;
+    publicKey: string;
+  };
+
   constructor(
     options: BFChainCoreTools.LicenseConfigOptions,
     blockInfo: BFChainCoreTools.BlockInfoModel,
@@ -148,6 +154,8 @@ export class GenerateGenesisBlockLicense {
       publicKey: keypair.publicKey.toString("hex"),
     };
 
+    this.__keypairJson = keypairJson;
+
     console.log(`私钥为 ${keypairJson.secret}`);
     console.log(`公钥为 ${keypairJson.publicKey}`);
 
@@ -177,5 +185,19 @@ export class GenerateGenesisBlockLicense {
     }
 
     return licenseJson;
+  }
+
+  async getKeypairJson() {
+    if (!this.__keypairJson) {
+      const keypair = await NodeJsKeypairHelper.create(
+        await NodeJsCryptoHelper.sha256().update(this.__licenseSecret).digest(),
+      );
+      this.__keypairJson = {
+        secret: this.__licenseSecret,
+        secretKey: keypair.secretKey.toString("hex"),
+        publicKey: keypair.publicKey.toString("hex"),
+      };
+    }
+    return this.__keypairJson;
   }
 }
