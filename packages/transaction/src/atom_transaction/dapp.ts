@@ -21,7 +21,7 @@ class MyDApp extends TransactionBase {
       senderId: address,
       senderPublicKey: publicKey,
       senderSecondPublicKey: secondPublicKey,
-      recipientId: argv.recipientId,
+      recipientId: argv.recipientId || address,
       rangeType: argv.rangeType || RANGE_TYPE.EMPTY,
       range: argv.range || [],
       timestamp: argv.timestamp,
