@@ -47,6 +47,9 @@ class MyTrustAsset extends TransactionBase {
       },
     });
 
+    trustAsset.trustees.push(txbody.senderId);
+    trustAsset.trustees.push(txbody.recipientId as string);
+
     let trs = await bfchainCore.transaction.createTransaction<TrustAssetTransaction>(
       TrustAssetTransactionFactory,
       txbody,
