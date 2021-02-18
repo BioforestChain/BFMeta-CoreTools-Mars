@@ -96,11 +96,11 @@ export const mainnet: BFChainCore.GenesisAssetJSON = {
   forgeInterval: 128,
   rewardPercent: {
     votePercent: {
-      numerator: 7,
+      numerator: 6,
       denominator: 10,
     },
     forgePercent: {
-      numerator: 3,
+      numerator: 4,
       denominator: 10,
     },
   },
