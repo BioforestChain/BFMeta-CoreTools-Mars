@@ -13,20 +13,7 @@ export class BFChainGenesisInfo {
   private __forgeInterval = 128;
   private __fileSuffix = GENESIS_INFO_FILE_SUFFIX.FILE_JS;
 
-  private __envParams: {
-    envType: "DEVELOPMENT" | "PRODUCTION";
-    sourceRootPath?: string;
-  };
-
-  constructor(
-    options?: BFChainCoreTools.ConfigOptions,
-    envParams: {
-      envType: "DEVELOPMENT" | "PRODUCTION";
-      sourceRootPath?: string;
-    } = {
-      envType: "DEVELOPMENT",
-    },
-  ) {
+  constructor(options?: BFChainCoreTools.ConfigOptions) {
     if (options) {
       const {
         bnidType,
@@ -43,16 +30,6 @@ export class BFChainGenesisInfo {
       blockPerRound && (this.__blockPerRound = Number(blockPerRound));
       fileSuffix && (this.__fileSuffix = fileSuffix);
     }
-
-    const { envType, sourceRootPath } = envParams;
-    if (!(envType === "DEVELOPMENT" || envType === "PRODUCTION")) {
-      throw new Error(`Invalid envType ${envType}, just can ben 'DEVELOPMENT' or 'PRODUCTION'`);
-    }
-    if (sourceRootPath && !fs.existsSync(sourceRootPath)) {
-      throw new Error(`The specified path dose not exist: ${sourceRootPath}`);
-    }
-
-    this.__envParams = envParams;
   }
 
   getGenesisBlockName(
@@ -142,18 +119,11 @@ export class BFChainGenesisInfo {
       );
     }
 
-    const { envType, sourceRootPath } = this.__envParams;
-    envType === "PRODUCTION" && sourceRootPath && (rootPath = sourceRootPath);
-
     const genesisBlockName = `${this.__chainAssetType}-genesisBlock-${this.__netType}-${this.__blockPerRound}b-${this.__forgeInterval}s${suffix}`;
     const genesisBlockPath = `${rootPath}/${genesisBlockName}`;
     if (!fs.existsSync(genesisBlockPath)) {
       throw new Error(`Genesis block not exists, ${genesisBlockName}`);
     }
-    // 前端请求方式
-    // fetch(genesisBlockPath)
-    //   .then(res => {})
-    //   .catch();
     const genesisBlock = this.__readGenesisBlock(genesisBlockPath);
     const blockChainName = genesisBlock.asset.genesisAsset.chainName.toLowerCase();
     if (blockChainName !== chainName) {
