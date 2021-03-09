@@ -15,10 +15,7 @@ import type {} from "@bfchain/coretools";
 
   const baseHelper = new BaseHelper();
 
-  const bfchainGenesisBlock = new BFChainGenesisInfo(configOptions, {
-    envType: "PRODUCTION",
-    sourceRootPath: process.cwd() + "/genesisInfos",
-  });
+  const bfchainGenesisBlock = new BFChainGenesisInfo(configOptions);
 
   const { genesisBlock, license } = bfchainGenesisBlock.getGenesisInfo();
 
@@ -32,7 +29,7 @@ import type {} from "@bfchain/coretools";
 
   console.log(genesisBlock);
 
-  const chainLicense = new ChainLicense(license, bfchainCore.keypairHelper)
+  const chainLicense = new ChainLicense(license, bfchainCore.keypairHelper);
 
   console.log(license);
 
