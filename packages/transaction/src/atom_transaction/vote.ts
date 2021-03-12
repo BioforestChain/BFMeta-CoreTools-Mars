@@ -18,7 +18,7 @@ class MyVote extends TransactionBase {
       secondKeypair,
     } = await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
     const txbody = this.getTransactionBody({
-      version: this.getVersion(),
+      version: argv.version || 1,
       type: bfchainCore.transactionHelper.VOTE,
       senderId: address,
       senderPublicKey: publicKey,

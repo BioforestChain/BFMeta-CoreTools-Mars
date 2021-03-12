@@ -8,6 +8,7 @@ declare namespace BFChainCoreTools {
   };
 
   type MyTransactionArgv = {
+    version?: number;
     secret: string;
     secondSecret?: string;
     recipientId?: string;

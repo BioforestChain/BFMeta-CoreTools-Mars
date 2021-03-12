@@ -22,7 +22,7 @@ class MyGiftAsset extends TransactionBase {
       secondKeypair,
     } = await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
     const txbody = this.getTransactionBody({
-      version: this.getVersion(),
+      version: argv.version || 1,
       type: bfchainCore.transactionHelper.GIFT_ASSET,
       senderId: address,
       senderPublicKey: publicKey,

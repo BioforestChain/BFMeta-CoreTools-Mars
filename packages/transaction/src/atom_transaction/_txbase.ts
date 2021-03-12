@@ -26,10 +26,6 @@ export abstract class TransactionBase {
       : undefined;
   }
 
-  getVersion() {
-    return 1;
-  }
-
   private getKeypairFromSecret(bfchainCore: BFChainCore, secret: string) {
     return bfchainCore.accountBaseHelper.createSecretKeypair(secret);
   }

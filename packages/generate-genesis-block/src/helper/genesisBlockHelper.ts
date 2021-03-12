@@ -523,7 +523,7 @@ export class MyGenesisBlock extends TransactionBase {
     this.genesisBlock = await bfchainCore.block.generateBlock(
       GenesisBlockFactory,
       {
-        version: 1,
+        version: bfchainCore.config.version,
         height: 1,
         timestamp: 0,
         generatorPublicKey: genesisAccount.publicKey,

@@ -113,6 +113,7 @@ export class GenerateGenesisBlock {
   get bfchainCore() {
     if (!this.__bfchainCore) {
       this.__bfchainCore = baseHelper.getBFChainCoreFactory(this.__netType, {
+        version: 1,
         asset: {
           genesisAsset: this.__baseData,
         },

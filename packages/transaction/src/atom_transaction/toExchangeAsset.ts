@@ -28,7 +28,7 @@ class MyToExchangeAsset extends TransactionBase {
       );
     }
     const txbody = this.getTransactionBody({
-      version: this.getVersion(),
+      version: argv.version || 1,
       type: bfchainCore.transactionHelper.TO_EXCHANGE_ASSET,
       senderId: address,
       senderPublicKey: publicKey,
