@@ -22,6 +22,10 @@ export const testnet: BFChainCore.GenesisAssetJSON = {
   maxDelegateTxsPerRound: 10,
   maxGrabTimesOfGiftAsset: 1000000,
   issueAssetMinChainAsset: "5000000000000",
+  maxMultipleOfAssetAndMainAsset: {
+    numerator: "100000",
+    denominator: "1",
+  },
   registerChainMinChainAsset: "10000000000000",
   maxApplyAndConfirmedBlockHeightDiff: 259200,
   blockPerRound: 57,
@@ -88,6 +92,10 @@ export const mainnet: BFChainCore.GenesisAssetJSON = {
   maxDelegateTxsPerRound: 10,
   maxGrabTimesOfGiftAsset: 1000000,
   issueAssetMinChainAsset: "5000000000000",
+  maxMultipleOfAssetAndMainAsset: {
+    numerator: "100000",
+    denominator: "1",
+  },
   registerChainMinChainAsset: "10000000000000",
   maxApplyAndConfirmedBlockHeightDiff: 20250,
   blockPerRound: 57,
