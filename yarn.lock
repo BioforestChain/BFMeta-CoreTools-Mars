@@ -670,10 +670,10 @@
   dependencies:
     "@bfchain/util-typings" "4.11.3"
 
-"@bfchain/util-encoding-utf8@4.11.4":
-  version "4.11.4"
-  resolved "http://192.168.250.245:4873/@bfchain%2futil-encoding-utf8/-/util-encoding-utf8-4.11.4.tgz#5e73f66aab435c325c552e2b880998c631c7389b"
-  integrity sha512-oBRF5Toa1dsDEFFrWivdk5VKaM2Wh39/gqxPqusLITrg3j6osDMDME7MI1QdK1Ivutm5dpK2DqEWyl1bkFliOw==
+"@bfchain/util-encoding-utf8@4.11.5":
+  version "4.11.5"
+  resolved "http://192.168.250.245:4873/@bfchain%2futil-encoding-utf8/-/util-encoding-utf8-4.11.5.tgz#86a7d64df14593009fc47a14ca107faff84b57d3"
+  integrity sha512-aF+aUSmTfJflbnxk+Q0FWjCC77CcY1qoEIs9mZ6tI7PrRDhi4XAYn5PuksZCfV2pm3/XPjrPpq5DvQPobgObQg==
   dependencies:
     "@bfchain/util-typings" "4.11.3"
 
@@ -728,14 +728,14 @@
     "@bfchain/util-extends-promise-out" "4.11.3"
     "@bfchain/util-typings" "4.11.3"
 
-"@bfchain/util-exception@4.11.4":
-  version "4.11.4"
-  resolved "http://192.168.250.245:4873/@bfchain%2futil-exception/-/util-exception-4.11.4.tgz#8ce2b5f58bac70a41587417498d0f96581a2b3e5"
-  integrity sha512-kVSfYKS6TULyKrhrJLXGgOlMUQUffhkVJE2xnk13rdt65PagUlEkahBxsCA2kqkvhEbgrBKXTyxF9evn1AevgA==
+"@bfchain/util-exception@4.11.5":
+  version "4.11.5"
+  resolved "http://192.168.250.245:4873/@bfchain%2futil-exception/-/util-exception-4.11.5.tgz#b2afb85f76d219978e7614dcb8b69b2e37e86f3a"
+  integrity sha512-i5ZvuthAWpamx4R6kYBzba2jby6ciqHfi8AGRsYO2A8o+yzWSCGLfNQhk4W+ch8z19MN1qLx/7x/AMe9h0hcbA==
   dependencies:
     "@bfchain/util-dep-inject" "4.11.3"
     "@bfchain/util-extends-error" "4.11.3"
-    "@bfchain/util-logger" "4.11.4"
+    "@bfchain/util-logger" "4.11.5"
     "@bfchain/util-platform" "4.11.3"
     "@bfchain/util-typings" "4.11.3"
 
@@ -817,10 +817,10 @@
   dependencies:
     "@bfchain/util-typings" "4.11.3"
 
-"@bfchain/util-logger@4.11.4":
-  version "4.11.4"
-  resolved "http://192.168.250.245:4873/@bfchain%2futil-logger/-/util-logger-4.11.4.tgz#43bb67cbfec1d44c1cefc5f20d59d180d05b8f8b"
-  integrity sha512-LdkRy2rg2ftYmO16j6Pb5AIecolGWs7tHSWd+XGDVhM3tsJ/KJ5o0AGsFj/IRxKHAk5SQJOa5gB5UdGHXuHyUg==
+"@bfchain/util-logger@4.11.5":
+  version "4.11.5"
+  resolved "http://192.168.250.245:4873/@bfchain%2futil-logger/-/util-logger-4.11.5.tgz#cc75c0eb1de6975565b949518101cdc865ea8e9c"
+  integrity sha512-f13x5aKbAguNMEkH4fz1cC8ZxfmtU8sR9V6xBH5JAr5INMpDBTKEuo1N3lqPkmdEQD2Xd4WUTJe5SM6dI413yw==
   dependencies:
     "@bfchain/util-decorator" "4.11.3"
     "@bfchain/util-env" "4.11.3"
@@ -855,10 +855,10 @@
   resolved "http://192.168.250.245:4873/@bfchain%2futil-typings/-/util-typings-4.11.3.tgz#9aad1c1e9ac9ced13e09a0b6c4ad33d9a6a56548"
   integrity sha512-NRW0CwPqYl8GVhKvuawjb6iEvwSPZi6RzF0lgyUc4hMqov0LMC7XlSbHFUNSrlBz6uF4BdYpaF89xxYgl/yjgg==
 
-"@bfchain/util@~4.11.4":
-  version "4.11.4"
-  resolved "http://192.168.250.245:4873/@bfchain%2futil/-/util-4.11.4.tgz#246e4da3432c811021a9a389fb37b64614012dcd"
-  integrity sha512-Pa15A9I6QJfAVkry47deU77cp/YQkiHw0CyoM37cPv7VmThOvmdLQs4P6T2pzJ2Potqw02E5tQz8w793O/bt3w==
+"@bfchain/util@~4.11.5":
+  version "4.11.5"
+  resolved "http://192.168.250.245:4873/@bfchain%2futil/-/util-4.11.5.tgz#18176f64fcbd82dcedf2fcd10b6f34a09a0102e6"
+  integrity sha512-OoElRa2mcTFSRHzaCXWFT5XMF39ecyhYQ2WjHZqV8v7oWhS+tVKEN1WDk2y6MyD0Sc/TF/aNkF/dOUwaHHmKeA==
   dependencies:
     "@bfchain/util-aborter" "4.11.3"
     "@bfchain/util-buffer" "4.11.3"
@@ -868,10 +868,10 @@
     "@bfchain/util-dep-inject" "4.11.3"
     "@bfchain/util-encoding-binary" "4.11.3"
     "@bfchain/util-encoding-hex" "4.11.3"
-    "@bfchain/util-encoding-utf8" "4.11.4"
+    "@bfchain/util-encoding-utf8" "4.11.5"
     "@bfchain/util-env" "4.11.3"
     "@bfchain/util-event" "4.11.3"
-    "@bfchain/util-exception" "4.11.4"
+    "@bfchain/util-exception" "4.11.5"
     "@bfchain/util-extends-error" "4.11.3"
     "@bfchain/util-extends-function" "4.11.3"
     "@bfchain/util-extends-iterator" "4.11.3"
@@ -881,7 +881,7 @@
     "@bfchain/util-extends-set" "4.11.3"
     "@bfchain/util-fast-deep-equal" "4.11.3"
     "@bfchain/util-lock-atom" "4.11.3"
-    "@bfchain/util-logger" "4.11.4"
+    "@bfchain/util-logger" "4.11.5"
     "@bfchain/util-ms" "4.11.3"
     "@bfchain/util-platform" "4.11.3"
     "@bfchain/util-type-detect" "4.11.3"
