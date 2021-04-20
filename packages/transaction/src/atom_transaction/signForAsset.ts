@@ -5,9 +5,49 @@ import {
   SignForAssetTransactionFactory,
   BFChainCore,
 } from "@bfchain/core";
-import { parseHexToArrayBuffer } from "@bfchain/util";
 
-class MySignForAsset extends TransactionBase {
+class MySignForAsset extends TransactionBase<SignForAssetTransaction> {
+  async getTransactionWithoutSignature(
+    argv: BFChainCoreTools.MyTransactionOptions,
+    asset: BFChainCore.SignForAssetAssetJSON,
+    bfchainCore: BFChainCore,
+  ) {
+    const publicKey = argv.publicKey;
+    const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
+    const txbody = this.getTransactionBody({
+      version: argv.version || 1,
+      type: bfchainCore.transactionHelper.SIGN_FOR_ASSET,
+      senderId: address,
+      senderPublicKey: publicKey,
+      senderSecondPublicKey: argv.secondPublicKey,
+      recipientId: argv.recipientId,
+      rangeType: argv.rangeType || RANGE_TYPE.EMPTY,
+      range: argv.range || [],
+      timestamp: argv.timestamp,
+      fee: argv.fee,
+      remark: argv.remark || "",
+      dappid: argv.dappid || "",
+      lns: argv.lns || "",
+      sourceIP: argv.sourceIP || "",
+      fromMagic: argv.fromMagic || bfchainCore.config.magic,
+      toMagic: argv.toMagic || bfchainCore.config.magic,
+      applyBlockHeight: argv.applyBlockHeight,
+      effectiveBlockHeight:
+        argv.effectiveBlockHeight ||
+        argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+      storage: {
+        key: "transactionSignature",
+        value: asset.signForAsset.transactionSignature,
+      },
+    });
+
+    return await bfchainCore.transaction.createTransactionWithoutSignature<SignForAssetTransaction>(
+      SignForAssetTransactionFactory,
+      txbody,
+      asset,
+    );
+  }
+
   async generateSignForAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
     signForAsset: BFChainCore.SignForAssetJSON,

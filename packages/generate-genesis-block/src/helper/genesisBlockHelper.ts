@@ -1,28 +1,27 @@
 import * as fs from "fs";
 import {
-  BFChainCore,
   LOCATION_NAME_OPERATION_TYPE,
   RECORD_OPERATION_TYPE,
-  BlockBaseStatisticsHelper,
   TRANSACTION_ASSET_CHANGE_ACCOUNT_TYPE,
+  GenesisBlock,
   TransactionInBlock,
   GenesisBlockFactory,
-  GenesisBlock,
   TransferAssetTransaction,
+  BlockBaseStatisticsHelper,
+  BFChainCore,
 } from "@bfchain/core";
 import {
   myUsername,
   myDelegate,
   myAcceptVote,
-  myTransferAsset,
   myLocationName,
+  myTransferAsset,
   mySetLnsRecordValue,
-  TransactionBase,
 } from "@bfchain/coretools-transaction";
 import { BFChainSecret } from "@bfchain/coretools-secret";
 import { QueneEventEmitter, Resolve } from "@bfchain/util";
 
-export class MyGenesisBlock extends TransactionBase {
+export class MyGenesisBlock {
   private allAccount: {
     genesisAccount: BFChainCoreTools.AccountModel;
     delegates: BFChainCoreTools.AccountModel[];
@@ -376,7 +375,7 @@ export class MyGenesisBlock extends TransactionBase {
       genesisSecret = await bfchainSecret.generatePassphrase(argv.lang);
     } while (true);
 
-    const { address, publicKey, keypair } = await await this.getAccountBySecretAndSecondSecret(
+    const { address, publicKey, keypair } = await myTransferAsset.getAccountBySecretAndSecondSecret(
       bfchainCore,
       genesisSecret,
     );

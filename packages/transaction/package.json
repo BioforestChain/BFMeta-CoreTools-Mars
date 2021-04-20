@@ -1,6 +1,6 @@
 {
   "name": "@bfchain/coretools-transaction",
-  "version": "1.7.59",
+  "version": "1.7.60-dev.4",
   "description": "",
   "main": "build/cjs/index.js",
   "module": "build/esm/index.js",
@@ -11,10 +11,13 @@
   "author": "BFChain Team",
   "license": "MIT",
   "dependencies": {
-    "@bfchain/core": "~5.19.89",
-    "@bfchain/coretools-typings": "1.7.59",
+    "@bfchain/core": "~5.19.91",
+    "@bfchain/coretools-typings": "1.7.60-dev.4",
     "@bfchain/protobuf": "~4.1.9",
     "@bfchain/util": "~4.11.5"
   },
-  "gitHead": "a1fd5d86ea581425c6fd0ea63114d4d9062e6dca"
+  "gitHead": "a1fd5d86ea581425c6fd0ea63114d4d9062e6dca",
+  "files": [
+    "build"
+  ]
 }

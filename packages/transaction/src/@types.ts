@@ -29,4 +29,14 @@ declare namespace BFChainCoreTools {
       value: string;
     };
   };
+
+  type MyTransactionOptions = Omit<MyTransactionArgv, "secret" | "secondSecret"> & {
+    publicKey: string;
+    secondPublicKey?: string;
+  };
+
+  type MyTransactionOtherOptions = {
+    ciphertext?: string;
+    ciphertexts?: string[];
+  };
 }

@@ -1,7 +1,48 @@
 import { TransactionBase } from "./_txbase";
 import { RANGE_TYPE, DAppTransaction, DAppTransactionFactory, BFChainCore } from "@bfchain/core";
 
-class MyDApp extends TransactionBase {
+class MyDApp extends TransactionBase<DAppTransaction> {
+  async getTransactionWithoutSignature(
+    argv: BFChainCoreTools.MyTransactionOptions,
+    asset: BFChainCore.DAppAssetJSON,
+    bfchainCore: BFChainCore,
+  ) {
+    const publicKey = argv.publicKey;
+    const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
+    const txbody = this.getTransactionBody({
+      version: argv.version || 1,
+      type: bfchainCore.transactionHelper.DAPP,
+      senderId: address,
+      senderPublicKey: publicKey,
+      senderSecondPublicKey: argv.secondPublicKey,
+      recipientId: argv.recipientId || address,
+      rangeType: argv.rangeType || RANGE_TYPE.EMPTY,
+      range: argv.range || [],
+      timestamp: argv.timestamp,
+      fee: argv.fee,
+      remark: argv.remark || "",
+      dappid: argv.dappid || "",
+      lns: argv.lns || "",
+      sourceIP: argv.sourceIP || "",
+      fromMagic: argv.fromMagic || bfchainCore.config.magic,
+      toMagic: argv.toMagic || bfchainCore.config.magic,
+      applyBlockHeight: argv.applyBlockHeight,
+      effectiveBlockHeight:
+        argv.effectiveBlockHeight ||
+        argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+      storage: {
+        key: "dappid",
+        value: asset.dapp.dappid,
+      },
+    });
+
+    return await bfchainCore.transaction.createTransactionWithoutSignature<DAppTransaction>(
+      DAppTransactionFactory,
+      txbody,
+      asset,
+    );
+  }
+
   async generateDApp(
     argv: BFChainCoreTools.MyTransactionArgv,
     dapp: BFChainCore.DAppJSON,

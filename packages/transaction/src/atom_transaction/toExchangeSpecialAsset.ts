@@ -6,7 +6,54 @@ import {
   BFChainCore,
 } from "@bfchain/core";
 
-class MyToExchangeSpecialAsset extends TransactionBase {
+class MyToExchangeSpecialAsset extends TransactionBase<ToExchangeSpecialAssetTransaction> {
+  async getTransactionWithoutSignature(
+    argv: BFChainCoreTools.MyTransactionOptions,
+    asset: BFChainCore.ToExchangeSpecialAssetAssetJSON,
+    bfchainCore: BFChainCore,
+    otherOptions: Required<Omit<BFChainCoreTools.MyTransactionOtherOptions, "ciphertext">>,
+  ) {
+    if (!(otherOptions && otherOptions.ciphertexts)) {
+      throw new Error(`otherOptions.ciphertexts is required`);
+    }
+    const publicKey = argv.publicKey;
+    const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
+    const txbody = this.getTransactionBody({
+      version: argv.version || 1,
+      type: bfchainCore.transactionHelper.TO_EXCHANGE_SPECIAL_ASSET,
+      senderId: address,
+      senderPublicKey: publicKey,
+      senderSecondPublicKey: argv.secondPublicKey,
+      recipientId: argv.recipientId,
+      rangeType: argv.rangeType ? Number(argv.rangeType) : RANGE_TYPE.EMPTY,
+      range: argv.range || [],
+      timestamp: argv.timestamp,
+      fee: argv.fee,
+      remark: argv.remark || "",
+      dappid: argv.dappid || "",
+      lns: argv.lns || "",
+      sourceIP: argv.sourceIP || "",
+      fromMagic: argv.fromMagic || bfchainCore.config.magic,
+      toMagic: argv.toMagic || bfchainCore.config.magic,
+      applyBlockHeight: argv.applyBlockHeight,
+      effectiveBlockHeight:
+        argv.effectiveBlockHeight ||
+        argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+    });
+    const { ciphertexts } = otherOptions;
+    asset.toExchangeSpecialAsset.cipherPublicKeys =
+      asset.toExchangeSpecialAsset.cipherPublicKeys || [];
+    for (const ciphertext of ciphertexts) {
+      asset.toExchangeSpecialAsset.cipherPublicKeys.push(
+        await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(ciphertext),
+      );
+    }
+
+    return await bfchainCore.transaction.createTransactionWithoutSignature<
+      ToExchangeSpecialAssetTransaction
+    >(ToExchangeSpecialAssetTransactionFactory, txbody, asset);
+  }
+
   async generateToExchangeSpecialAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
     toExchangeSpecialAsset: BFChainCore.ToExchangeSpecialAssetJSON,
@@ -21,13 +68,6 @@ class MyToExchangeSpecialAsset extends TransactionBase {
       keypair,
       secondKeypair,
     } = await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
-    toExchangeSpecialAsset.cipherPublicKeys = toExchangeSpecialAsset.cipherPublicKeys || [];
-    for (const ciphertext of ciphertexts) {
-      toExchangeSpecialAsset.cipherPublicKeys.push(
-        await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(ciphertext),
-      );
-    }
-
     const txbody = this.getTransactionBody({
       version: argv.version || 1,
       type: bfchainCore.transactionHelper.TO_EXCHANGE_SPECIAL_ASSET,
@@ -50,6 +90,12 @@ class MyToExchangeSpecialAsset extends TransactionBase {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
     });
+    toExchangeSpecialAsset.cipherPublicKeys = toExchangeSpecialAsset.cipherPublicKeys || [];
+    for (const ciphertext of ciphertexts) {
+      toExchangeSpecialAsset.cipherPublicKeys.push(
+        await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(ciphertext),
+      );
+    }
 
     let trs = await bfchainCore.transaction.createTransaction<ToExchangeSpecialAssetTransaction>(
       ToExchangeSpecialAssetTransactionFactory,
