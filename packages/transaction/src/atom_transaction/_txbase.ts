@@ -224,7 +224,7 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
     if (signSignature) {
       transaction.signSignature = signSignature;
     }
-    return transaction;
+    return transaction as T;
   }
 
   async getBytesWithoutSign(
