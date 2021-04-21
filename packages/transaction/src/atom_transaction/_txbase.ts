@@ -217,14 +217,14 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
     signature?: string,
     signSignature?: string,
   ) {
-    const transaction = bfchainCore.transaction.parseBytesToSomeTransaction(bytes);
+    const transaction = bfchainCore.transaction.parseBytesToSomeTransaction<T>(bytes);
     if (signature) {
       transaction.signature = signature;
     }
     if (signSignature) {
       transaction.signSignature = signSignature;
     }
-    return transaction as T;
+    return transaction;
   }
 
   async getBytesWithoutSign(
