@@ -211,6 +211,22 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
     otherOptions?: BFChainCoreTools.MyTransactionOtherOptions,
   ): Promise<T>;
 
+  parseBytesToSomeTransaction(
+    bytes: Uint8Array,
+    bfchainCore: BFChainCore,
+    signature?: string,
+    signSignature?: string,
+  ) {
+    const transaction = bfchainCore.transaction.parseBytesToSomeTransaction(bytes);
+    if (signature) {
+      transaction.signature = signature;
+    }
+    if (signSignature) {
+      transaction.signSignature = signSignature;
+    }
+    return transaction;
+  }
+
   async getBytesWithoutSign(
     argv: BFChainCoreTools.MyTransactionOptions,
     asset: BFChainCore.GetTransactionAssetJSON<T>,
@@ -227,8 +243,7 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
   }
 
   getBytesWithSign(bytes: Uint8Array, signature: string, bfchainCore: BFChainCore) {
-    const transaction = bfchainCore.transaction.parseBytesToSomeTransaction(bytes);
-    transaction.signature = signature;
+    const transaction = this.parseBytesToSomeTransaction(bytes, bfchainCore, signature, undefined);
     return transaction.getBytes(false, true);
   }
 }
