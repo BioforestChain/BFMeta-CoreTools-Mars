@@ -6,7 +6,62 @@ import {
   BFChainCore,
 } from "@bfchain/core";
 
-class MyBeExchangeAsset extends TransactionBase {
+class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
+  async getTransactionWithoutSignature(
+    argv: BFChainCoreTools.MyTransactionOptions,
+    asset: BFChainCore.BeExchangeAssetAssetJSON,
+    bfchainCore: BFChainCore,
+    otherOptions: Required<Omit<BFChainCoreTools.MyTransactionOtherOptions, "ciphertexts">>,
+  ) {
+    if (!(otherOptions && otherOptions.ciphertext)) {
+      throw new Error(`otherOptions.ciphertext is required`);
+    }
+    const publicKey = argv.publicKey;
+    const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
+    const txbody = this.getTransactionBody({
+      version: argv.version || 1,
+      type: bfchainCore.transactionHelper.BE_EXCHANGE_ASSET,
+      senderId: address,
+      senderPublicKey: publicKey,
+      senderSecondPublicKey: argv.secondPublicKey,
+      recipientId: argv.recipientId,
+      rangeType: argv.rangeType || RANGE_TYPE.EMPTY,
+      range: argv.range || [],
+      timestamp: argv.timestamp,
+      fee: argv.fee,
+      remark: argv.remark || "",
+      dappid: argv.dappid || "",
+      lns: argv.lns || "",
+      sourceIP: argv.sourceIP || "",
+      fromMagic: argv.fromMagic || bfchainCore.config.magic,
+      toMagic: argv.toMagic || bfchainCore.config.magic,
+      applyBlockHeight: argv.applyBlockHeight,
+      effectiveBlockHeight:
+        argv.effectiveBlockHeight ||
+        argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+      storage: {
+        key: "transactionSignature",
+        value: asset.beExchangeAsset.transactionSignature,
+      },
+    });
+    const { ciphertext } = otherOptions;
+    if (asset.beExchangeAsset.exchangeAsset.cipherPublicKeys.length > 0) {
+      if (!ciphertext) {
+        throw new Error(`ciphertext is required`);
+      }
+      asset.beExchangeAsset.ciphertextSignature = await this.getCiphertextSignature(
+        ciphertext,
+        address,
+        asset.beExchangeAsset.transactionSignature,
+        bfchainCore,
+      );
+    }
+
+    return await bfchainCore.transaction.createTransactionWithoutSignature<
+      BeExchangeAssetTransaction
+    >(BeExchangeAssetTransactionFactory, txbody, asset);
+  }
+
   async generateBeExchangeAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
     beExchangeAsset: BFChainCore.BeExchangeAssetJSON,
@@ -47,7 +102,6 @@ class MyBeExchangeAsset extends TransactionBase {
         value: beExchangeAsset.transactionSignature,
       },
     });
-
     if (beExchangeAsset.exchangeAsset.cipherPublicKeys.length > 0) {
       if (!ciphertext) {
         throw new Error(`ciphertext is required`);

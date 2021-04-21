@@ -6,7 +6,46 @@ import {
   BFChainCore,
 } from "@bfchain/core";
 
-class MySetLnsRecordValue extends TransactionBase {
+class MySetLnsRecordValue extends TransactionBase<SetLnsRecordValueTransaction> {
+  async getTransactionWithoutSignature(
+    argv: BFChainCoreTools.MyTransactionOptions,
+    asset: BFChainCore.SetLnsRecordValueAssetJSON,
+    bfchainCore: BFChainCore,
+  ) {
+    const publicKey = argv.publicKey;
+    const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
+    const txbody = this.getTransactionBody({
+      version: argv.version || 1,
+      type: bfchainCore.transactionHelper.SET_LNS_RECORD_VALUE,
+      senderId: address,
+      senderPublicKey: publicKey,
+      senderSecondPublicKey: argv.secondPublicKey,
+      recipientId: argv.recipientId,
+      rangeType: argv.rangeType || RANGE_TYPE.EMPTY,
+      range: argv.range || [],
+      timestamp: argv.timestamp,
+      fee: argv.fee,
+      remark: argv.remark || "",
+      dappid: argv.dappid || "",
+      lns: argv.lns || "",
+      sourceIP: argv.sourceIP || "",
+      fromMagic: argv.fromMagic || bfchainCore.config.magic,
+      toMagic: argv.toMagic || bfchainCore.config.magic,
+      applyBlockHeight: argv.applyBlockHeight,
+      effectiveBlockHeight:
+        argv.effectiveBlockHeight ||
+        argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+      storage: {
+        key: "name",
+        value: asset.lnsRecordValue.name,
+      },
+    });
+
+    return await bfchainCore.transaction.createTransactionWithoutSignature<
+      SetLnsRecordValueTransaction
+    >(SetLnsRecordValueTransactionFactory, txbody, asset);
+  }
+
   async generateSetLnsRecordValue(
     argv: BFChainCoreTools.MyTransactionArgv,
     lnsRecordValue: BFChainCore.SetLnsRecordValueJSON,

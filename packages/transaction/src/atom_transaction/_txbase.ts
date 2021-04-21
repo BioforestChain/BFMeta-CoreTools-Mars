@@ -1,7 +1,7 @@
 import { parseHexToArrayBuffer } from "@bfchain/util";
 import type { BFChainCore } from "@bfchain/core";
 
-export abstract class TransactionBase {
+export abstract class TransactionBase<T extends BFChainCore.Transaction> {
   getPowInfo(
     bfchainCore: BFChainCore,
     applyBlockHeight: number,
@@ -202,5 +202,33 @@ export abstract class TransactionBase {
       genesisDelegateSignature.signSignature = signSignature.toString("hex");
     }
     return genesisDelegateSignature;
+  }
+
+  abstract getTransactionWithoutSignature(
+    argv: BFChainCoreTools.MyTransactionOptions,
+    asset: BFChainCore.GetTransactionAssetJSON<T>,
+    bfchainCore: BFChainCore,
+    otherOptions?: BFChainCoreTools.MyTransactionOtherOptions,
+  ): Promise<T>;
+
+  async getBytesWithoutSign(
+    argv: BFChainCoreTools.MyTransactionOptions,
+    asset: BFChainCore.GetTransactionAssetJSON<T>,
+    bfchainCore: BFChainCore,
+    otherOptions?: BFChainCoreTools.MyTransactionOtherOptions,
+  ) {
+    const transaction = await this.getTransactionWithoutSignature(
+      argv,
+      asset,
+      bfchainCore,
+      otherOptions,
+    );
+    return transaction.getBytes(true, true);
+  }
+
+  getBytesWithSign(bytes: Uint8Array, signature: string, bfchainCore: BFChainCore) {
+    const transaction = bfchainCore.transaction.parseBytesToSomeTransaction(bytes);
+    transaction.signature = signature;
+    return transaction.getBytes(false, true);
   }
 }
