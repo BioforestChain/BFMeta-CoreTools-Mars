@@ -54,9 +54,7 @@ import type {} from "@bfchain/coretools";
     giftDistributionRule: GIFT_DISTRIBUTION_RULE.AVERAGE,
   };
   const ciphertexts = ["eee"];
-  const bytes = await myGiftAsset.getBytesWithoutSign(txBody, { giftAsset }, bfchainCore, {
-    ciphertexts,
-  });
+  const bytes = await myGiftAsset.getBytesWithoutSign(txBody, { giftAsset }, bfchainCore);
 
   const signature = await (
     await bfchainCore.asymmetricHelper.detachedSign(bytes, keypair.secretKey)

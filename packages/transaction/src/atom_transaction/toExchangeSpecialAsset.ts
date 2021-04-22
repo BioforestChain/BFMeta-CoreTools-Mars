@@ -11,11 +11,7 @@ class MyToExchangeSpecialAsset extends TransactionBase<ToExchangeSpecialAssetTra
     argv: BFChainCoreTools.MyTransactionOptions,
     asset: BFChainCore.ToExchangeSpecialAssetAssetJSON,
     bfchainCore: BFChainCore,
-    otherOptions: Required<Omit<BFChainCoreTools.MyTransactionOtherOptions, "ciphertext">>,
   ) {
-    if (!(otherOptions && otherOptions.ciphertexts)) {
-      throw new Error(`otherOptions.ciphertexts is required`);
-    }
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
     const txbody = this.getTransactionBody({
@@ -40,14 +36,6 @@ class MyToExchangeSpecialAsset extends TransactionBase<ToExchangeSpecialAssetTra
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
     });
-    const { ciphertexts } = otherOptions;
-    asset.toExchangeSpecialAsset.cipherPublicKeys =
-      asset.toExchangeSpecialAsset.cipherPublicKeys || [];
-    for (const ciphertext of ciphertexts) {
-      asset.toExchangeSpecialAsset.cipherPublicKeys.push(
-        await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(ciphertext),
-      );
-    }
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<
       ToExchangeSpecialAssetTransaction

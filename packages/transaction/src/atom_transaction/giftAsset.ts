@@ -11,11 +11,7 @@ class MyGiftAsset extends TransactionBase<GiftAssetTransaction> {
     argv: BFChainCoreTools.MyTransactionOptions,
     asset: BFChainCore.GiftAssetAssetJSON,
     bfchainCore: BFChainCore,
-    otherOptions: Required<Omit<BFChainCoreTools.MyTransactionOtherOptions, "ciphertext">>,
   ) {
-    if (!(otherOptions && otherOptions.ciphertexts)) {
-      throw new Error(`otherOptions.ciphertexts is required`);
-    }
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
     const txbody = this.getTransactionBody({
@@ -44,13 +40,6 @@ class MyGiftAsset extends TransactionBase<GiftAssetTransaction> {
         value: asset.giftAsset.assetType,
       },
     });
-    asset.giftAsset.cipherPublicKeys = asset.giftAsset.cipherPublicKeys || [];
-    const { ciphertexts } = otherOptions;
-    for (const ciphertext of ciphertexts) {
-      asset.giftAsset.cipherPublicKeys.push(
-        await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(ciphertext),
-      );
-    }
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<GiftAssetTransaction>(
       GiftAssetTransactionFactory,

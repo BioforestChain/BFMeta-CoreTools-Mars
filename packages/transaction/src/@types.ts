@@ -34,9 +34,4 @@ declare namespace BFChainCoreTools {
     publicKey: string;
     secondPublicKey?: string;
   };
-
-  type MyTransactionOtherOptions = {
-    ciphertext?: string;
-    ciphertexts?: string[];
-  };
 }

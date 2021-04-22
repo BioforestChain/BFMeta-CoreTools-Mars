@@ -11,11 +11,7 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
     argv: BFChainCoreTools.MyTransactionOptions,
     asset: BFChainCore.GrabAssetAssetJSON,
     bfchainCore: BFChainCore,
-    otherOptions: Required<Omit<BFChainCoreTools.MyTransactionOtherOptions, "ciphertexts">>,
   ) {
-    if (!(otherOptions && otherOptions.ciphertext)) {
-      throw new Error(`otherOptions.ciphertext is required`);
-    }
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
     const txbody = this.getTransactionBody({
@@ -44,18 +40,6 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
         value: asset.grabAsset.transactionSignature,
       },
     });
-    const { ciphertext } = otherOptions;
-    if (asset.grabAsset.giftAsset.cipherPublicKeys.length > 0) {
-      if (!ciphertext) {
-        throw new Error(`ciphertext is required`);
-      }
-      asset.grabAsset.ciphertextSignature = await this.getCiphertextSignature(
-        ciphertext,
-        address,
-        asset.grabAsset.transactionSignature,
-        bfchainCore,
-      );
-    }
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<GrabAssetTransaction>(
       GrabAssetTransactionFactory,

@@ -11,11 +11,7 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
     argv: BFChainCoreTools.MyTransactionOptions,
     asset: BFChainCore.BeExchangeAssetAssetJSON,
     bfchainCore: BFChainCore,
-    otherOptions: Required<Omit<BFChainCoreTools.MyTransactionOtherOptions, "ciphertexts">>,
   ) {
-    if (!(otherOptions && otherOptions.ciphertext)) {
-      throw new Error(`otherOptions.ciphertext is required`);
-    }
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
     const txbody = this.getTransactionBody({
@@ -44,18 +40,6 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
         value: asset.beExchangeAsset.transactionSignature,
       },
     });
-    const { ciphertext } = otherOptions;
-    if (asset.beExchangeAsset.exchangeAsset.cipherPublicKeys.length > 0) {
-      if (!ciphertext) {
-        throw new Error(`ciphertext is required`);
-      }
-      asset.beExchangeAsset.ciphertextSignature = await this.getCiphertextSignature(
-        ciphertext,
-        address,
-        asset.beExchangeAsset.transactionSignature,
-        bfchainCore,
-      );
-    }
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<
       BeExchangeAssetTransaction
