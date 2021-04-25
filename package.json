@@ -33,6 +33,7 @@
     "lsts": "bdk-lsts -p=./tsconfig.json",
     "clear": "node ./scripts/rmBuild.js",
     "clear:gi": "node ./scripts/rmGenesisInfo.js",
+    "clear:dp": "node ./scripts/rmNodeModules.js",
     "npmignore": "node ./scripts/npmignore.js",
     "package": "node ./scripts/package.js",
     "generateBlock": "node ./packages/generate-genesis-block/build/cjs/scripts/generateBlock.js",
