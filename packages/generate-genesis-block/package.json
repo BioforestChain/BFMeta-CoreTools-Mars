@@ -1,6 +1,6 @@
 {
   "name": "@bfchain/coretools-generate-genesis-block",
-  "version": "1.7.64",
+  "version": "1.7.65-dev.3",
   "description": "",
   "main": "build/cjs/index.js",
   "module": "build/esm/index.js",
@@ -11,10 +11,10 @@
   "author": "BFChain Team",
   "license": "MIT",
   "dependencies": {
-    "@bfchain/core": "~5.19.91",
-    "@bfchain/coretools-secret": "1.7.64",
-    "@bfchain/coretools-transaction": "1.7.64",
-    "@bfchain/coretools-typings": "1.7.64",
+    "@bfchain/core": "~5.19.95",
+    "@bfchain/coretools-secret": "1.7.65-dev.3",
+    "@bfchain/coretools-transaction": "1.7.65-dev.3",
+    "@bfchain/coretools-typings": "1.7.65-dev.3",
     "@bfchain/protobuf": "~4.1.9",
     "@bfchain/util": "~4.11.5"
   },
