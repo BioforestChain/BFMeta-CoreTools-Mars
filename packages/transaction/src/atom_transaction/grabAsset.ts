@@ -4,9 +4,63 @@ import {
   GrabAssetTransaction,
   GrabAssetTransactionFactory,
   BFChainCore,
+  GIFT_DISTRIBUTION_RULE,
 } from "@bfchain/core";
+import { parseHexToArrayBuffer } from "@bfchain/util";
 
 class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
+  private async __calcGrabAssetNumber(
+    argv: {
+      blockSignature: string;
+      transactionSignature: string;
+      gifterId: string;
+      graberId: string;
+      totalAmount: string;
+      totalGrabableTimes: number;
+      giftRule: BFChainCore.GIFT_DISTRIBUTION_RULE;
+    },
+    bfchainCore: BFChainCore,
+  ) {
+    const {
+      blockSignature,
+      transactionSignature,
+      gifterId,
+      graberId,
+      totalAmount,
+      totalGrabableTimes,
+      giftRule,
+    } = argv;
+    let amount = BigInt(0);
+    switch (giftRule) {
+      case GIFT_DISTRIBUTION_RULE.AVERAGE:
+        amount = bfchainCore.transactionHelper.calcGrabAverageGiftAssetNumber(
+          totalAmount,
+          totalGrabableTimes,
+        );
+        break;
+      case GIFT_DISTRIBUTION_RULE.RANDOM:
+        amount = await bfchainCore.transactionHelper.calcGrabRandomGiftAssetNumber(
+          graberId,
+          parseHexToArrayBuffer(blockSignature),
+          parseHexToArrayBuffer(transactionSignature),
+          gifterId,
+          totalAmount,
+          totalGrabableTimes,
+        );
+        break;
+      case GIFT_DISTRIBUTION_RULE.RECIPIENT_RANDOM:
+        amount = await bfchainCore.transactionHelper.calcGrabRandomGiftAssetNumber(
+          graberId,
+          parseHexToArrayBuffer(blockSignature),
+          parseHexToArrayBuffer(transactionSignature),
+          gifterId,
+          totalAmount,
+          totalGrabableTimes,
+        );
+    }
+    return amount.toString();
+  }
+
   async getTransactionWithoutSignature(
     argv: BFChainCoreTools.MyTransactionOptions,
     asset: BFChainCore.GrabAssetAssetJSON,
@@ -40,6 +94,21 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
         value: asset.grabAsset.transactionSignature,
       },
     });
+
+    const grabAsset = asset.grabAsset;
+    const giftAsset = grabAsset.giftAsset;
+    grabAsset.amount = await this.__calcGrabAssetNumber(
+      {
+        blockSignature: grabAsset.blockSignature,
+        transactionSignature: grabAsset.transactionSignature,
+        gifterId: argv.recipientId as string,
+        graberId: address,
+        totalAmount: giftAsset.amount,
+        totalGrabableTimes: giftAsset.totalGrabableTimes,
+        giftRule: giftAsset.giftDistributionRule,
+      },
+      bfchainCore,
+    );
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<GrabAssetTransaction>(
       GrabAssetTransactionFactory,
@@ -88,7 +157,20 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
         value: grabAsset.transactionSignature,
       },
     });
-    if (grabAsset.giftAsset.cipherPublicKeys.length > 0) {
+    const giftAsset = grabAsset.giftAsset;
+    grabAsset.amount = await this.__calcGrabAssetNumber(
+      {
+        blockSignature: grabAsset.blockSignature,
+        transactionSignature: grabAsset.transactionSignature,
+        gifterId: argv.recipientId as string,
+        graberId: address,
+        totalAmount: giftAsset.amount,
+        totalGrabableTimes: giftAsset.totalGrabableTimes,
+        giftRule: giftAsset.giftDistributionRule,
+      },
+      bfchainCore,
+    );
+    if (giftAsset.cipherPublicKeys.length > 0) {
       if (!ciphertext) {
         throw new Error(`ciphertext is required`);
       }
