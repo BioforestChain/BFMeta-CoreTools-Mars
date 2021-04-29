@@ -51,6 +51,7 @@ class MySignature extends TransactionBase<SignatureTransaction> {
     },
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
+    newSecondSecret?: string,
   ) {
     const {
       address,
@@ -81,6 +82,12 @@ class MySignature extends TransactionBase<SignatureTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
     });
+    if (newSecondSecret) {
+      signature.publicKey = await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecondSecret(
+        argv.secret,
+        newSecondSecret,
+      );
+    }
 
     let trs = await bfchainCore.transaction.createTransaction<SignatureTransaction>(
       SignatureTransactionFactory,
