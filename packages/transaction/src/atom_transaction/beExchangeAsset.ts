@@ -40,10 +40,28 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
         value: asset.beExchangeAsset.transactionSignature,
       },
     });
+    asset.beExchangeAsset.beExchangeNumber = this.__calcBeExchangeNumber(
+      asset.beExchangeAsset.toExchangeNumber,
+      asset.beExchangeAsset.exchangeAsset.exchangeRate,
+      bfchainCore,
+    );
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<
       BeExchangeAssetTransaction
     >(BeExchangeAssetTransactionFactory, txbody, asset);
+  }
+
+  private __calcBeExchangeNumber(
+    toExchangeNumber: string,
+    exchangeRate: { prevWeight: string; nextWeight: string },
+    bfchainCore: BFChainCore,
+  ) {
+    return bfchainCore.transactionHelper.jsbiHelper
+      .multiplyRoundFraction(toExchangeNumber, {
+        numerator: exchangeRate.nextWeight,
+        denominator: exchangeRate.prevWeight,
+      })
+      .toString();
   }
 
   async generateBeExchangeAsset(
@@ -86,6 +104,11 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
         value: beExchangeAsset.transactionSignature,
       },
     });
+    beExchangeAsset.beExchangeNumber = this.__calcBeExchangeNumber(
+      beExchangeAsset.toExchangeNumber,
+      beExchangeAsset.exchangeAsset.exchangeRate,
+      bfchainCore,
+    );
     if (beExchangeAsset.exchangeAsset.cipherPublicKeys.length > 0) {
       if (!ciphertext) {
         throw new Error(`ciphertext is required`);
