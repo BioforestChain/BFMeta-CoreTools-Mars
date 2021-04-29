@@ -48,6 +48,7 @@ class MyDApp extends TransactionBase<DAppTransaction> {
     dapp: BFChainCore.DAppJSON,
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
+    newDAppid?: string,
   ) {
     const {
       address,
@@ -82,6 +83,9 @@ class MyDApp extends TransactionBase<DAppTransaction> {
         value: dapp.dappid,
       },
     });
+    if (newDAppid) {
+      dapp.dappid = bfchainCore.parityBitHelper.createDAppId(newDAppid);
+    }
 
     let trs = await bfchainCore.transaction.createTransaction<DAppTransaction>(
       DAppTransactionFactory,
