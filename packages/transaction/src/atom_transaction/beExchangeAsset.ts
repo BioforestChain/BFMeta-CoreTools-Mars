@@ -104,11 +104,15 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
         value: beExchangeAsset.transactionSignature,
       },
     });
-    beExchangeAsset.beExchangeNumber = this.__calcBeExchangeNumber(
-      beExchangeAsset.toExchangeNumber,
-      beExchangeAsset.exchangeAsset.exchangeRate,
-      bfchainCore,
-    );
+    if (txbody.senderId === txbody.recipientId) {
+      beExchangeAsset.beExchangeNumber = "0";
+    } else {
+      beExchangeAsset.beExchangeNumber = this.__calcBeExchangeNumber(
+        beExchangeAsset.toExchangeNumber,
+        beExchangeAsset.exchangeAsset.exchangeRate,
+        bfchainCore,
+      );
+    }
     if (beExchangeAsset.exchangeAsset.cipherPublicKeys.length > 0) {
       if (!ciphertext) {
         throw new Error(`ciphertext is required`);
