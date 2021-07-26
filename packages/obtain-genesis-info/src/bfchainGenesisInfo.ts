@@ -15,14 +15,8 @@ export class BFChainGenesisInfo {
 
   constructor(options?: BFChainCoreTools.ConfigOptions) {
     if (options) {
-      const {
-        bnidType,
-        chainName,
-        chainAssetType,
-        forgeInterval,
-        blockPerRound,
-        fileSuffix,
-      } = options;
+      const { bnidType, chainName, chainAssetType, forgeInterval, blockPerRound, fileSuffix } =
+        options;
       bnidType && bnidType === BNID_TYPE.TESTNET && (this.__netType = "testnet");
       chainName && (this.__chainName = chainName.toLowerCase());
       chainAssetType && (this.__chainAssetType = chainAssetType.toLowerCase());

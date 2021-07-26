@@ -53,13 +53,8 @@ class MySignature extends TransactionBase<SignatureTransaction> {
     bfchainCore: BFChainCore,
     newSecondSecret?: string,
   ) {
-    const {
-      address,
-      publicKey,
-      secondPublicKey,
-      keypair,
-      secondKeypair,
-    } = await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
+    const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
+      await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
     const txbody = this.getTransactionBody({
       version: argv.version || 1,
       type: bfchainCore.transactionHelper.SIGNATURE,

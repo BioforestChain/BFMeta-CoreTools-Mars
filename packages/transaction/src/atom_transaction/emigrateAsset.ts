@@ -37,9 +37,11 @@ class MyEmigrateAsset extends TransactionBase<EmigrateAssetTransaction> {
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
     });
 
-    return await bfchainCore.transaction.createTransactionWithoutSignature<
-      EmigrateAssetTransaction
-    >(EmigrateAssetTransactionFactory, txbody, asset);
+    return await bfchainCore.transaction.createTransactionWithoutSignature<EmigrateAssetTransaction>(
+      EmigrateAssetTransactionFactory,
+      txbody,
+      asset,
+    );
   }
 
   async generateEmigrateAsset(
@@ -48,13 +50,8 @@ class MyEmigrateAsset extends TransactionBase<EmigrateAssetTransaction> {
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
-    const {
-      address,
-      publicKey,
-      secondPublicKey,
-      keypair,
-      secondKeypair,
-    } = await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
+    const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
+      await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
     const txbody = this.getTransactionBody({
       version: argv.version || 1,
       type: bfchainCore.transactionHelper.EMIGRATE_ASSET,

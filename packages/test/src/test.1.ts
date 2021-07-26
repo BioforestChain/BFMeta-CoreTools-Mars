@@ -56,11 +56,11 @@ import type {} from "@bfchain/coretools";
   const ciphertexts = ["eee"];
   const bytes = await myGiftAsset.getBytesWithoutSign(txBody, { giftAsset }, bfchainCore);
 
-  const signature = await (
+  const signature = (
     await bfchainCore.asymmetricHelper.detachedSign(bytes, keypair.secretKey)
   ).toString("hex");
 
-  const yy = await myGiftAsset.getBytesWithSign(bytes, signature, bfchainCore);
+  const yy = myGiftAsset.getBytesWithSign(bytes, signature, bfchainCore);
 
   const signSignature = (
     await bfchainCore.asymmetricHelper.detachedSign(yy, secondKeypair.secretKey)
@@ -68,7 +68,10 @@ import type {} from "@bfchain/coretools";
 
   const txBody1: BFChainCoreTools.MyTransactionArgv = {
     secret,
-    secondSecret,
+    secondSecretInfo: {
+      secondSecret,
+      useOld: false,
+    },
     version: 1,
     timestamp: 6666,
     fee: "440000",

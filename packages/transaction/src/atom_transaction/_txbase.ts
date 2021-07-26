@@ -34,18 +34,26 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
     bfchainCore: BFChainCore,
     secret: string,
     secondSecret: string,
+    useOld = false,
   ) {
-    return bfchainCore.accountBaseHelper.createSecondSecretKeypair(secret, secondSecret);
+    return useOld
+      ? bfchainCore.accountBaseHelper.createSecondSecretKeypair(secret, secondSecret)
+      : bfchainCore.accountBaseHelper.createSecondSecretKeypairV2(secret, secondSecret);
   }
 
   async getAccountBySecretAndSecondSecret(
     bfchainCore: BFChainCore,
     secret: string,
-    secondSecret?: string,
+    secondSecretInfo?: BFChainCoreTools.SecondSecretInfo,
   ) {
     const keypair = await this.getKeypairFromSecret(bfchainCore, secret);
-    const secondKeypair = secondSecret
-      ? await this.getSecondKeypairFromSecretAndSecondSecret(bfchainCore, secret, secondSecret)
+    const secondKeypair = secondSecretInfo
+      ? await this.getSecondKeypairFromSecretAndSecondSecret(
+          bfchainCore,
+          secret,
+          secondSecretInfo.secondSecret,
+          secondSecretInfo.useOld,
+        )
       : undefined;
     const publicKey = keypair.publicKey.toString("hex");
     const secondPublicKey = secondKeypair ? secondKeypair.publicKey.toString("hex") : undefined;

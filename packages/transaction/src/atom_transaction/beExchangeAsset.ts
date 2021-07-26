@@ -46,9 +46,11 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
       bfchainCore,
     );
 
-    return await bfchainCore.transaction.createTransactionWithoutSignature<
-      BeExchangeAssetTransaction
-    >(BeExchangeAssetTransactionFactory, txbody, asset);
+    return await bfchainCore.transaction.createTransactionWithoutSignature<BeExchangeAssetTransaction>(
+      BeExchangeAssetTransactionFactory,
+      txbody,
+      asset,
+    );
   }
 
   private __calcBeExchangeNumber(
@@ -71,13 +73,8 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
     bfchainCore: BFChainCore,
     ciphertext?: string,
   ) {
-    const {
-      address,
-      publicKey,
-      secondPublicKey,
-      keypair,
-      secondKeypair,
-    } = await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
+    const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
+      await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
     const txbody = this.getTransactionBody({
       version: argv.version || 1,
       type: bfchainCore.transactionHelper.BE_EXCHANGE_ASSET,

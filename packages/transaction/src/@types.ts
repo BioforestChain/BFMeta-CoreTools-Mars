@@ -1,16 +1,21 @@
 declare namespace BFChainCoreTools {
   type RANGE_TYPE = import("@bfchain/core").RANGE_TYPE;
 
-  type AccountPowInfoModel = {
+  interface AccountPowInfoModel {
     round: number;
     equity: string;
     txCount: number;
-  };
+  }
 
-  type MyTransactionArgv = {
+  interface SecondSecretInfo {
+    secondSecret: string;
+    useOld: boolean;
+  }
+
+  interface MyTransactionArgv {
     version?: number;
     secret: string;
-    secondSecret?: string;
+    secondSecretInfo?: SecondSecretInfo;
     recipientId?: string;
     rangeType?: RANGE_TYPE;
     range?: string[];
@@ -28,7 +33,7 @@ declare namespace BFChainCoreTools {
       key: string;
       value: string;
     };
-  };
+  }
 
   type MyTransactionOptions = Omit<MyTransactionArgv, "secret" | "secondSecret"> & {
     publicKey: string;

@@ -1,4 +1,4 @@
-import type {} from '@bfchain/core-typings';
+import type {} from "@bfchain/core-typings";
 
 import "@bfchain/coretools-typings";
 

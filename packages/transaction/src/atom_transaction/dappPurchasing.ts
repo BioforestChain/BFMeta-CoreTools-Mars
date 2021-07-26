@@ -41,9 +41,11 @@ class MyDAppPurchasing extends TransactionBase<DAppPurchasingTransaction> {
       },
     });
 
-    return await bfchainCore.transaction.createTransactionWithoutSignature<
-      DAppPurchasingTransaction
-    >(DAppPurchasingTransactionFactory, txbody, asset);
+    return await bfchainCore.transaction.createTransactionWithoutSignature<DAppPurchasingTransaction>(
+      DAppPurchasingTransactionFactory,
+      txbody,
+      asset,
+    );
   }
 
   async generateDapppurchasing(
@@ -52,13 +54,8 @@ class MyDAppPurchasing extends TransactionBase<DAppPurchasingTransaction> {
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
-    const {
-      address,
-      publicKey,
-      secondPublicKey,
-      keypair,
-      secondKeypair,
-    } = await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
+    const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
+      await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
     const txbody = this.getTransactionBody({
       version: argv.version || 1,
       type: bfchainCore.transactionHelper.DAPP_PURCHASING,

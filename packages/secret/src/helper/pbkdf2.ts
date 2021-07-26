@@ -51,18 +51,12 @@ export function pbkdf2(
     block1[salt.length + 2] = (i >> 8) & 0xff;
     block1[salt.length + 3] = (i >> 0) & 0xff;
 
-    U = crypto
-      .createHmac("sha512", key)
-      .update(block1)
-      .digest();
+    U = crypto.createHmac("sha512", key).update(block1).digest();
 
     U.copy(T, 0, 0, hLen);
 
     for (var j = 1; j < iterations; j++) {
-      U = crypto
-        .createHmac("sha512", key)
-        .update(U)
-        .digest();
+      U = crypto.createHmac("sha512", key).update(U).digest();
 
       for (var k = 0; k < hLen; k++) {
         T[k] ^= U[k];
