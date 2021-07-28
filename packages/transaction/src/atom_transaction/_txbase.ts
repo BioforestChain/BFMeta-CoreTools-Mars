@@ -136,7 +136,12 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
 
   async getEmigrateAssetGenesisSignature(
     genesisAccount: { secret: string; secondSecret?: string },
-    emigrateAsset: { sourceChainName: string; sourceChainMagic: string; assetType: string },
+    emigrateAsset: {
+      sourceChainName: string;
+      sourceChainMagic: string;
+      assetType: string;
+      amount: string;
+    },
     senderId: string,
     bfchainCore: BFChainCore,
   ) {
@@ -148,6 +153,7 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
       chainName: emigrateAsset.sourceChainName,
       magic: emigrateAsset.sourceChainMagic,
       assetType: emigrateAsset.assetType,
+      amount: emigrateAsset.amount,
       senderId,
     });
 
@@ -166,6 +172,7 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
         chainName: emigrateAsset.sourceChainName,
         magic: emigrateAsset.sourceChainMagic,
         assetType: emigrateAsset.assetType,
+        amount: emigrateAsset.amount,
         senderId,
         genesisSignatureBuffer: signature,
       });
@@ -178,6 +185,7 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
   async getImmigrateAssetGenesisSignature(
     genesisAccount: { secret: string; secondSecret?: string },
     transactionSignature: string,
+    senderId: string,
     bfchainCore: BFChainCore,
   ) {
     const genesisKeypair = await bfchainCore.accountBaseHelper.createSecretKeypair(
@@ -187,6 +195,7 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
     const signature = await bfchainCore.transactionHelper.immigrateAssetGenesisSignature({
       secretKeyBuffer: genesisKeypair.secretKey,
       transactionSignatureBuffer,
+      senderId,
     });
     const genesisDelegateSignature: BFChainCore.AccountSignatureJSON = {
       publicKey: genesisKeypair.publicKey.toString("hex"),
@@ -200,6 +209,7 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
       const signSignature = await bfchainCore.transactionHelper.immigrateAssetGenesisSignature({
         secretKeyBuffer: genesisSecondKeypair.secretKey,
         transactionSignatureBuffer,
+        senderId,
         genesisSignatureBuffer: signature,
       });
       genesisDelegateSignature.secondPublicKey = genesisSecondKeypair.publicKey.toString("hex");
