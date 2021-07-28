@@ -22,7 +22,9 @@ declare namespace BFChainCoreTools {
     timestamp: number;
     fee: string;
     applyBlockHeight: number;
-    remark?: string;
+    remark?: {
+      [key: string]: string;
+    };
     dappid?: string;
     lns?: string;
     sourceIP?: string;

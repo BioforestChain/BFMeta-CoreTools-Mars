@@ -78,7 +78,7 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
     range: string[];
     timestamp: number;
     fee: string;
-    remark: string;
+    remark?: { [key: string]: string };
     dappid: string;
     lns: string;
     sourceIP: string;
@@ -99,11 +99,7 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
       range: argv.range, // 接收账户地址
       timestamp: argv.timestamp, // 生成交易时间戳
       fee: argv.fee, // 交易手续费
-      remark: argv.remark
-        ? {
-            remark: argv.remark,
-          }
-        : {}, // 交易备注，任意信息
+      remark: argv.remark || {}, // 交易备注，任意信息
       dappid: argv.dappid || undefined, // 交易所属的 dappid
       lns: argv.lns || undefined,
       sourceIP: argv.sourceIP || undefined, // 交易来源 ip
