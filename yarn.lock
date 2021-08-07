@@ -35,499 +35,526 @@
     chalk "^2.0.0"
     js-tokens "^4.0.0"
 
-"@bfchain/core-account@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-account/-/core-account-5.22.43.tgz#828083218af779dc20f535bdd69ffabe5c7927f0"
-  integrity sha512-Qmerw7fPkOdY6gYywkBxLGzElSl7D8wjQ+/4CclEks+IHD3Z9y157FcYuahWC7IClGBc+vwh7O1U8jpA3T0WQw==
+"@bfchain/core-account@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-account/-/core-account-5.22.61.tgz#627198f1456ca697ceb76c9c2c166ba755cfcb63"
+  integrity sha512-O2LznRM1HcGZIJHww1c/l2v6kNWS4I00pz45gFCkDzPxlGcUSv3AO5beYr0Dqwn7oSD9cZ2Gl0NC4spgqhedgw==
   dependencies:
-    "@bfchain/core-helper-account-base" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-helper-account-base" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-block-logic-verifier@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-block-logic-verifier/-/core-block-logic-verifier-5.22.43.tgz#491ef4fbb2eb7429270c02cda03269bd680b08ca"
-  integrity sha512-sHpHueKg95YHCcanPNTHsLQfO6mpH/sg8mTt/zGQzbp6KCDfImWyquw240tAqwWYIyr+UuCtHYJfq3bA6zxGDw==
+"@bfchain/core-block-logic-verifier@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-block-logic-verifier/-/core-block-logic-verifier-5.22.61.tgz#bba088b08d66224a52f9c7d0d798cfb86ea78765"
+  integrity sha512-PVji5JRiUwOsp55s+Bu/TYs4D2kFBPeUSJ5cK7J8Vo2J8ETqI+RZ4lIobHbjKM7hF735YEswLGgNo9CTmm63nA==
   dependencies:
-    "@bfchain/core-block" "5.22.43"
-    "@bfchain/core-helper" "5.22.43"
-    "@bfchain/core-model" "5.22.43"
-    "@bfchain/core-transaction-logic-verifier" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception" "5.22.43"
+    "@bfchain/core-block" "5.22.61"
+    "@bfchain/core-helper" "5.22.61"
+    "@bfchain/core-model" "5.22.61"
+    "@bfchain/core-transaction-logic-verifier" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception" "5.22.61"
 
-"@bfchain/core-block-ticker@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-block-ticker/-/core-block-ticker-5.22.43.tgz#b8102b59f59131341a321465e093dcdc229178a2"
-  integrity sha512-Taj8V4mqiFXEq5sMwDrmiOYQ0tPHZgS1MSamtSb+3waFCDM0Li6bQ62ubhInxE1aAhVg2PKi/YGnfm4+7HaGfA==
+"@bfchain/core-block-ticker@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-block-ticker/-/core-block-ticker-5.22.61.tgz#40f085f085f8565df1efcea589fedc6f15f4da50"
+  integrity sha512-l7SJr57AMuVCiPiClFF2dobB8Z6D5S75yRVzxKyqihr42undo/YIi1PNecDeYjs8yWAuhlg9zMnPc7ibsokFig==
   dependencies:
-    "@bfchain/core-block" "5.22.43"
-    "@bfchain/core-helper" "5.22.43"
-    "@bfchain/core-model-block" "5.22.43"
-    "@bfchain/core-transaction-logic-verifier" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception" "5.22.43"
+    "@bfchain/core-block" "5.22.61"
+    "@bfchain/core-helper" "5.22.61"
+    "@bfchain/core-model-block" "5.22.61"
+    "@bfchain/core-transaction-logic-verifier" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception" "5.22.61"
 
-"@bfchain/core-block@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-block/-/core-block-5.22.43.tgz#30e777118093c0a36fc5995227929398eaaf978e"
-  integrity sha512-MyisjGkiCNFXKgs+1fve0dlOuLdYBT8DvRLa0Nfg35fWF1NvenN8VaKT/QbCZzK1G7nynMsNDMnEs41nM/JQwg==
+"@bfchain/core-block@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-block/-/core-block-5.22.61.tgz#615e48d756fb95c54b28541bf7a2b9264b326854"
+  integrity sha512-gUiH9g3RTs3InY5Kb8gGCX1UmsOU9+bTubq/K+rvkFiqZQpZoRFHBthQq+HmX8QfNvGOn5bmJhjcN/J4MapoaA==
   dependencies:
-    "@bfchain/core-channel" "5.22.43"
-    "@bfchain/core-helper" "5.22.43"
-    "@bfchain/core-model" "5.22.43"
-    "@bfchain/core-transaction-logic-verifier" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-channel" "5.22.61"
+    "@bfchain/core-helper" "5.22.61"
+    "@bfchain/core-model" "5.22.61"
+    "@bfchain/core-transaction-logic-verifier" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-channel@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-channel/-/core-channel-5.22.43.tgz#b27246c843634654c28b90eae1bbdd85734ead07"
-  integrity sha512-H4UDztUUiqrtEp4oxSlj99d+l1CHZ+yflwRHUzmEX3CPURBbnUup3wd1EaYlLR+NGxexj1QCOvlfLwOsUrQ+BA==
+"@bfchain/core-channel@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-channel/-/core-channel-5.22.61.tgz#4e376eb8121beada37942d77cd12ef226774d671"
+  integrity sha512-Hye2TOxGnxGKzZgiuxfbjQyLS3KnALLQq3evCiQTYlsW1bNdhjf4mPLG7kWPd+i8/Y9pLrquwsaObfuYYHt9Kw==
   dependencies:
-    "@bfchain/core-helper" "5.22.43"
-    "@bfchain/core-model" "5.22.43"
-    "@bfchain/core-transaction" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+    "@bfchain/core-helper" "5.22.61"
+    "@bfchain/core-model" "5.22.61"
+    "@bfchain/core-transaction" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
 
-"@bfchain/core-crypto-ed2curve@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-crypto-ed2curve/-/core-crypto-ed2curve-5.22.43.tgz#13e891e30910e61e3622a5f9f77c23d388cbba0b"
-  integrity sha512-iGe987h+8+lCrLFF8ApmZW/uOk1CeK9OG52C/hbB0nXw+oP36tk7+jtgUJw/nFYbwqT6d+0l+xGvvm2mnAmOQg==
+"@bfchain/core-crypto-ed2curve@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-crypto-ed2curve/-/core-crypto-ed2curve-5.22.61.tgz#7f12eab6150c0d2e06edbb9e66a7de87030c1fab"
+  integrity sha512-fVYgUsO9SwcX/UUOCVaUs0G4yL8WCr6v9nPD0EZbk1AplG3fOHXnZpyefi7CDHYiRW8YlNKhobnim5bKm6JXOw==
   dependencies:
-    "@bfchain/core-crypto-tweetnacl" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-crypto-tweetnacl" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-crypto-tweetnacl@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-crypto-tweetnacl/-/core-crypto-tweetnacl-5.22.43.tgz#3634c558dd393cd7294da80c60f1e549470b7dff"
-  integrity sha512-sBfsTRQNyAs8pQKX2KkIcyEfel7hhFO+0aT74w0VSa84ysdiyXI1VPTF3TAYsxjQvZz2W4IPrPy6+XjeTexaMQ==
+"@bfchain/core-crypto-tweetnacl@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-crypto-tweetnacl/-/core-crypto-tweetnacl-5.22.61.tgz#45a2b6a20c156f0fb51150781ac23aa660302a91"
+  integrity sha512-hcILDMOk9mfW0+i1ztVj/a8/fn2Sr0ysFbS+pXyYVmH1NR8fyuZx5ChmKmKFGLR5RkWkCIs8PJIhHqIZRshXRg==
   dependencies:
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-crypto@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-crypto/-/core-crypto-5.22.43.tgz#e612809471082308af34806a434efd85da944b4c"
-  integrity sha512-e+5FTYq6AoeQZEb9LmaI99/8bLx415hoBlQ1qmI4icxWUQy8nWKidnqFxCLwBujdbeVVTn5Xma7jK8d4Q7jX/A==
+"@bfchain/core-crypto@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-crypto/-/core-crypto-5.22.61.tgz#98daf62bed3cb22af90124338e5493008ecd50b2"
+  integrity sha512-ujzmTfNc3GX4KJ3EONI4BUuOeZFPPQ3cNzqC93EWXaxBYnWd5YiJzFCfHiqK7zQwicNoxfTIGE84jUc8+XpdLA==
   dependencies:
-    "@bfchain/core-crypto-ed2curve" "5.22.43"
-    "@bfchain/core-crypto-tweetnacl" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-crypto-ed2curve" "5.22.61"
+    "@bfchain/core-crypto-tweetnacl" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-helper-account-base@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-account-base/-/core-helper-account-base-5.22.43.tgz#2b8c833651e6b694afad1cb77ae31d8b4672296c"
-  integrity sha512-QC/dcHgm9wpxKGq1DM/Hpuh8oTI7Vg2zApiT5y3lrspaAMWt0W3nEEsPV2IiaBjxVp9+nr7mxlv68l7CmS79bg==
+"@bfchain/core-helper-account-base@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-account-base/-/core-helper-account-base-5.22.61.tgz#7dbd9848f0574ab80400ed011b6f4190662d6081"
+  integrity sha512-MkpZlig+dSfU3eX78bMsIKE5/K4nmRugpZaDAVH9KhLVDVw9S+EdmYPJmofF7mGji8Dyk8Kofc7hMMDxzhGVAQ==
   dependencies:
-    "@bfchain/core-helper-config" "5.22.43"
-    "@bfchain/core-model-block-base" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-base58" "5.22.43"
+    "@bfchain/core-helper-config" "5.22.61"
+    "@bfchain/core-model-block-base" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-base58" "5.22.61"
 
-"@bfchain/core-helper-account@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-account/-/core-helper-account-5.22.43.tgz#cfd2a8b2c9ae0cd18f3d0491d24cd67321e2a1b0"
-  integrity sha512-mmKHKYtWKy32hh5QzpMGRlqOrSdRCumsxUMpcEkhoeP8XKVjJQhWxgzS9dq2p9RKpa9vAD4K+lsGrxx/bQipJA==
+"@bfchain/core-helper-account@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-account/-/core-helper-account-5.22.61.tgz#8c75e6e4ad882ee2110858124eb3360b4e158748"
+  integrity sha512-u1ZWZASD6VEBs8EF7XBKKtG7dQlzxVDli1YbFWRjekukoDONKO4pkzRxb4IUTNB/o1m5/8dvT45vcVP62KEpiA==
   dependencies:
-    "@bfchain/core-helper-block" "5.22.43"
-    "@bfchain/core-model-block-base" "5.22.43"
-    "@bfchain/core-model-transaction-base" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception" "5.22.43"
+    "@bfchain/core-helper-block" "5.22.61"
+    "@bfchain/core-model-block-base" "5.22.61"
+    "@bfchain/core-model-transaction-base" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception" "5.22.61"
 
-"@bfchain/core-helper-asymmetric@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-asymmetric/-/core-helper-asymmetric-5.22.43.tgz#72410000c88c5b335d27acc97697b2143137f5be"
-  integrity sha512-g1OhR9sbRVmnUC7Ep6qYehyYpk10pTX6XuzhH88CdTPZS2RCoYWyefnUR86UcodslVL7x+tFidOFkHZg6r8ETg==
+"@bfchain/core-helper-asymmetric@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-asymmetric/-/core-helper-asymmetric-5.22.61.tgz#519949a4d81117fe9f5032ef404e0d44f551bc05"
+  integrity sha512-PsiMVICBkLBX5CJ2M3WXBNjftqwa5VVZJnJA3yxsD/f5dh+QvRL52aFQIQunzhA1nQVP9oW2TmMcuZ3tvpkxjg==
   dependencies:
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-helper-bigint@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-bigint/-/core-helper-bigint-5.22.43.tgz#538beb23ab1b32847a3a57d72b4de38041ba7237"
-  integrity sha512-zDI4QuR1fbkf5ot4IgE7jK1FYx1nXjEI+oDJ07v9TKEgK4zaNEVC1GBfPe2Gog5I5sy/Cx++GzyIs8DTFAHRKQ==
+"@bfchain/core-helper-bigint@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-bigint/-/core-helper-bigint-5.22.61.tgz#5ae0175b900431dfa4ff709483f10bc991cc989a"
+  integrity sha512-1rKFhNS5S1boQPG1fvCOI5uwZ/Y400mnaFNMMQTrb2Os2Ys0qM/ctoo/zbjw9knuH+aBWQ7H4FeaiGBXYDYKaQ==
   dependencies:
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
 
-"@bfchain/core-helper-block-base-statistics@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-block-base-statistics/-/core-helper-block-base-statistics-5.22.43.tgz#11f633358e6334d91c5afa5095a944932058d9f7"
-  integrity sha512-1rVIXeVgzBO7GIpcEeD01h5qpD4THmrk5OuHNq/FWpPjaRdTsAmtlphGDxCeDoeXexsGr40VKmn08fU5CtWHwQ==
+"@bfchain/core-helper-block-base-statistics@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-block-base-statistics/-/core-helper-block-base-statistics-5.22.61.tgz#40e516e202323dc217948ad0e42c3875eda00443"
+  integrity sha512-NWzMQ2x2rzHrakX+kNzjKqKhxAuCY9rs75kchohHhlu6fWrWWmhGwFMcncOA/1ebko78qoPUGN7t5auu6RcJag==
   dependencies:
-    "@bfchain/core-helper-chain-asset-info" "5.22.43"
-    "@bfchain/core-helper-config" "5.22.43"
-    "@bfchain/core-helper-transaction" "5.22.43"
-    "@bfchain/core-model" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+    "@bfchain/core-helper-chain-asset-info" "5.22.61"
+    "@bfchain/core-helper-config" "5.22.61"
+    "@bfchain/core-helper-transaction" "5.22.61"
+    "@bfchain/core-model" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
 
-"@bfchain/core-helper-block@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-block/-/core-helper-block-5.22.43.tgz#1b2f058f25b2db39e910ad9b6b8de74ceeaa4473"
-  integrity sha512-uLU6F4EgLajDZpcwJDpJLOHdPdamENgWqtlO4U4QtCjIEBjCr7P7JPSv2SE4/Z2HyqXNp8SVQvR2prHbE7ntiw==
+"@bfchain/core-helper-block@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-block/-/core-helper-block-5.22.61.tgz#4fc48496f4d59076894ace8bdeeb9e383ad0fc70"
+  integrity sha512-G+4EX2NdkhiY9jo8UiWS/7m9HbFrbknggoc5jU5iW4yOIedp28dWuhOA2cRQ/zF8NMWYw5zKjouBwqFNTx3Duw==
   dependencies:
-    "@bfchain/core-helper-account-base" "5.22.43"
-    "@bfchain/core-helper-bigint" "5.22.43"
-    "@bfchain/core-helper-config" "5.22.43"
-    "@bfchain/core-helper-type" "5.22.43"
-    "@bfchain/core-model" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+    "@bfchain/core-helper-account-base" "5.22.61"
+    "@bfchain/core-helper-bigint" "5.22.61"
+    "@bfchain/core-helper-config" "5.22.61"
+    "@bfchain/core-helper-type" "5.22.61"
+    "@bfchain/core-model" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
 
-"@bfchain/core-helper-chain-asset-info@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-chain-asset-info/-/core-helper-chain-asset-info-5.22.43.tgz#7e02b01e90690cfd098ea8d2dd4fd26713d3d397"
-  integrity sha512-eAPrsq+9yFuS2JkC3BqayWboQlKOWj8G9JjzII+CesoNKYJdnqta1QvTaHPodm2gxwdLrd1aReZdpaKBJJrK2w==
+"@bfchain/core-helper-chain-asset-info@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-chain-asset-info/-/core-helper-chain-asset-info-5.22.61.tgz#ce63d6923b80408bcea027e6c14913025752eec8"
+  integrity sha512-MqAPfw3gf9Sg348Px/gmUh8BuFBpIlxouqwxgMDXG2RooOg71JE/QqAUSSb7fpCEJKITxNUxhVhZGHKiF02J7w==
   dependencies:
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
 
-"@bfchain/core-helper-chain-time@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-chain-time/-/core-helper-chain-time-5.22.43.tgz#f714792ac206b1b126f8267ee3bf56edc18d69b9"
-  integrity sha512-ANFuSbCJEcLygBPVT/ivd5WXugbEuajm7KN1v2tT5dMIpW5clbKj39XKv1r5oSHzNyxWpwYRmyWjOCaEx1VP/g==
+"@bfchain/core-helper-chain-time@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-chain-time/-/core-helper-chain-time-5.22.61.tgz#a8e10d89416e62959ce5bbb985414399285bae5c"
+  integrity sha512-u4Vm6iQ5v+JGKscaVXzBEAtGHIZ/gQg5erRw7NyeVlIDd1M8OBx4QzUKRuR5mkJcg0pfplxueDnujIHyRwUVcA==
   dependencies:
-    "@bfchain/core-helper-config" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+    "@bfchain/core-helper-config" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
 
-"@bfchain/core-helper-config@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-config/-/core-helper-config-5.22.43.tgz#7cc547337b0bfce8cf97f33af637bba560025429"
-  integrity sha512-a/+vK7GMmnCggeSEyN51N4OT9xsdEPOtyghBA+Lvy8HiFc2fO8DU7ox8r2eKQgcH7HGmXehF6NnTYorKwWK//A==
+"@bfchain/core-helper-config@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-config/-/core-helper-config-5.22.61.tgz#50d780db1ff9f264112976c9f42ea34918ca7ac7"
+  integrity sha512-Y6byF0voGCaN+keHBRoJj1g7eA6e5R+fY+HBqmx1Y/VKafea0DGqZMBinFN8NPnv3nNdymeROm652AbtsD8+MQ==
   dependencies:
-    "@bfchain/core-model-block" "5.22.43"
-    "@bfchain/core-model-common" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+    "@bfchain/core-model-block" "5.22.61"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
 
-"@bfchain/core-helper-milestones@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-milestones/-/core-helper-milestones-5.22.43.tgz#ff58c5de007493d091bd518a414e81cfcd9cf838"
-  integrity sha512-pkJKkSCh1MoMHyjsSSXdkrYdIaNnIHbmMBM073veP/WpdjSWmcj9+VaB36v2a3rlxO+H/iLhibVAvx72ixSIiA==
+"@bfchain/core-helper-migrate-certificate@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-migrate-certificate/-/core-helper-migrate-certificate-5.22.61.tgz#0e8ad71d73bf31ffc87d7d824dd78215fcbc2f84"
+  integrity sha512-+w9/3ZPIwGCFjrfUsBHPY/NRlpD/MQmmaZHJo76ynWw5XJmNIFdmRhHUqXMQ3KCSlwLcCabH5SW2sRU5tWdR9g==
   dependencies:
-    "@bfchain/core-helper-config" "5.22.43"
-    "@bfchain/core-helper-type" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+    "@bfchain/core-helper-account-base" "5.22.61"
+    "@bfchain/core-helper-asymmetric" "5.22.61"
+    "@bfchain/core-helper-chain-time" "5.22.61"
+    "@bfchain/core-helper-config" "5.22.61"
+    "@bfchain/core-helper-transaction" "5.22.61"
+    "@bfchain/core-helper-type" "5.22.61"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-helper-parity-bit@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-parity-bit/-/core-helper-parity-bit-5.22.43.tgz#652792f4b9fa7a13db23f766e332a7e4614a00ad"
-  integrity sha512-ZAKoO1sZLsd8+u4B7tmb9zSS60eYbLFVO3scmKCQ7opVwPJ/QdunrDB0qciK5N6yTQ5URC9KnGeKPWN435GaDg==
+"@bfchain/core-helper-milestones@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-milestones/-/core-helper-milestones-5.22.61.tgz#74d47eb5dc40438946e345d461ec3e14cb7894d5"
+  integrity sha512-Re5xvivXrULmTiDz4UB4ymU31zfZ2JJeaj6yJQJCDwv3h84A7p4i+gXf8Qwq8c6nQACRFmqJEY4brU4fb1qogw==
   dependencies:
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-helper-config" "5.22.61"
+    "@bfchain/core-helper-type" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
 
-"@bfchain/core-helper-transaction-pow@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-transaction-pow/-/core-helper-transaction-pow-5.22.43.tgz#1097d85facb964c69eda6d67b24dd3e28d313123"
-  integrity sha512-ouZNhq1ownDx1Zq/RQpPxGfM9QtfJZIqpG9RQEhX8jyVm2Twp7QB3jNnhOUFvRb9PU1cZ1gIbTQ+Buc4vYzxUA==
+"@bfchain/core-helper-parity-bit@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-parity-bit/-/core-helper-parity-bit-5.22.61.tgz#5a43dc298cdada4e43f6f91ca36a45665a1286ae"
+  integrity sha512-xr4GLVUKJyP0wsqaaqRoCA+SjtJILCQVmIjQD+c6KXYZMt1zbrs9LmZRzbS1aKdrb6r/9Xw0iSxOQfqZTOlOKA==
   dependencies:
-    "@bfchain/core-helper-bigint" "5.22.43"
-    "@bfchain/core-helper-config" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-helper-transaction@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-transaction/-/core-helper-transaction-5.22.43.tgz#e42adb6a15b6a7d023fbee083a83805ef9f3c82d"
-  integrity sha512-9EINiiK376cJdrifn8GEtCl/jeYNul/aOJmfzjxBi/utIQXVdqtNYtKP9EEshtc5w58rcenzXY91aZKnf4+49w==
+"@bfchain/core-helper-transaction-pow@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-transaction-pow/-/core-helper-transaction-pow-5.22.61.tgz#6541d06955d23016a22acae5e535942996f3ae85"
+  integrity sha512-oMQuF8AUFaHJMK2DVATVnGoFHpA8MRBJk3OOq+d+I+rPYloJlwdB9apQa6/qXWzBSOaZsTOp97tSG0smQC5aUA==
   dependencies:
-    "@bfchain/core-helper-account-base" "5.22.43"
-    "@bfchain/core-helper-asymmetric" "5.22.43"
-    "@bfchain/core-helper-bigint" "5.22.43"
-    "@bfchain/core-helper-config" "5.22.43"
-    "@bfchain/core-helper-transaction-pow" "5.22.43"
-    "@bfchain/core-helper-type" "5.22.43"
-    "@bfchain/core-model-constants" "5.22.43"
-    "@bfchain/core-model-transaction" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception" "5.22.43"
+    "@bfchain/core-helper-bigint" "5.22.61"
+    "@bfchain/core-helper-config" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-helper-type@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-type/-/core-helper-type-5.22.43.tgz#56a3df8a26e6a3201fb330923715e489ed54c7c3"
-  integrity sha512-SI9aYVHA/RR/YX3xbwZ5IDCMWQfOdZJbmnhJHuJM0nCMa5FD6dAyD9a6Ay5UdC/9QKbD2kW9HT1gCFaUZB2ajw==
+"@bfchain/core-helper-transaction@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-transaction/-/core-helper-transaction-5.22.61.tgz#af99ffa5450d983128ca0f6be703d3ac4d9aeb97"
+  integrity sha512-rQOtnoxPRyuShFFpo9pnKjaE0J0Q3FWG3Ugw7aedVJq3mZgCLTxb0wcz2N+lqSQuUbLlgUOmTKIRUc2E3YWFrw==
   dependencies:
-    "@bfchain/core-helper-account-base" "5.22.43"
-    "@bfchain/core-helper-bigint" "5.22.43"
-    "@bfchain/core-helper-config" "5.22.43"
-    "@bfchain/core-helper-parity-bit" "5.22.43"
-    "@bfchain/core-model-common" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+    "@bfchain/core-helper-account-base" "5.22.61"
+    "@bfchain/core-helper-asymmetric" "5.22.61"
+    "@bfchain/core-helper-bigint" "5.22.61"
+    "@bfchain/core-helper-config" "5.22.61"
+    "@bfchain/core-helper-transaction-pow" "5.22.61"
+    "@bfchain/core-helper-type" "5.22.61"
+    "@bfchain/core-model-constants" "5.22.61"
+    "@bfchain/core-model-transaction" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception" "5.22.61"
 
-"@bfchain/core-helper@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper/-/core-helper-5.22.43.tgz#f81963a8a23ee521a43a198c8c415fda45c7931c"
-  integrity sha512-6qCvfueVJWSTEc10fhcAv6/pnQUuxy+FZs+qAziHc4AzbCX24R8IAMxI9Xrj+d5YOpOrnsN+vKDPt5zxs5DqaQ==
+"@bfchain/core-helper-type@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper-type/-/core-helper-type-5.22.61.tgz#cc149c53d38fceeee099b42563f1b67e16eaac82"
+  integrity sha512-OEZcJZnpNzNylt2ZugofavIfz4LJGnwXVCJgtgb84K1LFJK+xY9PbmytBJaw0aUKyEE6eiyfK/tkCqVSnqmb5Q==
   dependencies:
-    "@bfchain/core-helper-account" "5.22.43"
-    "@bfchain/core-helper-account-base" "5.22.43"
-    "@bfchain/core-helper-asymmetric" "5.22.43"
-    "@bfchain/core-helper-bigint" "5.22.43"
-    "@bfchain/core-helper-block" "5.22.43"
-    "@bfchain/core-helper-block-base-statistics" "5.22.43"
-    "@bfchain/core-helper-chain-asset-info" "5.22.43"
-    "@bfchain/core-helper-chain-time" "5.22.43"
-    "@bfchain/core-helper-config" "5.22.43"
-    "@bfchain/core-helper-milestones" "5.22.43"
-    "@bfchain/core-helper-parity-bit" "5.22.43"
-    "@bfchain/core-helper-transaction" "5.22.43"
-    "@bfchain/core-helper-transaction-pow" "5.22.43"
-    "@bfchain/core-helper-type" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+    "@bfchain/core-helper-account-base" "5.22.61"
+    "@bfchain/core-helper-bigint" "5.22.61"
+    "@bfchain/core-helper-config" "5.22.61"
+    "@bfchain/core-helper-parity-bit" "5.22.61"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
 
-"@bfchain/core-model-block-asset@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-block-asset/-/core-model-block-asset-5.22.43.tgz#d4fc879a8b649d83980aa411a777abfbb8f8f6b8"
-  integrity sha512-P0t3W9pnLFZlFrahQlNnrvauw859pPkgbxUugSIArFzRUY3/kK9wUVbisaNj1lPA4JXGPJC/DeWL3L8ypH3lbg==
+"@bfchain/core-helper@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-helper/-/core-helper-5.22.61.tgz#22624a634de3bea14cd0876f79fdb4b2adb9b20a"
+  integrity sha512-zKP+s37gxxOvY40PjI8a0mQcaaiXKJsjXR6JZ9I+G2CoN3KQ462aM0AFuV1fIGGNLmL9QYOAFUeBVYfDbRfS3w==
   dependencies:
-    "@bfchain/core-model-block-base" "5.22.43"
-    "@bfchain/core-model-cacher" "5.22.43"
-    "@bfchain/core-model-common" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-helper-account" "5.22.61"
+    "@bfchain/core-helper-account-base" "5.22.61"
+    "@bfchain/core-helper-asymmetric" "5.22.61"
+    "@bfchain/core-helper-bigint" "5.22.61"
+    "@bfchain/core-helper-block" "5.22.61"
+    "@bfchain/core-helper-block-base-statistics" "5.22.61"
+    "@bfchain/core-helper-chain-asset-info" "5.22.61"
+    "@bfchain/core-helper-chain-time" "5.22.61"
+    "@bfchain/core-helper-config" "5.22.61"
+    "@bfchain/core-helper-migrate-certificate" "5.22.61"
+    "@bfchain/core-helper-milestones" "5.22.61"
+    "@bfchain/core-helper-parity-bit" "5.22.61"
+    "@bfchain/core-helper-transaction" "5.22.61"
+    "@bfchain/core-helper-transaction-pow" "5.22.61"
+    "@bfchain/core-helper-type" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
 
-"@bfchain/core-model-block-base@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-block-base/-/core-model-block-base-5.22.43.tgz#daf8baf58141eda5d6c02b11cdfcfbd83bd7332f"
-  integrity sha512-ateip1ezyA3GBdHLkSluVBjm9XDELd7AaGE1g1ofq8quOBEESe59B+DHrhlYz2d1IiQ/ko9hvo8pbOprqIo0QQ==
+"@bfchain/core-model-block-asset@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-block-asset/-/core-model-block-asset-5.22.61.tgz#2cba2588b0b5f5899fcf9275951f94aa1981c316"
+  integrity sha512-qd3WCNiB3xcEb3c/++XlIdwF8SealNk1ySczkSWcGPdnQibNbUP1L69ZZfk8bu2sVJCUnPsTj4cXGQSacZoHwg==
   dependencies:
-    "@bfchain/core-model-cacher" "5.22.43"
-    "@bfchain/core-model-common" "5.22.43"
-    "@bfchain/core-model-transaction" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-model-block-base" "5.22.61"
+    "@bfchain/core-model-cacher" "5.22.61"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-model-block@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-block/-/core-model-block-5.22.43.tgz#8df8b9a9d302e776d6c5a957b19e306e2b2a1266"
-  integrity sha512-Ou1nsQ/FyaOIJqIWG3BJZ/LqH8MlNhREzN5b7UbdH+k34tegTfwqsTdaqAXRDLPcHH3wcTGhTT+t3FKpa+5s+w==
+"@bfchain/core-model-block-base@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-block-base/-/core-model-block-base-5.22.61.tgz#96ad5f058da6c0f256130b25d251d575a7ec0267"
+  integrity sha512-UU7Tjyy1jyk6kTpSJDH+EC7ktAJ9jJimumXNQB4Wmrjt9B4m9QJR+pdaDNvSRXcKGuAbf6DTx13Zu2WxWslXKA==
   dependencies:
-    "@bfchain/core-model-block-asset" "5.22.43"
-    "@bfchain/core-model-block-base" "5.22.43"
-    "@bfchain/core-model-cacher" "5.22.43"
-    "@bfchain/core-model-common" "5.22.43"
-    "@bfchain/core-model-transaction" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-model-cacher" "5.22.61"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-model-transaction" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-model-cacher@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-cacher/-/core-model-cacher-5.22.43.tgz#30fdafcf988e9e7e4d3b8241c295f19b3c0dfd76"
-  integrity sha512-Aln8AUHG3ukQ5YQGjkd9JojWStU5qzCIYvHcfleVGujHRcyp8tKXh8EAUOn2RoUnDp5Kbf1pBfxjEo9UJ01jXA==
+"@bfchain/core-model-block@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-block/-/core-model-block-5.22.61.tgz#90a0099a05a8aa02f0b977dc328c2d79779fb136"
+  integrity sha512-eZSpkjAN9OSBWLXtBbyggca9VNUWZtm1RbOHbOQowE6gbdzNojQhVUNTRV5ljkcolgEO4SyYupkugLGcuFlskw==
   dependencies:
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-model-block-asset" "5.22.61"
+    "@bfchain/core-model-block-base" "5.22.61"
+    "@bfchain/core-model-cacher" "5.22.61"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-model-transaction" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-model-channel@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-channel/-/core-model-channel-5.22.43.tgz#5e3a2dd8f3a90e3302c2bbb5f67f1137bf47f04f"
-  integrity sha512-S9XGWhiir+c+3805Dwol9z9J8JGuZun7V8ctvbTi4doFirnruttzDeCzUQx0NrPLZIfDDXWMgrePkgvvUp08Eg==
+"@bfchain/core-model-cacher@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-cacher/-/core-model-cacher-5.22.61.tgz#ecf189ffe19f980dde8f5c64ea218abee8683190"
+  integrity sha512-DhnaaBHTK3CYoPqpdeF0C+FTwihFmM9oCds1TgCq+nuacvuU6qSgWe+FHHZNkmmg8051lJxeAEG3wFxKnu/jWA==
   dependencies:
-    "@bfchain/core-model-block" "5.22.43"
-    "@bfchain/core-model-constants" "5.22.43"
-    "@bfchain/core-model-progress" "5.22.43"
-    "@bfchain/core-model-transaction" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-model-common@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-common/-/core-model-common-5.22.43.tgz#723574344ed0733ea28502168e48f2d872332e9e"
-  integrity sha512-PnFUxJE91zu5L6r8aEFV8aQBTkVu4b6PdbyEJgcv7QI4TeI0onALjHHpoBYjQq4Et3ZgeDQocRTu8P0ikzsLgw==
+"@bfchain/core-model-channel@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-channel/-/core-model-channel-5.22.61.tgz#bb9f78509201f5175f9fdbcfc927d60aed7367c2"
+  integrity sha512-A/h0uGP5aAeGfISzA6llfYFjKPaQCdvUisVzLMMLu9E4sVv9/IFW2Wn5M2tGbJmXvpkKZvcoAJ4L2hfZwUphgA==
   dependencies:
-    "@bfchain/core-model-cacher" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-model-block" "5.22.61"
+    "@bfchain/core-model-constants" "5.22.61"
+    "@bfchain/core-model-progress" "5.22.61"
+    "@bfchain/core-model-transaction" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-model-constants@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-constants/-/core-model-constants-5.22.43.tgz#5d8cd0b83ebbf5dfd77c101aac96891c4f2bf5bc"
-  integrity sha512-aFXn1sP6nnG3Uh4QNiMz6D4uLfqtgFR6vqh+3tgK8HHHZhx046YoL8xJTjsaq6T9xzpTKRBa1IS4p61SGOBL4Q==
+"@bfchain/core-model-common@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-common/-/core-model-common-5.22.61.tgz#41854832208d80e691d4f5f8253e9adc8976dd57"
+  integrity sha512-SwJaLVTRfjaMXbWCOJ2jSJFUnXeWeniwopddULpXkdC8zbGtQbYPVjO4nqNXO23wUUQFMkS6cNZ9BcPdjduACg==
   dependencies:
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-model-cacher" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-model-progress@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-progress/-/core-model-progress-5.22.43.tgz#a345fc30865f7e7c903e87690a6f8e3cb446db93"
-  integrity sha512-coyAwi08UsjbnJeEOs5KVLGSBzOUzK6OkIwL/+p/UrMIU4Zt8sZVujN7wjxcTLKvZhTO675dDIGlTVUWtSIi/A==
+"@bfchain/core-model-constants@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-constants/-/core-model-constants-5.22.61.tgz#638c568886776fd12b9d455a16f402bd72685f67"
+  integrity sha512-Ei4RgosWAieuoBTbYVlDqCXDuHHZNRQ/xht/zN+ZOZwut2QkgYHQVyVUr7aimOAwgsOioKa8yeQ1ItH7Tx2fxA==
   dependencies:
-    "@bfchain/core-model-common" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-model-transaction-asset@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-transaction-asset/-/core-model-transaction-asset-5.22.43.tgz#45108f6a88d7002acda7e6def398f5eb50ebf86b"
-  integrity sha512-LhCH64ordcmVVIT6qG1wSMO8sUa2SAcy2uOcPBVluvrkeUaWP0YWMqPRN7FIIPcV9yjFNnAhpox7E1ki+p9gmw==
+"@bfchain/core-model-progress@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-progress/-/core-model-progress-5.22.61.tgz#6e7778f8b610add02ba625d37f2d971ae053a1ee"
+  integrity sha512-qvbnwR1+YUJ+ggdXoOdDZdVG8O0SFYowMpvA3PeJnJozCqzOrYsLv79prwJ2xj8q3c0KMb//G1BZca0PowG1jg==
   dependencies:
-    "@bfchain/core-model-cacher" "5.22.43"
-    "@bfchain/core-model-common" "5.22.43"
-    "@bfchain/core-model-constants" "5.22.43"
-    "@bfchain/core-model-transaction-base" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-model-transaction-base@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-transaction-base/-/core-model-transaction-base-5.22.43.tgz#121c0fb59a735c663215c49a6924416fa1bc24f1"
-  integrity sha512-87oYXlBie3cEuFvVebQJ3T8vBBoVGsUZce4W4z53JuOfY9TrId1GayERmsAq8ks03W20bbrG8PPRlJuklGFGEQ==
+"@bfchain/core-model-transaction-asset@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-transaction-asset/-/core-model-transaction-asset-5.22.61.tgz#9da0208537f0d77d4722c2a57873606b3aa484d0"
+  integrity sha512-KkogcCC/3DSf3COA5baVCB90dF5tEe5JLqJUMYc+mplgWP7zMCmWs25Qj2mUjwcW+cYGAR43pNJN9ugQCpSUeg==
   dependencies:
-    "@bfchain/core-model-cacher" "5.22.43"
-    "@bfchain/core-model-common" "5.22.43"
-    "@bfchain/core-model-constants" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-model-cacher" "5.22.61"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-model-constants" "5.22.61"
+    "@bfchain/core-model-transaction-base" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-model-transaction-complex@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-transaction-complex/-/core-model-transaction-complex-5.22.43.tgz#2df83381bd234d4a5762d3146accf9ee0ccb51ec"
-  integrity sha512-4jMr9QxBkHdUVUKhW2gwQeBFuY1G9eJcYsGsbGb/+8XZuclb3UJlXt2U1dS5eskGjFNwJ/6RfiMQVmXn2EKxpw==
+"@bfchain/core-model-transaction-base@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-transaction-base/-/core-model-transaction-base-5.22.61.tgz#17f121e9a908528298d1b155f77c9cd7001de023"
+  integrity sha512-wfrExwC3/KKp8MaxZiiSSYZY3B6Evyt0ZwreqsBeFVK5WC9k1LsbSwMawVyzuDfrA8ltd9zFi25BvOPXhm0TvA==
   dependencies:
-    "@bfchain/core-model-block" "5.22.43"
-    "@bfchain/core-model-cacher" "5.22.43"
-    "@bfchain/core-model-common" "5.22.43"
-    "@bfchain/core-model-constants" "5.22.43"
-    "@bfchain/core-model-transaction" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-model-cacher" "5.22.61"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-model-constants" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-model-transaction@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-transaction/-/core-model-transaction-5.22.43.tgz#cbdcf872bbae7b0b0694d74b31587cd5f7839166"
-  integrity sha512-codHPQzQM7aMs+LkwEXw45OOM7Q3KJYrZyAgpITfcDjp1Rdx0CHl8zAch37U1qaw8VS0iIA0Taw6nlcUajYX1w==
+"@bfchain/core-model-transaction-complex@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-transaction-complex/-/core-model-transaction-complex-5.22.61.tgz#6533c0c2502592a9ffde3fa38fca6249b159d02d"
+  integrity sha512-ywDYWCIhWGL7sp6AHPDCUwGL+GsiH7pTpiz2F8JZmD4Lg1/OSghNkbirVF8uIJBKqoVSCoeQ4UwTo+zccqqsGA==
   dependencies:
-    "@bfchain/core-model-cacher" "5.22.43"
-    "@bfchain/core-model-common" "5.22.43"
-    "@bfchain/core-model-transaction-asset" "5.22.43"
-    "@bfchain/core-model-transaction-base" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception" "5.22.43"
+    "@bfchain/core-model-block" "5.22.61"
+    "@bfchain/core-model-cacher" "5.22.61"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-model-constants" "5.22.61"
+    "@bfchain/core-model-transaction" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-model@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model/-/core-model-5.22.43.tgz#6b24a2cdb5503dd2dad28c741405881561e87d33"
-  integrity sha512-qnascXTkKIZB1H+nMyLEmH+qRNZKsP7f5rwdb/yJlTXV84zpzZ99OEm22r9atTXC90wzsoC/fq8vEBbC7KxrZw==
+"@bfchain/core-model-transaction@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model-transaction/-/core-model-transaction-5.22.61.tgz#e291aee9884ef4a840b1355593915a48bfe03a87"
+  integrity sha512-aQBuBHy9loV1xgUFGDb5S6fnUIrOsIL7MRba3VdmO0WHbH/5MJo9SKCAYAvN0UQbGS5fEefqio0NgHumySX5xg==
   dependencies:
-    "@bfchain/core-model-block" "5.22.43"
-    "@bfchain/core-model-cacher" "5.22.43"
-    "@bfchain/core-model-channel" "5.22.43"
-    "@bfchain/core-model-common" "5.22.43"
-    "@bfchain/core-model-constants" "5.22.43"
-    "@bfchain/core-model-progress" "5.22.43"
-    "@bfchain/core-model-transaction" "5.22.43"
-    "@bfchain/core-model-transaction-complex" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-model-cacher" "5.22.61"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-model-transaction-asset" "5.22.61"
+    "@bfchain/core-model-transaction-base" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception" "5.22.61"
 
-"@bfchain/core-patch-1@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-patch-1/-/core-patch-1-5.22.43.tgz#58b993ff2b62c02564b1e52fd1ea1af1dbb33d69"
-  integrity sha512-PM8sLqruIFYOCGzHZ2LvcfmMj4TVPezAPCREelPVK8Zw3Yit1+kGx3VW13VAaOwWuex+yLRO8ssGBhccObGcoQ==
+"@bfchain/core-model@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-model/-/core-model-5.22.61.tgz#df67734fdf8a63ad83768244d1909fe8742224f6"
+  integrity sha512-mchlXAoC4UOghx7H5jUPPVB3CJ8p/uLkdCDS9y+dsxg9g7RSO7YQSmfvKEX37dn0lavY8CCfXofWLJM2uoLWNA==
   dependencies:
-    "@bfchain/core-patch-base" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-model-block" "5.22.61"
+    "@bfchain/core-model-cacher" "5.22.61"
+    "@bfchain/core-model-channel" "5.22.61"
+    "@bfchain/core-model-common" "5.22.61"
+    "@bfchain/core-model-constants" "5.22.61"
+    "@bfchain/core-model-progress" "5.22.61"
+    "@bfchain/core-model-transaction" "5.22.61"
+    "@bfchain/core-model-transaction-complex" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-patch-base@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-patch-base/-/core-patch-base-5.22.43.tgz#21950ebb30886480a64613ca7814c6fb51db01a5"
-  integrity sha512-OYr33XMT2EM3RFEj3lLyGbuAwFePVt2geVUMF57QOCEnCdn9FtWW8yW5Uw4mLkCsIqGeQL1o+EDbzItZMtWuog==
+"@bfchain/core-patch-1@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-patch-1/-/core-patch-1-5.22.61.tgz#9da09da1dbb42b46a308c0ae5d1b4b24e838a3d2"
+  integrity sha512-Lp4wCEqQs0I223TlF80l2nAMh4t9hu1OO3JLMIvTiOSzpxuG18cODJ6HdDCiX7Fnzlq9QXed5K/8dt6XSX6mNA==
   dependencies:
-    "@bfchain/core-block" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-patch-base" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-patch-v2@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-patch-v2/-/core-patch-v2-5.22.43.tgz#285dfdbee5aee4c55a48038a67d36d8e43306548"
-  integrity sha512-xX4BbRmazu4wflxXLK+0pWiKcy+aYMLEDOvDbgQKjnngDOGswyhOwCBV9++ZVd1x+sg4cH8SWCCfWdmKKMYjAg==
+"@bfchain/core-patch-base@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-patch-base/-/core-patch-base-5.22.61.tgz#0ee63f12d2fa908326833af66777ef737c91bb57"
+  integrity sha512-C6sUZ+FbgqscpUnpwqO1MmlP4DmVm9BQdkb1w+iDjDBSDZHoiaSRNdlR+rNNozejXKwNfaDtwEcy4vpmBjW1pA==
   dependencies:
-    "@bfchain/core-block" "5.22.43"
-    "@bfchain/core-helper" "5.22.43"
-    "@bfchain/core-patch-base" "5.22.43"
-    "@bfchain/core-transaction-logic-verifier" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-block" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-patch@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-patch/-/core-patch-5.22.43.tgz#4267129040dbdad395cdaa6fe63fc2b9bba00522"
-  integrity sha512-ZB6if8Zolkb0Bs/GyW9/Irq5F7A+jyrlHqiZYw2CzP2eQZgvC8F8fpKSA7iG2nefOkXZ6T3P0BTgAx1X/G0qhA==
+"@bfchain/core-patch-v2@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-patch-v2/-/core-patch-v2-5.22.61.tgz#8ffeb280b529f669527529534b245c5d09512014"
+  integrity sha512-whrEcxV1FRlW3vmE9n+YZtXlmtr4/+3C3F/j3JDrDdqp6bvcc7wo2LORrTtVMmIu7ytzV9vz04OApS1vibZPmQ==
   dependencies:
-    "@bfchain/core-patch-1" "5.22.43"
-    "@bfchain/core-patch-base" "5.22.43"
-    "@bfchain/core-patch-v2" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-block" "5.22.61"
+    "@bfchain/core-helper" "5.22.61"
+    "@bfchain/core-patch-base" "5.22.61"
+    "@bfchain/core-transaction-logic-verifier" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-transaction-complex@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-transaction-complex/-/core-transaction-complex-5.22.43.tgz#f78339afb91f27f14f58f80a6ff72d09d127fe98"
-  integrity sha512-Gr8bGkeiub2EN08/au3Ev4xvTt2d3eS1a0O8C8GBck4y+9geIZwPSBz/EI/oVt6IxT9wiZZ3oFQdCkVEwBuYNQ==
+"@bfchain/core-patch-v3@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-patch-v3/-/core-patch-v3-5.22.61.tgz#a3807f47c8916a6e98c3962630e4dc80b5984e04"
+  integrity sha512-NEzbNx446UzuqDtXj8173CyHBawzOF01SUgvsBjKPrd6cLoP1gMalO9xmHIvAk2GP5UVnLjbJGQOTHfWxw6ijw==
   dependencies:
-    "@bfchain/core-block" "5.22.43"
-    "@bfchain/core-transaction" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-block" "5.22.61"
+    "@bfchain/core-helper" "5.22.61"
+    "@bfchain/core-patch-base" "5.22.61"
+    "@bfchain/core-transaction-logic-verifier" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-transaction-logic-verifier@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-transaction-logic-verifier/-/core-transaction-logic-verifier-5.22.43.tgz#38b409e27bc4863e7aa5c4183a05e79727d5add1"
-  integrity sha512-T8KW7MtIMLxfD/ELzLV9ei5pQh1osExrZNasliGuzh/g2Rj6Rpz0/XoEsQ0IoGiOVL/f/KvK1g1dgP9qPSEe3Q==
+"@bfchain/core-patch@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-patch/-/core-patch-5.22.61.tgz#3afe611e29a8f46a35d4f936cd9fe2f9aea21358"
+  integrity sha512-FSd9yl7nq0C9F3wFczSiQK9Ydw/EmhuwqaGjstJiTd2faoCPJLcVxZw+bqNvMftmrbwQjUSAy7MPGdQslRgPCA==
   dependencies:
-    "@bfchain/core-helper" "5.22.43"
-    "@bfchain/core-model" "5.22.43"
-    "@bfchain/core-transaction" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception" "5.22.43"
+    "@bfchain/core-patch-1" "5.22.61"
+    "@bfchain/core-patch-base" "5.22.61"
+    "@bfchain/core-patch-v2" "5.22.61"
+    "@bfchain/core-patch-v3" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-transaction@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-transaction/-/core-transaction-5.22.43.tgz#9ae1f827ad5bf29b2cf9dac7f24753cd38f3403c"
-  integrity sha512-Ulz1NJ2WY8pfKmskf3s0kUyzYIuE/TeerIATpRziR3v+9Cb/9UgeVbaPXijkFFkhl4TlbOk1HDylXkcaj6T80g==
+"@bfchain/core-transaction-complex@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-transaction-complex/-/core-transaction-complex-5.22.61.tgz#e3ef41aa5e50bb2e122d03ea4488d53d274e21dc"
+  integrity sha512-vIva6XWGV4XqU082LAQ4FqY60zGtolbaewuqyl5Bdslev19Gx2Rp22vw8gTSl1IlaVOz2rZIqFiyC8fL7KkBzw==
   dependencies:
-    "@bfchain/core-helper" "5.22.43"
-    "@bfchain/core-model" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception" "5.22.43"
+    "@bfchain/core-block" "5.22.61"
+    "@bfchain/core-transaction" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
 
-"@bfchain/core-typings@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-typings/-/core-typings-5.22.43.tgz#6dd1977917bc620fd9c0e3cbe82d9ff4ad657bd7"
-  integrity sha512-fv3wkm8DprhNr4YDJaBIQMg+DNbiWdK7ZYKjJe19qaM3jH9o+jARcfFOTBZ6OyYqN6j2C74tO7kBu71x80bs7g==
-
-"@bfchain/core-util-base58@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-util-base58/-/core-util-base58-5.22.43.tgz#1f2282add8ca65ddc4e3c64e61b4158a6815cca1"
-  integrity sha512-5vPk8omgukOlFr8Z92PbEoRIGbW+o8+2D+SpQRSjSI/RnpgvZzbEnjgbF9dCIKl4fqvAeOwHd1LZ++k7Fd1R5g==
+"@bfchain/core-transaction-logic-verifier@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-transaction-logic-verifier/-/core-transaction-logic-verifier-5.22.61.tgz#23324b9c3e1b489d3947d3584f3a97ae4fa0983f"
+  integrity sha512-5bD5Qt0PW0bZ+9TrYo+xw3LXDAN3nd/Zjgr+vJIRPt0YPb5+AO+wPigTdL5tb64QXJJt+jtODvi3YEJfjpVjKA==
   dependencies:
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+    "@bfchain/core-helper" "5.22.61"
+    "@bfchain/core-model" "5.22.61"
+    "@bfchain/core-transaction" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception" "5.22.61"
 
-"@bfchain/core-util-exception-errorcode@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-util-exception-errorcode/-/core-util-exception-errorcode-5.22.43.tgz#b24464aad845f39c352ee84aef88b95add10dff3"
-  integrity sha512-srU9niZWw49iKWCX4f4vxsx6p+LuXlmIFOXn6yeRS7urWr/HKHGF0waWwPY4HsKBwS4fcTGWqMyuTc2dHGH41g==
+"@bfchain/core-transaction@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-transaction/-/core-transaction-5.22.61.tgz#5a81236614f762cd46ca1ab85c303b61b766fa28"
+  integrity sha512-Fly8oXP5AkSnE2PkaX3f8qFvBBYGGELYe/xyfDx4y3HhfAm2AFOLCFtObfBvUx3Zw2EtFiOlUG0+cXnINxxIlA==
   dependencies:
-    "@bfchain/core-typings" "5.22.43"
+    "@bfchain/core-helper" "5.22.61"
+    "@bfchain/core-model" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception" "5.22.61"
 
-"@bfchain/core-util-exception@5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore-util-exception/-/core-util-exception-5.22.43.tgz#2fbec2ce85fdf835af6b5fa9111ce5cbd8826b81"
-  integrity sha512-+cCcJBsJV2IcK2JqxR9HviOpeaG0IzXAQAinXkpCxHI3ZhZhuKYvrpQ0dirGItq7yhNmRwY8iuC1cGW0DvbM5w==
-  dependencies:
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-exception-errorcode" "5.22.43"
+"@bfchain/core-typings@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-typings/-/core-typings-5.22.61.tgz#cfe2b95b7375296a5093a8ca0d825f2c1d671e98"
+  integrity sha512-4V02BsKdb9f9XktQcFuazX40Qo7lXsMZTRxKvZW9fB1+ZEegsn+FNabP7IwefzDPRpyNUayhmakcE8moRi+4sA==
 
-"@bfchain/core@~5.22.43":
-  version "5.22.43"
-  resolved "http://192.168.250.245:4873/@bfchain%2fcore/-/core-5.22.43.tgz#07059dcaa34dd8470be51542dac65aac6e3db6d0"
-  integrity sha512-xFMbnRgPHVcOFDvk5giXElHx9HuayXWcrXu62wq1m+yzJNdhoS4MMWR8fK+NJfoIizfW2snnbO2X/QjlP//kwg==
+"@bfchain/core-util-base58@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-util-base58/-/core-util-base58-5.22.61.tgz#33d3a9b62d5cb4d128c2f23ccc3a84540f8f4f31"
+  integrity sha512-AuCNQLwHF1i6pE/yDwNlh6sfK2sdC8QAKPCFemZhZIVDNXUTKuD2ZRCIyZkGqjAE3l1lQRU+sGsoXgpcvkpAwQ==
   dependencies:
-    "@bfchain/core-account" "5.22.43"
-    "@bfchain/core-block" "5.22.43"
-    "@bfchain/core-block-logic-verifier" "5.22.43"
-    "@bfchain/core-block-ticker" "5.22.43"
-    "@bfchain/core-channel" "5.22.43"
-    "@bfchain/core-crypto" "5.22.43"
-    "@bfchain/core-helper" "5.22.43"
-    "@bfchain/core-model" "5.22.43"
-    "@bfchain/core-patch" "5.22.43"
-    "@bfchain/core-transaction" "5.22.43"
-    "@bfchain/core-transaction-complex" "5.22.43"
-    "@bfchain/core-transaction-logic-verifier" "5.22.43"
-    "@bfchain/core-typings" "5.22.43"
-    "@bfchain/core-util-base58" "5.22.43"
-    "@bfchain/core-util-exception" "5.22.43"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
+
+"@bfchain/core-util-exception-errorcode@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-util-exception-errorcode/-/core-util-exception-errorcode-5.22.61.tgz#911c1e1318c977fedbdcf9cb79dcbfbdc2902026"
+  integrity sha512-h0Na2SvA8q+ns5ZDccKYs8PTzPCnjW5BCtuocZtmL/V3phge9kgmnRNsACKmA4FztAkjUN8bg8+kNlKYcJYt1A==
+  dependencies:
+    "@bfchain/core-typings" "5.22.61"
+
+"@bfchain/core-util-exception@5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore-util-exception/-/core-util-exception-5.22.61.tgz#8e7e826f0f2ce497ad802b3ee9c2e3667dcd40d8"
+  integrity sha512-PsS44lYzygrbYrmQ7P9ABtOzaz8UYhCQ2CJiLGHgekOZB0AsGvIazBEWm8/dd4qLpRB4H24k9plnxzSPC+0rtA==
+  dependencies:
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-exception-errorcode" "5.22.61"
+
+"@bfchain/core@~5.22.61":
+  version "5.22.61"
+  resolved "http://192.168.250.245:4873/@bfchain%2fcore/-/core-5.22.61.tgz#07fb785d9037832c14b54dbbcc792324cfa2c1bc"
+  integrity sha512-JTj1jJ/3bl+XkeCxLQVeFAT/cxdCwnIo3+TBhCkkCBWMrO0lx0TsXZW5fQhqpLH4oVX1OAPwL+fdhF6H6SQaXA==
+  dependencies:
+    "@bfchain/core-account" "5.22.61"
+    "@bfchain/core-block" "5.22.61"
+    "@bfchain/core-block-logic-verifier" "5.22.61"
+    "@bfchain/core-block-ticker" "5.22.61"
+    "@bfchain/core-channel" "5.22.61"
+    "@bfchain/core-crypto" "5.22.61"
+    "@bfchain/core-helper" "5.22.61"
+    "@bfchain/core-model" "5.22.61"
+    "@bfchain/core-patch" "5.22.61"
+    "@bfchain/core-transaction" "5.22.61"
+    "@bfchain/core-transaction-complex" "5.22.61"
+    "@bfchain/core-transaction-logic-verifier" "5.22.61"
+    "@bfchain/core-typings" "5.22.61"
+    "@bfchain/core-util-base58" "5.22.61"
+    "@bfchain/core-util-exception" "5.22.61"
 
 "@bfchain/devkit-ts-creator@^1.3.4":
   version "1.3.4"

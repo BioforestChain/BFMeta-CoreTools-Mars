@@ -36,8 +36,10 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: asset.immigrateAsset.emigrateAssetTransaction.signature,
+        key: "assetType",
+        value: bfchainCore.migrateCertificateHelper.getAssetTypeFromAssetTypeId(
+          asset.immigrateAsset.migrateCertificate.assetTypeId,
+        ),
       },
     });
 
@@ -78,8 +80,10 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: immigrateAsset.emigrateAssetTransaction.signature,
+        key: "assetType",
+        value: bfchainCore.migrateCertificateHelper.getAssetTypeFromAssetTypeId(
+          immigrateAsset.migrateCertificate.assetTypeId,
+        ),
       },
     });
 

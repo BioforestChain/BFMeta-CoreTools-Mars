@@ -35,6 +35,10 @@ class MyEmigrateAsset extends TransactionBase<EmigrateAssetTransaction> {
       effectiveBlockHeight:
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+      storage: {
+        key: "assetType",
+        value: bfchainCore.config.assetType,
+      },
     });
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<EmigrateAssetTransaction>(
@@ -73,6 +77,10 @@ class MyEmigrateAsset extends TransactionBase<EmigrateAssetTransaction> {
       effectiveBlockHeight:
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+      storage: {
+        key: "assetType",
+        value: bfchainCore.config.assetType,
+      },
     });
 
     let trs = await bfchainCore.transaction.createTransaction<EmigrateAssetTransaction>(
