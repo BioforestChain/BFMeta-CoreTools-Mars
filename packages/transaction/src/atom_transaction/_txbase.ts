@@ -134,42 +134,6 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
     return ciphertextSignature;
   }
 
-  async getImmigrateAssetGenesisSignature(
-    genesisAccount: { secret: string; secondSecret?: string },
-    migrateCertificate: BFChainCore.MigrateCertificateModel,
-    senderId: string,
-    bfchainCore: BFChainCore,
-  ) {
-    const genesisKeypair = await bfchainCore.accountBaseHelper.createSecretKeypair(
-      genesisAccount.secret,
-    );
-    const migrateCertificateBuffer = migrateCertificate.getAuthBytes(false, false);
-    const signature = await bfchainCore.transactionHelper.immigrateAssetGenesisSignature({
-      secretKeyBuffer: genesisKeypair.secretKey,
-      migrateCertificateBuffer,
-      senderId,
-    });
-    const genesisDelegateSignature: BFChainCore.AccountSignatureJSON = {
-      publicKey: genesisKeypair.publicKey.toString("hex"),
-      signature: signature.toString("hex"),
-    };
-    if (genesisAccount.secondSecret) {
-      const genesisSecondKeypair = await bfchainCore.accountBaseHelper.createSecondSecretKeypair(
-        genesisAccount.secret,
-        genesisAccount.secondSecret,
-      );
-      const signSignature = await bfchainCore.transactionHelper.immigrateAssetGenesisSignature({
-        secretKeyBuffer: genesisSecondKeypair.secretKey,
-        migrateCertificateBuffer,
-        senderId,
-        genesisSignatureBuffer: signature,
-      });
-      genesisDelegateSignature.secondPublicKey = genesisSecondKeypair.publicKey.toString("hex");
-      genesisDelegateSignature.signSignature = signSignature.toString("hex");
-    }
-    return genesisDelegateSignature;
-  }
-
   abstract getTransactionWithoutSignature(
     argv: BFChainCoreTools.MyTransactionOptions,
     asset: BFChainCore.GetTransactionAssetJSON<T>,

@@ -38,7 +38,7 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
       storage: {
         key: "assetType",
         value: bfchainCore.migrateCertificateHelper.getAssetTypeFromAssetTypeId(
-          asset.immigrateAsset.migrateCertificate.assetTypeId,
+          asset.immigrateAsset.body.assetTypeId,
         ),
       },
     });
@@ -82,7 +82,7 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
       storage: {
         key: "assetType",
         value: bfchainCore.migrateCertificateHelper.getAssetTypeFromAssetTypeId(
-          immigrateAsset.migrateCertificate.assetTypeId,
+          immigrateAsset.body.assetTypeId,
         ),
       },
     });
