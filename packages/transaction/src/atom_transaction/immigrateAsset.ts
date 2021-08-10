@@ -4,7 +4,14 @@ import {
   ImmigrateAssetTransaction,
   ImmigrateAssetTransactionFactory,
   BFChainCore,
+  CoreExceptionGenerator,
+  PROP_IS_INVALID,
 } from "@bfchain/core";
+
+const { ArgumentIllegalException } = CoreExceptionGenerator(
+  "CONTROLLER",
+  "EmigrateAssetTransactionFactory",
+);
 
 class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
   async getTransactionWithoutSignature(
@@ -12,6 +19,19 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
     asset: BFChainCore.ImmigrateAssetAssetJSON,
     bfchainCore: BFChainCore,
   ) {
+    let migrateCertificate: BFChainCore.CrossChain.MigrateCertificateJSON;
+    try {
+      migrateCertificate = JSON.parse(asset.immigrateAsset.migrateCertificate);
+    } catch (e) {
+      throw new ArgumentIllegalException(PROP_IS_INVALID, {
+        prop: "migrateCertificate",
+        target: "emigrateAsset",
+        function: "verifyTransactionBody",
+      });
+    }
+
+    const converter = bfchainCore.migrateCertificateHelper.getConverter(migrateCertificate);
+
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
     const txbody = this.getTransactionBody({
@@ -37,9 +57,7 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
         key: "assetType",
-        value: bfchainCore.migrateCertificateHelper.getAssetTypeFromAssetTypeId(
-          asset.immigrateAsset.body.assetTypeId,
-        ),
+        value: converter.assetTypeId.decode(migrateCertificate.body.assetTypeId),
       },
     });
 
@@ -56,6 +74,18 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
+    let migrateCertificate: BFChainCore.CrossChain.MigrateCertificateJSON;
+    try {
+      migrateCertificate = JSON.parse(immigrateAsset.migrateCertificate);
+    } catch (e) {
+      throw new ArgumentIllegalException(PROP_IS_INVALID, {
+        prop: "migrateCertificate",
+        target: "emigrateAsset",
+        function: "verifyTransactionBody",
+      });
+    }
+    const converter = bfchainCore.migrateCertificateHelper.getConverter(migrateCertificate);
+
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
       await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
     const txbody = this.getTransactionBody({
@@ -81,9 +111,7 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
         key: "assetType",
-        value: bfchainCore.migrateCertificateHelper.getAssetTypeFromAssetTypeId(
-          immigrateAsset.body.assetTypeId,
-        ),
+        value: converter.assetTypeId.decode(migrateCertificate.body.assetTypeId),
       },
     });
 
