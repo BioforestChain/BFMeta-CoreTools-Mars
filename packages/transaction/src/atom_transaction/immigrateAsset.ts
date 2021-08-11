@@ -30,7 +30,8 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
       });
     }
 
-    const converter = bfchainCore.migrateCertificateHelper.getConverter(migrateCertificate);
+    const converter =
+      bfchainCore.migrateCertificateHelper.getMigrateCertificateConverter(migrateCertificate);
 
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
@@ -84,7 +85,8 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
         function: "verifyTransactionBody",
       });
     }
-    const converter = bfchainCore.migrateCertificateHelper.getConverter(migrateCertificate);
+    const converter =
+      bfchainCore.migrateCertificateHelper.getMigrateCertificateConverter(migrateCertificate);
 
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
       await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
