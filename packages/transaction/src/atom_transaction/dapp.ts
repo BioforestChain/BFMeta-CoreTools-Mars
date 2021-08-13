@@ -80,6 +80,7 @@ class MyDApp extends TransactionBase<DAppTransaction> {
     });
     if (newDAppid) {
       dapp.dappid = bfchainCore.parityBitHelper.createDAppId(newDAppid);
+      (txbody.storage as BFChainCore.TransactionStorageJSON).value = dapp.dappid;
     }
 
     let trs = await bfchainCore.transaction.createTransaction<DAppTransaction>(

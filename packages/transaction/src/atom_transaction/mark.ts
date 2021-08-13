@@ -63,7 +63,7 @@ class MyMark extends TransactionBase<MarkTransaction> {
       timestamp: argv.timestamp,
       fee: argv.fee,
       remark: argv.remark,
-      dappid: argv.dappid || "",
+      dappid: argv.dappid || mark.dapp.dappid,
       lns: argv.lns || "",
       sourceIP: argv.sourceIP || "",
       fromMagic: argv.fromMagic || bfchainCore.config.magic,
