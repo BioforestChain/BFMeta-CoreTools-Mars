@@ -4,14 +4,14 @@
   "description": "",
   "main": "build/cjs/index.js",
   "module": "build/esm/index.js",
-  "type": "build/cjs/index.d.ts",
+  "type": "commonjs",
   "keywords": [
     "core"
   ],
   "author": "BFChain Team",
   "license": "MIT",
   "dependencies": {
-    "@bfchain/core": "~5.23.15",
+    "@bfchain/core": "~5.23.17",
     "@bfchain/coretools-typings": "1.11.4",
     "@bfchain/protobuf": "~4.1.9",
     "@bfchain/util": "~4.12.13"
@@ -19,5 +19,6 @@
   "gitHead": "a1fd5d86ea581425c6fd0ea63114d4d9062e6dca",
   "files": [
     "build"
-  ]
+  ],
+  "types": "build/cjs/index.d.ts"
 }

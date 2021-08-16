@@ -12,15 +12,16 @@ function generateJsonConfigFile(args) {
     toJson.extends = "./tsconfig";
   }
   if (!toJson.mixin) {
-    toJson.mixin = ["./tsconfig.json", "../../config/tsconfig_base/base.tsconfig.@types.json"];
+    toJson.mixin = [];
   }
+  toJson.mixin = ["./tsconfig.json", "../../config/tsconfig_base/base.tsconfig.@types.json"];
   const compilerOptions = toJson.compilerOptions || (toJson.compilerOptions = {});
 
   /// 初始化配置declarationDir
   // if (!compilerOptions.declarationDir) {
-    compilerOptions.declarationDir = `../@types/${packageNameToTypesName(packageJson.name)}`;
-    compilerOptions.declaration = true;
-    compilerOptions.declarationMap = false;
+  compilerOptions.declarationDir = `../@types/${packageNameToTypesName(packageJson.name)}`;
+  compilerOptions.declaration = true;
+  compilerOptions.declarationMap = false;
   // }
 
   /// 如果没有默认的outDir路径，或者没有 noEmit 的声明，那么默认不去生成 js文件
@@ -31,8 +32,8 @@ function generateJsonConfigFile(args) {
     compilerOptions.tsBuildInfoFile = `../../.cache/${env.PACKAGE_SHORT_NAME}/@types.tsbuildinfo`;
   }
 
-  if (!toJson.references) {
-    toJson.references = [];
+  if (toJson.references && toJson.references.length === 0) {
+    delete toJson.references;
   }
   /// 往@types/*文件夹中写入package.json
   // console.log(env)
@@ -61,7 +62,7 @@ function generateJsonConfigFile(args) {
   }
 
   for (const packageName in packageJson.dependencies) {
-    if (packageName.startsWith("@bfchain/core")) {
+    if (packageName.startsWith("@bfchain/coretools")) {
       typingPackageJson.dependencies[`@types/${packageNameToTypesName(packageName)}`] =
         packageJson.dependencies[packageName];
     }

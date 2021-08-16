@@ -1,0 +1,34 @@
+{
+  "extends": "./tsconfig",
+  "mixin": [
+    "./tsconfig.json",
+    "../../config/tsconfig_base/base.tsconfig.@types.json"
+  ],
+  "compilerOptions": {
+    "declarationDir": "../@types/bfchain__coretools",
+    "declaration": true,
+    "outDir": "../../.cache/coretools",
+    "tsBuildInfoFile": "../../.cache/coretools/@types.tsbuildinfo",
+    "declarationMap": false
+  },
+  "references": [
+    {
+      "path": "../generate-genesis-block-license/tsconfig.@types.json"
+    },
+    {
+      "path": "../generate-genesis-block/tsconfig.@types.json"
+    },
+    {
+      "path": "../obtain-genesis-info/tsconfig.@types.json"
+    },
+    {
+      "path": "../secret/tsconfig.@types.json"
+    },
+    {
+      "path": "../transaction/tsconfig.@types.json"
+    },
+    {
+      "path": "../typings/tsconfig.@types.json"
+    }
+  ]
+}

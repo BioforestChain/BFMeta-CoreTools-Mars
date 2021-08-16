@@ -1,0 +1,23 @@
+export declare const config: {
+    version: number;
+    useLocalSecret: boolean;
+    lang: string;
+    "//useConfigUrl": string;
+    useConfigUrl: boolean;
+    url: string;
+    subUrl: string;
+    socketUrl: string;
+    systemKey: string;
+    port: number;
+    subPort: number;
+    chainName: string;
+    assetType: string;
+    magic: string;
+    genesisSecret: string;
+    delegatesSecret: string[];
+    subchainGenesisSecret: string;
+    subchainDelegatesSecret: string[];
+    othersSecret: string[];
+    assetAbbreviation: string;
+    subAssetAbbreviation: string;
+};

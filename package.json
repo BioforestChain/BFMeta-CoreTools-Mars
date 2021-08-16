@@ -19,11 +19,18 @@
         "type": "mergejson",
         "from": "$ROOT_PROJECT/config/tsconfig_template/tsconfig.esm.json",
         "to": "$PACKAGE/tsconfig.esm.json"
+      },
+      {
+        "packages": "*,-test",
+        "type": "jsonfromjs",
+        "src": "$ROOT_PROJECT/config/tsconfig_template/tsconfig.@types.js",
+        "to": "$PACKAGE/tsconfig.@types.json"
       }
     ]
   },
   "devDependencies": {
-    "@bfchain/devkit": "^0.8.6",
+    "@bfchain/devkit": "^0.9.35",
+    "@types/node": "~12.12.70",
     "lerna": "^3.20.2"
   },
   "scripts": {
@@ -49,9 +56,11 @@
     "build": "bdk-tsc --build tsconfig.all.json",
     "build:cjs": "bdk-tsc --build",
     "build:esm": "bdk-tsc --build tsconfig.esm.json",
+    "build:type": "bdk-tsc --build tsconfig.@types.json",
     "rebuild": "npm run clear && npm run build && npm run copy",
     "build:all": "npm run clear && npm run build && npm run gb && npm run copy",
     "publ": "lerna publish",
+    "publ:type": "yarn mono & node ./scripts/publish-types.js",
     "publ:force": "lerna publish --force-publish"
   },
   "repository": {
