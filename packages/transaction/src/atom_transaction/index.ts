@@ -2,14 +2,12 @@ export * from "./_txbase";
 
 export * from "./signature";
 export * from "./username";
+
 export * from "./delegate";
 export * from "./vote";
 export * from "./acceptVote";
 export * from "./rejectVote";
-export * from "./dapp";
-export * from "./dappPurchasing";
-export * from "./mark";
-export * from "./registerChain";
+
 export * from "./issueAsset";
 export * from "./transferAsset";
 export * from "./destoryAsset";
@@ -19,10 +17,19 @@ export * from "./giftAsset";
 export * from "./grabAsset";
 export * from "./trustAsset";
 export * from "./signForAsset";
+
+export * from "./registerChain";
 export * from "./emigrateAsset";
 export * from "./immigrateAsset";
-export * from "./toExchangeSpecialAsset";
-export * from "./beExchangeSpecialAsset";
+
+export * from "./dapp";
+export * from "./dappPurchasing";
+export * from "./mark";
 export * from "./locationName";
 export * from "./setLnsManager";
 export * from "./setLnsRecordValue";
+export * from "./issueEntityFactory";
+export * from "./issueEntity";
+export * from "./destoryEntity";
+export * from "./toExchangeSpecialAsset";
+export * from "./beExchangeSpecialAsset";
