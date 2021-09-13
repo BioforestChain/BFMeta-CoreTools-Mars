@@ -73,6 +73,10 @@ export class GenerateGenesisBlock {
     if (this.__tpowOfWorkExemptionBlocks !== undefined) {
       this.__baseData.tpowOfWorkExemptionBlocks = this.__tpowOfWorkExemptionBlocks;
     }
+
+    const { forgeInterval } = this.__baseData;
+
+    this.__baseData.maxApplyAndConfirmedBlockHeightDiff = (3600 * 24 * 30) / forgeInterval;
   }
 
   private async genesisSecret() {
@@ -142,7 +146,10 @@ export class GenerateGenesisBlock {
   ) {
     baseData.magic = this.__baseData.magic;
     blockPerRound && (baseData.blockPerRound = blockPerRound);
-    forgeInterval && (baseData.forgeInterval = forgeInterval);
+    if (forgeInterval !== undefined) {
+      baseData.forgeInterval = forgeInterval;
+      baseData.maxApplyAndConfirmedBlockHeightDiff = (3600 * 24 * 30) / forgeInterval;
+    }
     beginEpochTime && (baseData.beginEpochTime = beginEpochTime);
     tpowOfWorkExemptionBlocks && (baseData.tpowOfWorkExemptionBlocks = tpowOfWorkExemptionBlocks);
     this.__baseData = baseData;
