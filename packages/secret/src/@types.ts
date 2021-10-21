@@ -1,4 +1,6 @@
-declare namespace BFChainSecret {}
+declare namespace BFChainCoreTools {
+  type SECRET_LANGUAGE_TYPE = import("./helper").SECRET_LANGUAGE_TYPE;
+}
 
 declare module "unorm" {
   const zz: any;
