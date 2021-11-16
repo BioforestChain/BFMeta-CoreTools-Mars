@@ -14,6 +14,7 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
   ) {
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
+    const beExchangeAsset = asset.beExchangeAsset;
     const txbody = this.getTransactionBody({
       version: argv.version || 1,
       type: bfchainCore.transactionHelper.BE_EXCHANGE_ASSET,
@@ -37,15 +38,19 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
         key: "transactionSignature",
-        value: asset.beExchangeAsset.transactionSignature,
+        value: beExchangeAsset.transactionSignature,
       },
     });
-    asset.beExchangeAsset.beExchangeNumber = this.__calcBeExchangeNumber(
-      asset.beExchangeAsset.toExchangeNumber,
-      asset.beExchangeAsset.exchangeAsset.exchangeRate,
-      bfchainCore,
-    );
 
+    if (txbody.senderId === txbody.recipientId) {
+      beExchangeAsset.beExchangeNumber = "0";
+    } else {
+      beExchangeAsset.beExchangeNumber = this.__calcBeExchangeNumber(
+        beExchangeAsset.toExchangeNumber,
+        beExchangeAsset.exchangeAsset.exchangeRate,
+        bfchainCore,
+      );
+    }
     return await bfchainCore.transaction.createTransactionWithoutSignature<BeExchangeAssetTransaction>(
       BeExchangeAssetTransactionFactory,
       txbody,

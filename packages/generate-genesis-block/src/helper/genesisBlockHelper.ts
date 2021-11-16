@@ -7,6 +7,8 @@ import {
   TransactionInBlock,
   GenesisBlockFactory,
   TransferAssetTransaction,
+  IssueEntityTransaction,
+  DestoryEntityTransaction,
   BlockBaseStatisticsHelper,
   BFChainCore,
 } from "@bfchain/core";
@@ -496,33 +498,34 @@ export class MyGenesisBlock {
       );
     });
     statistics.bindApplyTransactionEventEmiter(eventEmitter, statisticsInfo);
+    const { transactionHelper, chainAssetInfoHelper } = bfchainCore;
+    const chainAssetType = bfchainCore.config.assetType;
     for (let i = 0; i < txWithIndexList.length; i++) {
       const { index, trs } = txWithIndexList[i];
       const { senderId, recipientId, type, fee, fromMagic } = trs;
-      const assetType = bfchainCore.config.assetType;
       let amount = "0";
-      if (type === bfchainCore.transactionHelper.TRANSFER_ASSET) {
+      if (type === transactionHelper.TRANSFER_ASSET) {
         amount = (trs as TransferAssetTransaction).asset.transferAsset.amount;
       }
-      const chainAssetInfo = bfchainCore.chainAssetInfoHelper.getAssetInfo(fromMagic, assetType);
+      const chainAssetInfo = chainAssetInfoHelper.getAssetInfo(fromMagic, chainAssetType);
       statisticsInfo.initAssetStatistic(chainAssetInfo, count);
       const assetChanges: any[] = [];
-      const key = `${senderId}_${fromMagic}_${assetType}`;
+      const key = `${senderId}_${fromMagic}_${chainAssetType}`;
       const totalSpend = BigInt("-" + amount) + BigInt("-" + fee);
       this.setAccountAsset(key, totalSpend);
       assetChanges[assetChanges.length] = {
         accountType: TRANSACTION_ASSET_CHANGE_ACCOUNT_TYPE.SENDER,
         magic: fromMagic,
-        assetType,
+        assetType: chainAssetType,
         assetNumber: this.getAccountAsset(key),
       };
       if (recipientId) {
-        const rkey = `${recipientId}_${fromMagic}_${assetType}`;
+        const rkey = `${recipientId}_${fromMagic}_${chainAssetType}`;
         this.setAccountAsset(rkey, BigInt(amount));
         assetChanges[assetChanges.length] = {
           accountType: TRANSACTION_ASSET_CHANGE_ACCOUNT_TYPE.RECIPIENT,
           magic: fromMagic,
-          assetType,
+          assetType: chainAssetType,
           assetNumber: this.getAccountAsset(rkey),
         };
       }
