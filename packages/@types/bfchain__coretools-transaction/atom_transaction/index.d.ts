@@ -28,3 +28,5 @@ export * from "./issueEntity";
 export * from "./destoryEntity";
 export * from "./toExchangeSpecialAsset";
 export * from "./beExchangeSpecialAsset";
+export * from "./toExchangeAny";
+export * from "./beExchangeAny";
