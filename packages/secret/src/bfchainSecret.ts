@@ -6,8 +6,13 @@ import {
 } from "./helper";
 
 export class BFChainSecret {
-  mnemonic = new Mnemonic(this.cryptoHelper);
-  constructor(private cryptoHelper: BFChainCore.CryptoHelperInterface) {}
+  private __cryptoHelper: BFChainCore.CryptoHelperInterface;
+  private __mnemonic: Mnemonic;
+
+  constructor(cryptoHelper: BFChainCore.CryptoHelperInterface) {
+    this.__cryptoHelper = cryptoHelper;
+    this.__mnemonic = new Mnemonic(this.__cryptoHelper);
+  }
 
   /**
    * 主密码是否合法
@@ -15,7 +20,7 @@ export class BFChainSecret {
    * @param secret
    */
   async isValidSecret(secret: string) {
-    return await this.mnemonic.isValid(secret);
+    return await this.__mnemonic.isValid(secret);
   }
 
   /**
@@ -36,7 +41,7 @@ export class BFChainSecret {
       for (const key in params) {
         optionStr += params[key];
       }
-      cryptoOptStr = await this.cryptoHelper.md5().update(optionStr).digest("hex");
+      cryptoOptStr = await this.__cryptoHelper.md5().update(optionStr).digest("hex");
       const pattern = /.{4}/g;
       const cryptoArray = cryptoOptStr.match(pattern);
       if (cryptoArray && cryptoArray.length > 0) {
@@ -45,7 +50,10 @@ export class BFChainSecret {
       cryptoOptStr += divide;
     }
 
-    const password = await this.mnemonic.generateMnemonic(256, SECRET_LANGUAGE_WORDS_MAP.get(lang));
+    const password = await this.__mnemonic.generateMnemonic(
+      256,
+      SECRET_LANGUAGE_WORDS_MAP.get(lang),
+    );
 
     return cryptoOptStr + password;
   }

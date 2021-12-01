@@ -7,8 +7,6 @@ import {
   TransactionInBlock,
   GenesisBlockFactory,
   TransferAssetTransaction,
-  IssueEntityTransaction,
-  DestoryEntityTransaction,
   BlockBaseStatisticsHelper,
   BFChainCore,
 } from "@bfchain/core";

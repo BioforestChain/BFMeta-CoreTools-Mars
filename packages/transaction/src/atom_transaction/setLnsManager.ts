@@ -15,7 +15,7 @@ class MySetLnsManager extends TransactionBase<SetLnsManagerTransaction> {
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
     const txbody = this.getTransactionBody({
-      version: argv.version || 1,
+      version: argv.version || bfchainCore.config.version,
       type: bfchainCore.transactionHelper.SET_LNS_MANAGER,
       senderId: address,
       senderPublicKey: publicKey,
@@ -57,7 +57,7 @@ class MySetLnsManager extends TransactionBase<SetLnsManagerTransaction> {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
       await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
     const txbody = this.getTransactionBody({
-      version: argv.version || 1,
+      version: argv.version || bfchainCore.config.version,
       type: bfchainCore.transactionHelper.SET_LNS_MANAGER,
       senderId: address,
       senderPublicKey: publicKey,

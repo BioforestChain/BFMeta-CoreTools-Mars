@@ -16,7 +16,7 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
     const beExchangeAny = asset.beExchangeAny;
     const txbody = this.getTransactionBody({
-      version: argv.version || 1,
+      version: argv.version || bfchainCore.config.version,
       type: bfchainCore.transactionHelper.BE_EXCHANGE_ANY,
       senderId: address,
       senderPublicKey: publicKey,
@@ -85,7 +85,7 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
       await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
     const txbody = this.getTransactionBody({
-      version: argv.version || 1,
+      version: argv.version || bfchainCore.config.version,
       type: bfchainCore.transactionHelper.BE_EXCHANGE_ANY,
       senderId: address,
       senderPublicKey: publicKey,

@@ -69,7 +69,7 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
     const txbody = this.getTransactionBody({
-      version: argv.version || 1,
+      version: argv.version || bfchainCore.config.version,
       type: bfchainCore.transactionHelper.GRAB_ASSET,
       senderId: address,
       senderPublicKey: publicKey,
@@ -127,7 +127,7 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
       await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
     const txbody = this.getTransactionBody({
-      version: argv.version || 1,
+      version: argv.version || bfchainCore.config.version,
       type: bfchainCore.transactionHelper.GRAB_ASSET,
       senderId: address,
       senderPublicKey: publicKey,

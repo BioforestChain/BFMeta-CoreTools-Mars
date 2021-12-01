@@ -16,7 +16,7 @@ class MyRegisterChain extends TransactionBase<RegisterChainTransaction> {
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
     const txbody = this.getTransactionBody({
-      version: argv.version || 1,
+      version: argv.version || bfchainCore.config.version,
       type: bfchainCore.transactionHelper.REGISTER_CHAIN,
       senderId: address,
       senderPublicKey: publicKey,
@@ -58,7 +58,7 @@ class MyRegisterChain extends TransactionBase<RegisterChainTransaction> {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
       await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
     const txbody = this.getTransactionBody({
-      version: argv.version || 1,
+      version: argv.version || bfchainCore.config.version,
       type: bfchainCore.transactionHelper.REGISTER_CHAIN,
       senderId: address,
       senderPublicKey: publicKey,
