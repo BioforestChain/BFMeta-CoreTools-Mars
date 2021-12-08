@@ -9,7 +9,11 @@ import {
 class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
   async getTransactionWithoutSignature(
     argv: BFChainCoreTools.MyTransactionOptions,
-    asset: BFChainCore.BeExchangeAssetAssetJSON,
+    asset: {
+      beExchangeAsset: Omit<BFChainCore.BeExchangeAssetJSON, "beExchangeNumber"> & {
+        beExchangeNumber?: string;
+      };
+    },
     bfchainCore: BFChainCore,
   ) {
     const publicKey = argv.publicKey;
@@ -42,19 +46,28 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
       },
     });
 
-    if (txbody.senderId === txbody.recipientId) {
-      beExchangeAsset.beExchangeNumber = "0";
-    } else {
-      beExchangeAsset.beExchangeNumber = this.__calcBeExchangeNumber(
-        beExchangeAsset.toExchangeNumber,
-        beExchangeAsset.exchangeAsset.exchangeRate,
-        bfchainCore,
-      );
+    let beExchangeNumber = "0";
+    if (txbody.senderId !== txbody.recipientId) {
+      if (beExchangeAsset.beExchangeNumber) {
+        beExchangeNumber = beExchangeAsset.beExchangeNumber;
+      } else {
+        beExchangeNumber = this.__calcBeExchangeNumber(
+          beExchangeAsset.toExchangeNumber,
+          beExchangeAsset.exchangeAsset.exchangeRate,
+          bfchainCore,
+        );
+      }
     }
+
     return await bfchainCore.transaction.createTransactionWithoutSignature<BeExchangeAssetTransaction>(
       BeExchangeAssetTransactionFactory,
       txbody,
-      asset,
+      {
+        beExchangeAsset: {
+          ...beExchangeAsset,
+          beExchangeNumber,
+        },
+      },
     );
   }
 
@@ -73,7 +86,9 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
 
   async generateBeExchangeAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
-    beExchangeAsset: BFChainCore.BeExchangeAssetJSON,
+    beExchangeAsset: Omit<BFChainCore.BeExchangeAssetJSON, "beExchangeNumber"> & {
+      beExchangeNumber?: string;
+    },
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     ciphertext?: string,
@@ -106,14 +121,18 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
         value: beExchangeAsset.transactionSignature,
       },
     });
-    if (txbody.senderId === txbody.recipientId) {
-      beExchangeAsset.beExchangeNumber = "0";
-    } else {
-      beExchangeAsset.beExchangeNumber = this.__calcBeExchangeNumber(
-        beExchangeAsset.toExchangeNumber,
-        beExchangeAsset.exchangeAsset.exchangeRate,
-        bfchainCore,
-      );
+
+    let beExchangeNumber = "0";
+    if (txbody.senderId !== txbody.recipientId) {
+      if (beExchangeAsset.beExchangeNumber) {
+        beExchangeNumber = beExchangeAsset.beExchangeNumber;
+      } else {
+        beExchangeNumber = this.__calcBeExchangeNumber(
+          beExchangeAsset.toExchangeNumber,
+          beExchangeAsset.exchangeAsset.exchangeRate,
+          bfchainCore,
+        );
+      }
     }
     if (beExchangeAsset.exchangeAsset.cipherPublicKeys.length > 0) {
       if (!ciphertext) {
@@ -131,7 +150,10 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
       BeExchangeAssetTransactionFactory,
       txbody,
       {
-        beExchangeAsset,
+        beExchangeAsset: {
+          ...beExchangeAsset,
+          beExchangeNumber,
+        },
       },
       keypair,
       secondKeypair,

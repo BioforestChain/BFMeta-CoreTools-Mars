@@ -9,7 +9,11 @@ import {
 class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
   async getTransactionWithoutSignature(
     argv: BFChainCoreTools.MyTransactionOptions,
-    asset: BFChainCore.BeExchangeAnyAssetJSON,
+    asset: {
+      beExchangeAny: Omit<BFChainCore.BeExchangeAnyJSON, "beExchangeAssetPrealnum"> & {
+        beExchangeAssetPrealnum?: string;
+      };
+    },
     bfchainCore: BFChainCore,
   ) {
     const publicKey = argv.publicKey;
@@ -41,24 +45,33 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
         value: beExchangeAny.transactionSignature,
       },
     });
-    if (txbody.senderId === txbody.recipientId) {
-      beExchangeAny.beExchangeAssetPrealnum = "0";
-    } else {
+
+    let beExchangeAssetPrealnum = "0";
+    if (txbody.senderId !== txbody.recipientId) {
       const { exchangeAny } = beExchangeAny;
-      const { assetExchangeWeightRatio } = exchangeAny;
-      if (assetExchangeWeightRatio) {
-        beExchangeAny.beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
-          exchangeAny.toExchangeAssetPrealnum,
-          assetExchangeWeightRatio,
-          bfchainCore,
-        );
+      if (exchangeAny.beExchangeAssetPrealnum) {
+        beExchangeAssetPrealnum = exchangeAny.beExchangeAssetPrealnum;
+      } else {
+        const { assetExchangeWeightRatio } = exchangeAny;
+        if (assetExchangeWeightRatio) {
+          beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
+            beExchangeAny.toExchangeAssetPrealnum,
+            assetExchangeWeightRatio,
+            bfchainCore,
+          );
+        }
       }
     }
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<BeExchangeAnyTransaction>(
       BeExchangeAnyTransactionFactory,
       txbody,
-      asset,
+      {
+        beExchangeAny: {
+          ...beExchangeAny,
+          beExchangeAssetPrealnum,
+        },
+      },
     );
   }
 
@@ -77,7 +90,9 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
 
   async generateBeExchangeAny(
     argv: BFChainCoreTools.MyTransactionArgv,
-    beExchangeAny: BFChainCore.BeExchangeAnyJSON,
+    beExchangeAny: Omit<BFChainCore.BeExchangeAnyJSON, "beExchangeAssetPrealnum"> & {
+      beExchangeAssetPrealnum?: string;
+    },
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     ciphertext?: string,
@@ -111,16 +126,19 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
       },
     });
     const { exchangeAny } = beExchangeAny;
-    if (txbody.senderId === txbody.recipientId) {
-      beExchangeAny.beExchangeAssetPrealnum = "0";
-    } else {
-      const { assetExchangeWeightRatio } = exchangeAny;
-      if (assetExchangeWeightRatio) {
-        beExchangeAny.beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
-          exchangeAny.toExchangeAssetPrealnum,
-          assetExchangeWeightRatio,
-          bfchainCore,
-        );
+    let beExchangeAssetPrealnum = "0";
+    if (txbody.senderId !== txbody.recipientId) {
+      if (exchangeAny.beExchangeAssetPrealnum) {
+        beExchangeAssetPrealnum = exchangeAny.beExchangeAssetPrealnum;
+      } else {
+        const { assetExchangeWeightRatio } = exchangeAny;
+        if (assetExchangeWeightRatio) {
+          beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
+            beExchangeAny.toExchangeAssetPrealnum,
+            assetExchangeWeightRatio,
+            bfchainCore,
+          );
+        }
       }
     }
     if (exchangeAny.cipherPublicKeys.length > 0) {
@@ -139,7 +157,10 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
       BeExchangeAnyTransactionFactory,
       txbody,
       {
-        beExchangeAny,
+        beExchangeAny: {
+          ...beExchangeAny,
+          beExchangeAssetPrealnum,
+        },
       },
       keypair,
       secondKeypair,
