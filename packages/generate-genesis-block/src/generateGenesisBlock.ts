@@ -75,9 +75,11 @@ export class GenerateGenesisBlock {
       this.__baseData.tpowOfWorkExemptionBlocks = this.__tpowOfWorkExemptionBlocks;
     }
 
-    const { forgeInterval } = this.__baseData;
+    const { forgeInterval, maxTPSPerBlock } = this.__baseData;
 
     this.__baseData.maxApplyAndConfirmedBlockHeightDiff = (3600 * 24 * 30) / forgeInterval;
+
+    this.__baseData.maxVotesPerBlock = maxTPSPerBlock * forgeInterval;
   }
 
   private async genesisSecret() {
