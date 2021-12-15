@@ -72,6 +72,10 @@ export const testnet: BFChainCore.GenesisAssetJSON = {
   // 难度豁免，默认 57，生成子链时允许配置，是正整数
   newDelegates: [],
   nextRoundDelegates: [],
+  maxMultipleOfEntityAndMainAsset: {
+    numerator: "100000",
+    denominator: "1",
+  },
 };
 
 export const mainnet: BFChainCore.GenesisAssetJSON = {
@@ -143,4 +147,8 @@ export const mainnet: BFChainCore.GenesisAssetJSON = {
   rate: "0",
   newDelegates: [],
   nextRoundDelegates: [],
+  maxMultipleOfEntityAndMainAsset: {
+    numerator: "100000",
+    denominator: "1",
+  },
 };
