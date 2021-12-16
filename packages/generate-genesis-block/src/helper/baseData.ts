@@ -21,6 +21,8 @@ export const testnet: BFChainCore.GenesisAssetJSON = {
   consessusBeforeSyncBlockDiff: 7,
   maxDelegateTxsPerRound: 10,
   maxGrabTimesOfGiftAsset: 1000000,
+  maxVotesPerBlock: 0,
+  voteMinChainAsset: "0",
   issueAssetMinChainAsset: "5000000000000",
   maxMultipleOfAssetAndMainAsset: {
     numerator: "100000",
@@ -96,6 +98,8 @@ export const mainnet: BFChainCore.GenesisAssetJSON = {
   consessusBeforeSyncBlockDiff: 7,
   maxDelegateTxsPerRound: 10,
   maxGrabTimesOfGiftAsset: 1000000,
+  maxVotesPerBlock: 0,
+  voteMinChainAsset: "0",
   issueAssetMinChainAsset: "5000000000000",
   maxMultipleOfAssetAndMainAsset: {
     numerator: "100000",
