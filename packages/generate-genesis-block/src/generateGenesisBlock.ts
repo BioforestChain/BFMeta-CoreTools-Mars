@@ -3,7 +3,6 @@ import { myGenesisBlock } from "./helper";
 import { BaseHelper, testnet, mainnet } from "./helper";
 import { BFChainSecret, SECRET_LANGUAGE_TYPE } from "@bfchain/coretools-secret";
 import { BNID_TYPE, BFChainCore } from "@bfchain/core";
-import { sleep } from "@bfchain/util";
 
 const baseHelper = new BaseHelper();
 const config = baseHelper.getConfig();
@@ -158,8 +157,7 @@ export class GenerateGenesisBlock {
     this.__baseData = baseData;
     const { __secretLanguage: secretLanguage, bfchainCore } = this;
 
-    bfchainCore.patchInstaller.changeHeight(1);
-    await sleep(1000);
+    await bfchainCore.patchInstaller.changeHeight(Number.MAX_SAFE_INTEGER);
 
     const genesisSecret = await this.genesisSecret();
     const delegatesSecret = await this.delegatesSecret();

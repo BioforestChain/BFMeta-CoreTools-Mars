@@ -1,4 +1,5 @@
 import { BNID_TYPE } from "@bfchain/core";
+import { sleep } from "@bfchain/util";
 import { ChainLicense } from "@bfchain/license";
 import { BFChainGenesisInfo, FORGE_INTERVAL, BaseHelper } from "@bfchain/coretools";
 
