@@ -1,8 +1,8 @@
 import type {} from "@bfchain/coretools-typings";
 
-import "./@types";
+import type {} from "@bfchain/coretools-helper-core";
 
-export * from "./helper/coreHelper";
+import "./@types";
 
 export * from "./helper/constants";
 

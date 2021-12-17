@@ -2,7 +2,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { LicenseCreater } from "@bfchain/license";
 import { TRANSACTION_TYPES_BASE } from "@bfchain/core";
-import { NodeJsCryptoHelper, NodeJsKeypairHelper } from "@bfchain/coretools-generate-genesis-block";
+import { NodeJsCryptoHelper, NodeJsKeypairHelper } from "@bfchain/coretools-helper-core";
 
 const secretPath = path.resolve(process.cwd(), "./genesisSecrets");
 const licenseJsonPath = path.resolve(process.cwd(), "./genesisInfosJson");

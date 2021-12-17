@@ -1,4 +1,13 @@
 declare namespace BFChainCoreTools {
+  type BlockInfoModel = {
+    chainName: string;
+    assetType: string;
+    magic: string;
+    blockPerRound: number;
+    forgeInterval: number;
+    signature: string;
+  };
+
   type LicenseConfigOptions = {
     companyName?: string;
     creditNum?: string;

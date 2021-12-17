@@ -1,23 +1,9 @@
-import { BFChainCoreFactory, ConfigHelper, PARITY_BIT_MAPPING } from "@bfchain/core";
-import { NodeJsCryptoHelper, NodeJsKeypairHelper, Ed2curveHelper } from "./coreHelper";
+import { PARITY_BIT_MAPPING } from "@bfchain/core";
 import { config } from "./config";
 
 export class BaseHelper {
   getConfig() {
     return config;
-  }
-
-  getBFChainCoreFactory(
-    netType: string,
-    genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON>,
-  ) {
-    return BFChainCoreFactory({
-      config: new ConfigHelper(genesisBlock, netType),
-      Buffer: Buffer as any,
-      cryptoHelper: NodeJsCryptoHelper,
-      keypairHelper: NodeJsKeypairHelper,
-      ed2curveHelper: Ed2curveHelper,
-    });
   }
 
   /**

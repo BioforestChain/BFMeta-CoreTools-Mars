@@ -1,7 +1,9 @@
 import * as fs from "fs";
 import * as path from "path";
+import { Reader } from "@bfchain/protobuf";
 import { GENESIS_INFO_FILE_SUFFIX } from "./genesisInfo.constants";
-import { BNID_TYPE, GenesisBlock } from "@bfchain/core";
+import { BNID_TYPE, BFChainCore } from "@bfchain/core";
+import { CoreHelper } from "@bfchain/coretools-helper-core";
 
 const defaultPath = path.resolve(__dirname, "./genesisInfos");
 
@@ -12,6 +14,8 @@ export class BFChainGenesisInfo {
   private __blockPerRound = 57;
   private __forgeInterval = 128;
   private __fileSuffix = GENESIS_INFO_FILE_SUFFIX.FILE_JS;
+
+  private __core: BFChainCore;
 
   constructor(options?: BFChainCoreTools.ConfigOptions) {
     if (options) {
@@ -24,6 +28,22 @@ export class BFChainGenesisInfo {
       blockPerRound && (this.__blockPerRound = Number(blockPerRound));
       fileSuffix && (this.__fileSuffix = fileSuffix);
     }
+
+    const coreHelper = new CoreHelper();
+    this.__core = coreHelper.getBFChainCoreFactory("testnet", {
+      asset: {
+        genesisAsset: {
+          chainName: "bfchain",
+          assetType: "BFT",
+          magic: "E00EI",
+          bnid: BNID_TYPE.TESTNET,
+          rewardPerBlock: {
+            heights: [1],
+            rewards: ["888", "0"],
+          },
+        },
+      },
+    } as any);
   }
 
   getGenesisBlockName(
@@ -54,7 +74,7 @@ export class BFChainGenesisInfo {
     return files;
   }
 
-  private __readGenesisBlock(genesisBlockPath: string) {
+  private async __readGenesisBlock(genesisBlockPath: string) {
     const genesisBlockData = fs.readFileSync(genesisBlockPath);
     if (!genesisBlockData) {
       throw new Error(`Failed to get genesisBlock, ${genesisBlockPath}`);
@@ -68,7 +88,20 @@ export class BFChainGenesisInfo {
       if (genesisBlockObj.type !== "Buffer") {
         throw new Error(`GenesisBlock must be a buffer ${genesisBlockPath}`);
       }
-      genesisBlock = GenesisBlock.decode(Buffer.from(genesisBlockObj));
+
+      const bytes = Buffer.from(genesisBlockObj);
+      const reader = new Reader(bytes);
+      reader.uint32();
+      const version = reader.uint32(); // version
+
+      const height = await this.__core.patchInstaller.getPatchEffectiveAfterHeightByVersion(
+        version,
+      );
+      await this.__core.patchInstaller.changeHeight(height);
+
+      genesisBlock = this.__core.block
+        .parseBytesToSomeBlock(bytes)
+        .toJSON() as BFChainCore.GenesisBlockJSON;
     } else {
       genesisBlock = JSON.parse(blockString);
     }
@@ -102,7 +135,7 @@ export class BFChainGenesisInfo {
     return genesisBlockLicense;
   }
 
-  getGenesisInfo(rootPath = defaultPath, suffix = this.__fileSuffix) {
+  async getGenesisInfo(rootPath = defaultPath, suffix = this.__fileSuffix) {
     const { __chainName: chainName } = this;
     if (
       suffix !== GENESIS_INFO_FILE_SUFFIX.FILE_JS &&
@@ -118,7 +151,7 @@ export class BFChainGenesisInfo {
     if (!fs.existsSync(genesisBlockPath)) {
       throw new Error(`Genesis block not exists, ${genesisBlockName}`);
     }
-    const genesisBlock = this.__readGenesisBlock(genesisBlockPath);
+    const genesisBlock = await this.__readGenesisBlock(genesisBlockPath);
     const blockChainName = genesisBlock.asset.genesisAsset.chainName.toLowerCase();
     if (blockChainName !== chainName) {
       throw new Error(

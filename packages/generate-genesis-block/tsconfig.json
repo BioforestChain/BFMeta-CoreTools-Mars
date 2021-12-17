@@ -11,7 +11,6 @@
     "src/helper/baseHelper.ts",
     "src/helper/config.ts",
     "src/helper/constants.ts",
-    "src/helper/coreHelper.ts",
     "src/helper/genesisBlockHelper.ts",
     "src/helper/heights.ts",
     "src/helper/index.ts",
@@ -21,6 +20,9 @@
     "src/scripts/transferToBuffer.ts"
   ],
   "references": [
+    {
+      "path": "../helper-core/tsconfig.json"
+    },
     {
       "path": "../secret/tsconfig.json"
     },

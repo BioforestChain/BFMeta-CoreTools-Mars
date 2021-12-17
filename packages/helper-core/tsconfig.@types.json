@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig",
+  "mixin": [
+    "./tsconfig.json",
+    "../../config/tsconfig_base/base.tsconfig.@types.json"
+  ],
+  "compilerOptions": {
+    "declarationDir": "../@types/bfchain__coretools-helper-core",
+    "declaration": true,
+    "outDir": "../../.cache/helper-core",
+    "tsBuildInfoFile": "../../.cache/helper-core/@types.tsbuildinfo",
+    "declarationMap": false
+  },
+  "references": [
+    {
+      "path": "../typings/tsconfig.@types.json"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { BNID_TYPE, GIFT_DISTRIBUTION_RULE } from "@bfchain/core";
-import { BFChainGenesisInfo, FORGE_INTERVAL, BaseHelper, myGiftAsset } from "@bfchain/coretools";
+import { BFChainGenesisInfo, FORGE_INTERVAL, CoreHelper, myGiftAsset } from "@bfchain/coretools";
 import type {} from "@bfchain/coretools";
 
 (async () => {
@@ -11,13 +11,13 @@ import type {} from "@bfchain/coretools";
     forgeInterval: FORGE_INTERVAL["10_SECONDS"],
   };
 
-  const baseHelper = new BaseHelper();
+  const coreHelper = new CoreHelper();
 
   const bfchainGenesisBlock = new BFChainGenesisInfo(configOptions);
 
-  const { genesisBlock, license } = bfchainGenesisBlock.getGenesisInfo();
+  const { genesisBlock, license } = await bfchainGenesisBlock.getGenesisInfo();
 
-  const bfchainCore = baseHelper.getBFChainCoreFactory("testnet", genesisBlock);
+  const bfchainCore = coreHelper.getBFChainCoreFactory("testnet", genesisBlock);
 
   const secret = "qqq";
 

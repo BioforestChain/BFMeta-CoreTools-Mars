@@ -1,8 +1,9 @@
 import * as path from "path";
 import { myGenesisBlock } from "./helper";
 import { BaseHelper, testnet, mainnet } from "./helper";
-import { BFChainSecret, SECRET_LANGUAGE_TYPE } from "@bfchain/coretools-secret";
 import { BNID_TYPE, BFChainCore } from "@bfchain/core";
+import { CoreHelper } from "@bfchain/coretools-helper-core";
+import { BFChainSecret, SECRET_LANGUAGE_TYPE } from "@bfchain/coretools-secret";
 
 const baseHelper = new BaseHelper();
 const config = baseHelper.getConfig();
@@ -24,6 +25,8 @@ export class GenerateGenesisBlock {
 
   private __genesisSecret!: string;
   private __delegatesSecret!: string[];
+
+  private __coreHelper = new CoreHelper();
 
   constructor(options?: BFChainCoreTools.GenerateBlockConfigOptins) {
     if (options) {
@@ -118,7 +121,7 @@ export class GenerateGenesisBlock {
 
   get bfchainCore() {
     if (!this.__bfchainCore) {
-      this.__bfchainCore = baseHelper.getBFChainCoreFactory(this.__netType, {
+      this.__bfchainCore = this.__coreHelper.getBFChainCoreFactory(this.__netType, {
         version: 1,
         asset: {
           genesisAsset: this.__baseData,
