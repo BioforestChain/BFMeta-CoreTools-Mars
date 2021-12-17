@@ -12,10 +12,10 @@ export declare class BFChainGenesisInfo {
     getGenesisBlockLicenseName(options: Pick<Required<BFChainCoreTools.ConfigOptions>, "bnidType" | "chainAssetType" | "blockPerRound" | "forgeInterval">): string;
     getGenesisBlockList(rootPath?: string): string[];
     private __readGenesisBlock;
-    getGenesisBlockFile(genesisBlockName: string, rootPath?: string): Promise<BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON>>;
+    getGenesisBlockFile(genesisBlockName: string, rootPath?: string): BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON>;
     private __readGenesisBlockLicense;
-    getGenesisInfo(rootPath?: string, suffix?: GENESIS_INFO_FILE_SUFFIX): Promise<{
+    getGenesisInfo(rootPath?: string, suffix?: GENESIS_INFO_FILE_SUFFIX): {
         license: BFChainLicense.LicenseJSON;
         genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON>;
-    }>;
+    };
 }

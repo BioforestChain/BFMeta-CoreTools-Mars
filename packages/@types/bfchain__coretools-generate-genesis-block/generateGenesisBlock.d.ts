@@ -1,5 +1,5 @@
-import { BFChainSecret } from "@bfchain/coretools-secret";
 import { BFChainCore } from "@bfchain/core";
+import { BFChainSecret } from "@bfchain/coretools-secret";
 export declare class GenerateGenesisBlock {
     private __netType;
     private __useLocalSecret;
@@ -13,12 +13,13 @@ export declare class GenerateGenesisBlock {
     private __bfchainSecret;
     private __genesisSecret;
     private __delegatesSecret;
+    private __coreHelper;
     constructor(options?: BFChainCoreTools.GenerateBlockConfigOptins);
     private genesisSecret;
     private delegatesSecret;
     get bfchainCore(): BFChainCore;
     get bfchainSecret(): BFChainSecret;
-    generateGenesisBlock(baseData?: BFChainCore.GenesisAssetJSON, blockPerRound?: number, forgeInterval?: number, beginEpochTime?: number, tpowOfWorkExemptionBlocks?: number): Promise<{
+    generateGenesisBlock(baseData?: BFChainCore.GenesisAssetJSON, blockPerRound?: number, forgeInterval?: number, beginEpochTime?: number, tpowOfWorkExemptionBlocks?: number, maxVotesPerBlock?: number, autoCalcMaxVotesPerBlock?: boolean): Promise<{
         genesisBlock: import("@bfchain/core").GenesisBlock;
         allAccount: {
             genesisAccount: BFChainCoreTools.AccountModel;

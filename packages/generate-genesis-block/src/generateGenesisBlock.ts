@@ -148,6 +148,8 @@ export class GenerateGenesisBlock {
     forgeInterval?: number,
     beginEpochTime?: number,
     tpowOfWorkExemptionBlocks?: number,
+    maxVotesPerBlock?: number,
+    autoCalcMaxVotesPerBlock = true,
   ) {
     baseData.magic = this.__baseData.magic;
     blockPerRound && (baseData.blockPerRound = blockPerRound);
@@ -155,8 +157,19 @@ export class GenerateGenesisBlock {
       baseData.forgeInterval = forgeInterval;
       baseData.maxApplyAndConfirmedBlockHeightDiff = (3600 * 24 * 30) / forgeInterval;
     }
-    beginEpochTime && (baseData.beginEpochTime = beginEpochTime);
-    tpowOfWorkExemptionBlocks && (baseData.tpowOfWorkExemptionBlocks = tpowOfWorkExemptionBlocks);
+    if (beginEpochTime !== undefined) {
+      baseData.beginEpochTime = beginEpochTime;
+    }
+    if (tpowOfWorkExemptionBlocks !== undefined) {
+      baseData.tpowOfWorkExemptionBlocks = tpowOfWorkExemptionBlocks;
+    }
+    if (maxVotesPerBlock !== undefined) {
+      baseData.maxVotesPerBlock = maxVotesPerBlock;
+    } else {
+      if (autoCalcMaxVotesPerBlock) {
+        baseData.maxVotesPerBlock = baseData.maxTPSPerBlock * baseData.forgeInterval;
+      }
+    }
     this.__baseData = baseData;
     const { __secretLanguage: secretLanguage, bfchainCore } = this;
 

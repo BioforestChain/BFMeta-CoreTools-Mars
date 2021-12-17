@@ -387,7 +387,6 @@ export class MyGenesisBlock {
     bfchainCore: BFChainCore,
   ) {
     baseData.bnid === "b" && (this.netType = "mainnet");
-    baseData.maxVotesPerBlock = baseData.forgeInterval * baseData.maxTPSPerBlock;
     const bfchainSecret = new BFChainSecret(bfchainCore.cryptoHelper);
     let genesisSecret = argv.genesisSecret;
     let delegatesSecret = argv.delegatesSecret;
