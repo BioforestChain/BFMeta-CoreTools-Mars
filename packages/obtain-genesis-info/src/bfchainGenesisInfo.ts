@@ -76,7 +76,7 @@ export class BFChainGenesisInfo {
     return files;
   }
 
-  private async __readGenesisBlock(genesisBlockPath: string) {
+  private __readGenesisBlock(genesisBlockPath: string) {
     const genesisBlockData = fs.readFileSync(genesisBlockPath);
     if (!genesisBlockData) {
       throw new Error(`Failed to get genesisBlock, ${genesisBlockPath}`);
@@ -84,26 +84,7 @@ export class BFChainGenesisInfo {
     let genesisBlock!: BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON>;
     const blockString = genesisBlockData.toString();
     if (genesisBlockPath.endsWith(GENESIS_INFO_FILE_SUFFIX.FILE_JS)) {
-      const genesisBlockObj = new Function(
-        "return " + blockString.slice(blockString.indexOf("= {") + 2),
-      )();
-      if (genesisBlockObj.type !== "Buffer") {
-        throw new Error(`GenesisBlock must be a buffer ${genesisBlockPath}`);
-      }
-
-      const bytes = Buffer.from(genesisBlockObj);
-      const reader = new Reader(bytes);
-      reader.uint32();
-      const version = reader.uint32(); // version
-
-      const height = await this.__core.patchInstaller.getPatchEffectiveAfterHeightByVersion(
-        version,
-      );
-      await this.__core.patchInstaller.changeHeight(height);
-
-      genesisBlock = this.__core.block
-        .parseBytesToSomeBlock(bytes)
-        .toJSON() as BFChainCore.GenesisBlockJSON;
+      throw new Error("QAQ");
     } else {
       genesisBlock = JSON.parse(blockString);
     }
@@ -137,7 +118,7 @@ export class BFChainGenesisInfo {
     return genesisBlockLicense;
   }
 
-  async getGenesisInfo(rootPath = defaultPath, suffix = this.__fileSuffix) {
+  getGenesisInfo(rootPath = defaultPath, suffix = this.__fileSuffix) {
     const { __chainName: chainName } = this;
     if (
       suffix !== GENESIS_INFO_FILE_SUFFIX.FILE_JS &&
@@ -153,7 +134,7 @@ export class BFChainGenesisInfo {
     if (!fs.existsSync(genesisBlockPath)) {
       throw new Error(`Genesis block not exists, ${genesisBlockName}`);
     }
-    const genesisBlock = await this.__readGenesisBlock(genesisBlockPath);
+    const genesisBlock = this.__readGenesisBlock(genesisBlockPath);
     const blockChainName = genesisBlock.asset.genesisAsset.chainName.toLowerCase();
     if (blockChainName !== chainName) {
       throw new Error(
