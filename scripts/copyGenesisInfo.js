@@ -3,7 +3,8 @@ const fs = require("fs");
 const path = require("path");
 const { removeFiles, copyFile } = require("./copyFile");
 
-const sourceRootPath = path.resolve(__dirname, "../genesisInfos");
+// const sourceRootPath = path.resolve(__dirname, "../genesisInfos");
+const sourceRootPath = path.resolve(__dirname, "../genesisInfosJson");
 const targetRootPath = path.resolve(
   __dirname,
   "../packages/obtain-genesis-info/build/cjs/genesisInfos",

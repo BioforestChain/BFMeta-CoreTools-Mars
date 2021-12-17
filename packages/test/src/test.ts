@@ -6,11 +6,11 @@ import type {} from "@bfchain/coretools";
 
 (async () => {
   const configOptions: BFChainCoreTools.ConfigOptions = {
-    bnidType: BNID_TYPE.MAINNET,
+    bnidType: BNID_TYPE.TESTNET,
     chainName: "bfchain",
     chainAssetType: "bft",
     blockPerRound: 57,
-    forgeInterval: FORGE_INTERVAL["128_SECONDS"],
+    forgeInterval: FORGE_INTERVAL["10_SECONDS"],
   };
 
   const coreHelper = new CoreHelper();

@@ -1,5 +1,6 @@
 import "@bfchain/coretools-typings";
 import "./@types";
+export * from "@bfchain/coretools-helper";
 export * from "@bfchain/coretools-secret";
 export * from "@bfchain/coretools-transaction";
 export * from "@bfchain/coretools-generate-genesis-block";

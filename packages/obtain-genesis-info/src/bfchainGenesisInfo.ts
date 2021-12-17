@@ -13,7 +13,9 @@ export class BFChainGenesisInfo {
   private __chainAssetType = "bft";
   private __blockPerRound = 57;
   private __forgeInterval = 128;
-  private __fileSuffix = GENESIS_INFO_FILE_SUFFIX.FILE_JS;
+  // FIXME: 临时改成读取 json 文件
+  // private __fileSuffix = GENESIS_INFO_FILE_SUFFIX.FILE_JS;
+  private __fileSuffix = GENESIS_INFO_FILE_SUFFIX.FILE_JSON;
 
   private __core: BFChainCore;
 
@@ -172,4 +174,103 @@ export class BFChainGenesisInfo {
       genesisBlock,
     };
   }
+
+  // private async __readGenesisBlock(genesisBlockPath: string) {
+  //   const genesisBlockData = fs.readFileSync(genesisBlockPath);
+  //   if (!genesisBlockData) {
+  //     throw new Error(`Failed to get genesisBlock, ${genesisBlockPath}`);
+  //   }
+  //   let genesisBlock!: BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON>;
+  //   const blockString = genesisBlockData.toString();
+  //   if (genesisBlockPath.endsWith(GENESIS_INFO_FILE_SUFFIX.FILE_JS)) {
+  //     const genesisBlockObj = new Function(
+  //       "return " + blockString.slice(blockString.indexOf("= {") + 2),
+  //     )();
+  //     if (genesisBlockObj.type !== "Buffer") {
+  //       throw new Error(`GenesisBlock must be a buffer ${genesisBlockPath}`);
+  //     }
+
+  //     const bytes = Buffer.from(genesisBlockObj);
+  //     const reader = new Reader(bytes);
+  //     reader.uint32();
+  //     const version = reader.uint32(); // version
+
+  //     const height = await this.__core.patchInstaller.getPatchEffectiveAfterHeightByVersion(
+  //       version,
+  //     );
+  //     await this.__core.patchInstaller.changeHeight(height);
+
+  //     genesisBlock = this.__core.block
+  //       .parseBytesToSomeBlock(bytes)
+  //       .toJSON() as BFChainCore.GenesisBlockJSON;
+  //   } else {
+  //     genesisBlock = JSON.parse(blockString);
+  //   }
+  //   return genesisBlock;
+  // }
+
+  // getGenesisBlockFile(genesisBlockName: string, rootPath = defaultPath) {
+  //   const genesisBlockPath = `${rootPath}/${genesisBlockName}`;
+  //   const genesisBlock = this.__readGenesisBlock(genesisBlockPath);
+  //   return genesisBlock;
+  // }
+
+  // private __readGenesisBlockLicense(genesisBlockLicensePath: string) {
+  //   const genesisBlockLicenseData = fs.readFileSync(genesisBlockLicensePath);
+  //   if (!genesisBlockLicenseData) {
+  //     throw new Error(`Failed to get genesisBlockLicense, ${genesisBlockLicensePath}`);
+  //   }
+  //   let genesisBlockLicense!: BFChainLicense.LicenseJSON;
+  //   const genesisBlockLicenseString = genesisBlockLicenseData.toString();
+  //   if (genesisBlockLicensePath.endsWith(GENESIS_INFO_FILE_SUFFIX.FILE_JS)) {
+  //     const genesisBlockLicenseObj = new Function(
+  //       "return " + genesisBlockLicenseString.slice(genesisBlockLicenseString.indexOf("= {") + 2),
+  //     )();
+  //     if (genesisBlockLicenseObj.type !== "Buffer") {
+  //       throw new Error(`GenesisBlockLicense must be a buffer ${genesisBlockLicensePath}`);
+  //     }
+  //     genesisBlockLicense = JSON.parse(Buffer.from(genesisBlockLicenseObj).toString());
+  //   } else {
+  //     genesisBlockLicense = JSON.parse(genesisBlockLicenseString);
+  //   }
+  //   return genesisBlockLicense;
+  // }
+
+  // async getGenesisInfo(rootPath = defaultPath, suffix = this.__fileSuffix) {
+  //   const { __chainName: chainName } = this;
+  //   if (
+  //     suffix !== GENESIS_INFO_FILE_SUFFIX.FILE_JS &&
+  //     suffix !== GENESIS_INFO_FILE_SUFFIX.FILE_JSON
+  //   ) {
+  //     throw new Error(
+  //       `Suffix can only be ${GENESIS_INFO_FILE_SUFFIX.FILE_JS} or ${GENESIS_INFO_FILE_SUFFIX.FILE_JSON}`,
+  //     );
+  //   }
+
+  //   const genesisBlockName = `${this.__chainAssetType}-genesisBlock-${this.__netType}-${this.__blockPerRound}b-${this.__forgeInterval}s${suffix}`;
+  //   const genesisBlockPath = `${rootPath}/${genesisBlockName}`;
+  //   if (!fs.existsSync(genesisBlockPath)) {
+  //     throw new Error(`Genesis block not exists, ${genesisBlockName}`);
+  //   }
+  //   const genesisBlock = await this.__readGenesisBlock(genesisBlockPath);
+  //   const blockChainName = genesisBlock.asset.genesisAsset.chainName.toLowerCase();
+  //   if (blockChainName !== chainName) {
+  //     throw new Error(
+  //       `GenesisBlock chainName not match, expected ${chainName}, actually ${blockChainName}`,
+  //     );
+  //   }
+
+  //   const licenseName = `${this.__chainAssetType}-license-${this.__netType}-${this.__blockPerRound}b-${this.__forgeInterval}s${suffix}`;
+  //   const licensePath = `${rootPath}/${licenseName}`;
+
+  //   if (!fs.existsSync(licensePath)) {
+  //     throw new Error(`Genesis block license not exists, ${licenseName}`);
+  //   }
+  //   const license = this.__readGenesisBlockLicense(licensePath);
+
+  //   return {
+  //     license,
+  //     genesisBlock,
+  //   };
+  // }
 }
