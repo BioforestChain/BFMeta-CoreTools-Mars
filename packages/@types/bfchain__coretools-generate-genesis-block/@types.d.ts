@@ -23,12 +23,4 @@ declare namespace BFChainCoreTools {
         saveToFile?: boolean;
         tpowOfWorkExemptionBlocks?: number;
     };
-    type BlockInfoModel = {
-        chainName: string;
-        assetType: string;
-        magic: string;
-        blockPerRound: number;
-        forgeInterval: number;
-        signature: string;
-    };
 }

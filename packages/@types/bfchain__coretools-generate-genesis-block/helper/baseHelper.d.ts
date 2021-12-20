@@ -22,7 +22,6 @@ export declare class BaseHelper {
         assetAbbreviation: string;
         subAssetAbbreviation: string;
     };
-    getBFChainCoreFactory(netType: string, genesisBlock: BFChainCore.BlockJSON<BFChainCore.GenesisBlockAssetJSON>): import("@bfchain/core").BFChainCore;
     shuffle(arr: any[]): any[];
     calcParityBit(magic: string): number;
     getRandomString(strLength: number): string;

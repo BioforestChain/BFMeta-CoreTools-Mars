@@ -25,7 +25,7 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
     } catch (e) {
       throw new ArgumentIllegalException(PROP_IS_INVALID, {
         prop: "migrateCertificate",
-        target: "emigrateAsset",
+        target: "immigrateAsset",
         function: "verifyTransactionBody",
       });
     }
@@ -58,7 +58,7 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
         key: "assetType",
-        value: converter.assetTypeId.decode(migrateCertificate.body.assetTypeId),
+        value: converter.assetId.decode(migrateCertificate.body.assetId).assetType,
       },
     });
 
@@ -81,7 +81,7 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
     } catch (e) {
       throw new ArgumentIllegalException(PROP_IS_INVALID, {
         prop: "migrateCertificate",
-        target: "emigrateAsset",
+        target: "immigrateAsset",
         function: "verifyTransactionBody",
       });
     }
@@ -113,7 +113,7 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
         key: "assetType",
-        value: converter.assetTypeId.decode(migrateCertificate.body.assetTypeId),
+        value: converter.assetId.decode(migrateCertificate.body.assetId).assetType,
       },
     });
 
