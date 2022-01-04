@@ -8,8 +8,6 @@ async function generateGenesisBlock(
   forgeInterval = 128,
   beginEpochTime = new Date(new Date("2020-01-01").setHours(0, 0, 0, 0)).getTime(),
   tpowOfWorkExemptionBlocks?: number,
-  maxVotesPerBlock?: number,
-  autoCalcMaxVotesPerBlock = true,
 ) {
   const generator = new GenerateGenesisBlock(options);
   await generator.generateGenesisBlock(
@@ -18,8 +16,6 @@ async function generateGenesisBlock(
     forgeInterval,
     beginEpochTime,
     tpowOfWorkExemptionBlocks,
-    maxVotesPerBlock,
-    autoCalcMaxVotesPerBlock,
   );
 }
 
