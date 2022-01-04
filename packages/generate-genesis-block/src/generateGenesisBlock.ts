@@ -77,6 +77,8 @@ export class GenerateGenesisBlock {
     const { forgeInterval, maxTPSPerBlock } = this.__baseData;
 
     this.__baseData.maxApplyAndConfirmedBlockHeightDiff = (3600 * 24 * 30) / forgeInterval;
+
+    this.__baseData.maxVotesPerBlock = maxTPSPerBlock * forgeInterval;
   }
 
   private async genesisSecret() {
@@ -143,6 +145,8 @@ export class GenerateGenesisBlock {
     forgeInterval?: number,
     beginEpochTime?: number,
     tpowOfWorkExemptionBlocks?: number,
+    maxVotesPerBlock?: number,
+    autoCalcMaxVotesPerBlock = true,
   ) {
     baseData.magic = this.__baseData.magic;
     blockPerRound && (baseData.blockPerRound = blockPerRound);
@@ -155,6 +159,13 @@ export class GenerateGenesisBlock {
     }
     if (tpowOfWorkExemptionBlocks !== undefined) {
       baseData.tpowOfWorkExemptionBlocks = tpowOfWorkExemptionBlocks;
+    }
+    if (maxVotesPerBlock !== undefined) {
+      baseData.maxVotesPerBlock = maxVotesPerBlock;
+    } else {
+      if (autoCalcMaxVotesPerBlock) {
+        baseData.maxVotesPerBlock = baseData.maxTPSPerBlock * baseData.forgeInterval;
+      }
     }
     this.__baseData = baseData;
     const { __secretLanguage: secretLanguage, bfchainCore } = this;

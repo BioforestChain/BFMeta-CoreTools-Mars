@@ -19,7 +19,7 @@ export declare class GenerateGenesisBlock {
     private delegatesSecret;
     get bfchainCore(): BFChainCore;
     get bfchainSecret(): BFChainSecret;
-    generateGenesisBlock(baseData?: BFChainCore.GenesisAssetJSON, blockPerRound?: number, forgeInterval?: number, beginEpochTime?: number, tpowOfWorkExemptionBlocks?: number): Promise<{
+    generateGenesisBlock(baseData?: BFChainCore.GenesisAssetJSON, blockPerRound?: number, forgeInterval?: number, beginEpochTime?: number, tpowOfWorkExemptionBlocks?: number, maxVotesPerBlock?: number, autoCalcMaxVotesPerBlock?: boolean): Promise<{
         genesisBlock: import("@bfchain/core").GenesisBlock;
         allAccount: {
             genesisAccount: BFChainCoreTools.AccountModel;
