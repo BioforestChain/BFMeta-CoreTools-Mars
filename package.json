@@ -35,7 +35,7 @@
   },
   "scripts": {
     "format": "bdk-format -m all",
-    "prepare": "yarn mono",
+    "//prepare": "yarn mono",
     "mono": "bdk-mono",
     "lsts": "bdk-lsts -p=./tsconfig.json",
     "clear": "node ./scripts/rmBuild.js",
