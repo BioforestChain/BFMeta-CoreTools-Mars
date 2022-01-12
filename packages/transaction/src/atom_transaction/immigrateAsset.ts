@@ -5,7 +5,7 @@ import {
   ImmigrateAssetTransactionFactory,
   BFChainCore,
   CoreExceptionGenerator,
-  PROP_IS_INVALID,
+  ERROR_LIST,
 } from "@bfchain/core";
 
 const { ArgumentIllegalException } = CoreExceptionGenerator(
@@ -23,10 +23,9 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
     try {
       migrateCertificate = JSON.parse(asset.immigrateAsset.migrateCertificate);
     } catch (e) {
-      throw new ArgumentIllegalException(PROP_IS_INVALID, {
+      throw new ArgumentIllegalException(ERROR_LIST.PROP_IS_INVALID, {
         prop: "migrateCertificate",
         target: "immigrateAsset",
-        function: "verifyTransactionBody",
       });
     }
 
@@ -79,10 +78,9 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
     try {
       migrateCertificate = JSON.parse(immigrateAsset.migrateCertificate);
     } catch (e) {
-      throw new ArgumentIllegalException(PROP_IS_INVALID, {
+      throw new ArgumentIllegalException(ERROR_LIST.PROP_IS_INVALID, {
         prop: "migrateCertificate",
         target: "immigrateAsset",
-        function: "verifyTransactionBody",
       });
     }
     const converter =
