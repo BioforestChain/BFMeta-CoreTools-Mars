@@ -50,12 +50,7 @@ class MyTransferAsset extends TransactionBase<TransferAssetTransaction> {
 
   async generateTransferAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
-    transferAsset: {
-      sourceChainMagic: string;
-      sourceChainName: string;
-      assetType: string;
-      amount: string;
-    },
+    transferAsset: BFChainCore.TransferAssetJSON,
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
