@@ -10,6 +10,7 @@ export * from "./rejectVote";
 
 export * from "./issueAsset";
 export * from "./transferAsset";
+export * from "./transferAny";
 export * from "./destoryAsset";
 export * from "./toExchangeAsset";
 export * from "./beExchangeAsset";
