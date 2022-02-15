@@ -1,9 +1,9 @@
 import * as fs from "fs";
 import * as path from "path";
-import { Reader } from "@bfchain/protobuf";
+// import { Reader } from "@bfchain/protobuf";
 import { GENESIS_INFO_FILE_SUFFIX } from "./genesisInfo.constants";
 import { BNID_TYPE, BFChainCore } from "@bfchain/core";
-import { CoreHelper } from "@bfchain/coretools-helper-core";
+// import { CoreHelper } from "@bfchain/coretools-helper-core";
 
 const defaultPath = path.resolve(__dirname, "./genesisInfos");
 
@@ -17,7 +17,7 @@ export class BFChainGenesisInfo {
   // private __fileSuffix = GENESIS_INFO_FILE_SUFFIX.FILE_JS;
   private __fileSuffix = GENESIS_INFO_FILE_SUFFIX.FILE_JSON;
 
-  private __core: BFChainCore;
+  // private __core: BFChainCore;
 
   constructor(options?: BFChainCoreTools.ConfigOptions) {
     if (options) {
@@ -31,21 +31,21 @@ export class BFChainGenesisInfo {
       fileSuffix && (this.__fileSuffix = fileSuffix);
     }
 
-    const coreHelper = new CoreHelper();
-    this.__core = coreHelper.getBFChainCoreFactory("testnet", {
-      asset: {
-        genesisAsset: {
-          chainName: "bfchain",
-          assetType: "BFT",
-          magic: "E00EI",
-          bnid: BNID_TYPE.TESTNET,
-          rewardPerBlock: {
-            heights: [1],
-            rewards: ["888", "0"],
-          },
-        },
-      },
-    } as any);
+    // const coreHelper = new CoreHelper();
+    // this.__core = coreHelper.getBFChainCoreFactory("testnet", {
+    //   asset: {
+    //     genesisAsset: {
+    //       chainName: "bfchain",
+    //       assetType: "BFT",
+    //       magic: "E00EI",
+    //       bnid: BNID_TYPE.TESTNET,
+    //       rewardPerBlock: {
+    //         heights: [1],
+    //         rewards: ["888", "0"],
+    //       },
+    //     },
+    //   },
+    // } as any);
   }
 
   getGenesisBlockName(

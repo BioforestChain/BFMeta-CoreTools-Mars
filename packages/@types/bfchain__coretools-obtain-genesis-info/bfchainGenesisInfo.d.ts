@@ -6,7 +6,6 @@ export declare class BFChainGenesisInfo {
     private __blockPerRound;
     private __forgeInterval;
     private __fileSuffix;
-    private __core;
     constructor(options?: BFChainCoreTools.ConfigOptions);
     getGenesisBlockName(options: Pick<Required<BFChainCoreTools.ConfigOptions>, "bnidType" | "chainAssetType" | "blockPerRound" | "forgeInterval">): string;
     getGenesisBlockLicenseName(options: Pick<Required<BFChainCoreTools.ConfigOptions>, "bnidType" | "chainAssetType" | "blockPerRound" | "forgeInterval">): string;
