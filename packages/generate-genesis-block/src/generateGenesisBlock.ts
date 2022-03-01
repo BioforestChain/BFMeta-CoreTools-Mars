@@ -55,10 +55,7 @@ export class GenerateGenesisBlock {
         this.__genesisSecret = config.genesisSecret;
       }
 
-      if (
-        this.__useLocalSecret &&
-        (!genesisDelegatesSecret || (genesisDelegatesSecret && genesisDelegatesSecret.length === 0))
-      ) {
+      if (this.__useLocalSecret && !genesisDelegatesSecret) {
         this.__delegatesSecret = config.delegatesSecret;
       }
     }
