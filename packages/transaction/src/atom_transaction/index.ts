@@ -42,3 +42,5 @@ export * from "./grabAny";
 
 export * from "./toExchangeAny";
 export * from "./beExchangeAny";
+
+export * from "./issueEntityMultiV1";
