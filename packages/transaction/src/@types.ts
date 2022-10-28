@@ -1,12 +1,6 @@
 declare namespace BFChainCoreTools {
   type RANGE_TYPE = import("@bfchain/core").RANGE_TYPE;
 
-  interface AccountPowInfoModel {
-    round: number;
-    equity: string;
-    txCount: number;
-  }
-
   interface SecondSecretInfo {
     secondSecret: string;
     useOld: boolean;

@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig",
+  "mixin": [
+    "./tsconfig.json",
+    "../../config/tsconfig_base/base.tsconfig.@types.json"
+  ],
+  "compilerOptions": {
+    "declarationDir": "../@types/bfchain__coretools-address-lns",
+    "declaration": true,
+    "outDir": "../../.cache/address-lns",
+    "tsBuildInfoFile": "../../.cache/address-lns/@types.tsbuildinfo",
+    "declarationMap": false
+  },
+  "references": [
+    {
+      "path": "../typings/tsconfig.@types.json"
+    }
+  ]
+}

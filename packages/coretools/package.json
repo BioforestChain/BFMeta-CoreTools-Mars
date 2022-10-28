@@ -1,27 +1,28 @@
 {
-    "name": "@bfchain/coretools",
-    "version": "1.12.63-carbon",
-    "description": "",
-    "main": "build/cjs/index.js",
-    "module": "build/esm/index.js",
-    "type": "commonjs",
-    "keywords": [
-        "core"
-    ],
-    "author": "BFChain Team",
-    "license": "MIT",
-    "dependencies": {
-        "@bfchain/coretools-generate-genesis-block": "1.12.63-carbon",
-        "@bfchain/coretools-generate-genesis-block-license": "1.12.63-carbon",
-        "@bfchain/coretools-helper": "1.12.63-carbon",
-        "@bfchain/coretools-obtain-genesis-info": "1.12.63-carbon",
-        "@bfchain/coretools-secret": "1.12.63-carbon",
-        "@bfchain/coretools-transaction": "1.12.63-carbon",
-        "@bfchain/coretools-typings": "1.12.63-carbon"
-    },
-    "gitHead": "a1fd5d86ea581425c6fd0ea63114d4d9062e6dca",
-    "files": [
-        "build"
-    ],
-    "types": "build/cjs/index.d.ts"
+  "name": "@bfchain/coretools",
+  "version": "1.12.63-carbon",
+  "description": "",
+  "main": "build/cjs/index.js",
+  "module": "build/esm/index.js",
+  "type": "commonjs",
+  "keywords": [
+    "core"
+  ],
+  "author": "BFChain Team",
+  "license": "MIT",
+  "dependencies": {
+    "@bfchain/coretools-address-lns": "1.12.63-carbon",
+    "@bfchain/coretools-generate-genesis-block": "1.12.63-carbon",
+    "@bfchain/coretools-generate-genesis-block-license": "1.12.63-carbon",
+    "@bfchain/coretools-helper": "1.12.63-carbon",
+    "@bfchain/coretools-obtain-genesis-info": "1.12.63-carbon",
+    "@bfchain/coretools-secret": "1.12.63-carbon",
+    "@bfchain/coretools-transaction": "1.12.63-carbon",
+    "@bfchain/coretools-typings": "1.12.63-carbon"
+  },
+  "gitHead": "a1fd5d86ea581425c6fd0ea63114d4d9062e6dca",
+  "files": [
+    "build"
+  ],
+  "types": "build/cjs/index.d.ts"
 }

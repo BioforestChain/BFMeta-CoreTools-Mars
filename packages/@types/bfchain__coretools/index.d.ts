@@ -6,3 +6,4 @@ export * from "@bfchain/coretools-transaction";
 export * from "@bfchain/coretools-generate-genesis-block";
 export * from "@bfchain/coretools-generate-genesis-block-license";
 export * from "@bfchain/coretools-obtain-genesis-info";
+export * from "@bfchain/coretools-address-lns";
