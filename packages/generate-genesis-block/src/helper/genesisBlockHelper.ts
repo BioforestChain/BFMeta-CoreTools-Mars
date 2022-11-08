@@ -506,8 +506,12 @@ export class MyGenesisBlock {
         amount = (trs as TransferAssetTransaction).asset.transferAsset.amount;
       }
       const chainAssetInfo = chainAssetInfoHelper.getAssetInfo(fromMagic, chainAssetType);
-      statisticsInfo.initAssetStatistic(chainAssetInfo, count);
-      const assetChanges: any[] = [];
+      const assetChanges: {
+        accountType: number;
+        magic: string;
+        assetType: string;
+        assetNumber: string;
+      }[] = [];
       const key = `${senderId}_${fromMagic}_${chainAssetType}`;
       const totalSpend = BigInt("-" + amount) + BigInt("-" + fee);
       this.setAccountAsset(key, totalSpend);
@@ -529,15 +533,16 @@ export class MyGenesisBlock {
       }
       const transactionAssetChanges: BFChainCore.TransactionAssetChangeJSON[] = [];
       for (const assetChange of assetChanges) {
-        const { accountType, assetNumber } = assetChange;
+        const { accountType, magic, assetType, assetNumber } = assetChange;
         const asset = statisticsInfo.getAssetStatistic(chainAssetInfo);
         if (!asset) {
           throw new Error("Statistic asset lose");
         }
         transactionAssetChanges[transactionAssetChanges.length] = {
           accountType,
-          assetTypes: asset.index,
-          assetBalance: assetNumber,
+          sourceChainMagic: magic,
+          assetType,
+          assetPrealnum: assetNumber,
         };
       }
 
@@ -545,7 +550,8 @@ export class MyGenesisBlock {
         index: i,
         height: 1,
         numberOfSenderTransactions: index,
-        transactionAssetChanges,
+        transactionAssetChanges:
+          bfchainCore.transactionHelper.sortTransactionAssetChanges(transactionAssetChanges),
         transaction: trs,
       });
       transactionInBlock[transactionInBlock.length] = trsWithIndex;
