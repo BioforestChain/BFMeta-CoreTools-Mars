@@ -547,9 +547,8 @@ export class MyGenesisBlock {
       }
 
       const trsWithIndex = TransactionInBlock.fromObject({
-        index: i,
+        tIndex: i,
         height: 1,
-        numberOfSenderTransactions: index,
         transactionAssetChanges:
           bfchainCore.transactionHelper.sortTransactionAssetChanges(transactionAssetChanges),
         transaction: trs,
