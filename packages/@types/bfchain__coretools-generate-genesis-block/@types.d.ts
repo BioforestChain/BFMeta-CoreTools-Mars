@@ -11,6 +11,7 @@ declare namespace BFChainCoreTools {
         genesisSecret?: string;
         delegatesSecret?: string[];
         lang: BFChainCoreTools.SECRET_LANGUAGE_TYPE;
+        maxFee: string;
     };
     type GenerateBlockConfigOptins = {
         bnidType?: BNID_TYPE;

@@ -40,8 +40,8 @@ class MyBeExchangeSpecialAsset extends TransactionBase<BeExchangeSpecialAssetTra
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: asset.beExchangeSpecialAsset.transactionSignature,
+        key: "transactionSubId",
+        value: asset.beExchangeSpecialAsset.transactionSubId,
       },
     });
 
@@ -78,7 +78,7 @@ class MyBeExchangeSpecialAsset extends TransactionBase<BeExchangeSpecialAssetTra
       lns: argv.lns || "",
       fromMagic: argv.fromMagic || bfchainCore.config.magic,
       toMagic: argv.toMagic || bfchainCore.config.magic,
-      
+
       timestamp: argv.timestamp,
       fee: argv.fee,
       sourceIP: argv.sourceIP || "",
@@ -87,8 +87,8 @@ class MyBeExchangeSpecialAsset extends TransactionBase<BeExchangeSpecialAssetTra
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: beExchangeSpecialAsset.transactionSignature,
+        key: "transactionSubId",
+        value: beExchangeSpecialAsset.transactionSubId,
       },
     });
     if (beExchangeSpecialAsset.exchangeSpecialAsset.cipherPublicKeys.length > 0) {
@@ -98,7 +98,7 @@ class MyBeExchangeSpecialAsset extends TransactionBase<BeExchangeSpecialAssetTra
       beExchangeSpecialAsset.ciphertextSignature = await this.getCiphertextSignature(
         ciphertext,
         address,
-        beExchangeSpecialAsset.transactionSignature,
+        beExchangeSpecialAsset.transactionSubId,
         bfchainCore,
       );
     }

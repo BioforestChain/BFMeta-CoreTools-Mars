@@ -45,8 +45,8 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: beExchangeAny.transactionSignature,
+        key: "transactionSubId",
+        value: beExchangeAny.transactionSubId,
       },
     });
 
@@ -129,8 +129,8 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: beExchangeAny.transactionSignature,
+        key: "transactionSubId",
+        value: beExchangeAny.transactionSubId,
       },
     });
     const { exchangeAny } = beExchangeAny;
@@ -156,7 +156,7 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
       beExchangeAny.ciphertextSignature = await this.getCiphertextSignature(
         ciphertext,
         address,
-        beExchangeAny.transactionSignature,
+        beExchangeAny.transactionSubId,
         bfchainCore,
       );
     }

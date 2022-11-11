@@ -15,28 +15,30 @@ export declare abstract class TransactionBase<T extends BFChainCore.Transaction>
     }>;
     getTransactionBody(argv: {
         version: number;
+        subEnvParams?: BFChainCore.SubEnvironmentParametersJSON;
         type: string;
         senderId: string;
         senderPublicKey: string;
         senderSecondPublicKey?: string;
+        maxFee: string;
         recipientId?: string;
         rangeType: BFChainCoreTools.RANGE_TYPE;
         range: string[];
         timestamp: number;
-        fee: string;
         remark?: {
             [key: string]: string;
         };
         dappid: string;
         lns: string;
-        sourceIP: string;
         fromMagic: string;
         toMagic: string;
+        storage?: BFChainCore.TransactionStorageJSON;
+        fee: string;
+        sourceIP: string;
         applyBlockHeight: number;
         effectiveBlockHeight: number;
-        storage?: BFChainCore.TransactionStorageJSON;
     }): BFChainCore.TxBodyJSON;
-    getCiphertextSignature(ciphertext: string, senderId: string, transactionSignature: string, bfchainCore: BFChainCore): Promise<BFChainCore.AccountSignatureJSON>;
+    getCiphertextSignature(ciphertext: string, senderId: string, transactionSubId: string, bfchainCore: BFChainCore): Promise<BFChainCore.AccountSignatureJSON>;
     abstract getTransactionWithoutSignature(argv: BFChainCoreTools.MyTransactionOptions, asset: BFChainCore.GetTransactionAssetJSON<T>, bfchainCore: BFChainCore): Promise<T>;
     parseBytesToSomeTransaction(bytes: Uint8Array, bfchainCore: BFChainCore, signature?: string, signSignature?: string): T;
     getBytesWithoutSign(argv: BFChainCoreTools.MyTransactionOptions, asset: BFChainCore.GetTransactionAssetJSON<T>, bfchainCore: BFChainCore): Promise<Uint8Array>;

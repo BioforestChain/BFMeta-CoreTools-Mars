@@ -77,6 +77,7 @@ export class MyGenesisBlock {
 
   private async getUsernameTransaction(
     sender: BFChainCoreTools.AccountModel,
+    maxFee: string,
     bfchainCore: BFChainCore,
   ) {
     const createTrs = async (fee = "AUTO") => {
@@ -89,6 +90,8 @@ export class MyGenesisBlock {
                 useOld: false,
               }
             : undefined,
+          subEnvParams: {},
+          maxFee,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
           applyBlockHeight: 1,
@@ -128,6 +131,7 @@ export class MyGenesisBlock {
 
   private async getDelegateTransaction(
     sender: BFChainCoreTools.AccountModel,
+    maxFee: string,
     bfchainCore: BFChainCore,
   ) {
     const createTrs = async (fee = "AUTO") => {
@@ -140,6 +144,8 @@ export class MyGenesisBlock {
                 useOld: false,
               }
             : undefined,
+          subEnvParams: {},
+          maxFee,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
           applyBlockHeight: 1,
@@ -172,6 +178,7 @@ export class MyGenesisBlock {
 
   private async getAcceptVoteTransaction(
     sender: BFChainCoreTools.AccountModel,
+    maxFee: string,
     bfchainCore: BFChainCore,
   ) {
     const createTrs = async (fee = "AUTO") => {
@@ -184,6 +191,8 @@ export class MyGenesisBlock {
                 useOld: false,
               }
             : undefined,
+          subEnvParams: {},
+          maxFee,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
           applyBlockHeight: 1,
@@ -218,6 +227,7 @@ export class MyGenesisBlock {
     sender: BFChainCoreTools.AccountModel,
     recipient: BFChainCoreTools.AccountModel,
     amount: string,
+    maxFee: string,
     bfchainCore: BFChainCore,
   ) {
     const createTrs = async (fee = "AUTO") => {
@@ -230,6 +240,8 @@ export class MyGenesisBlock {
                 useOld: false,
               }
             : undefined,
+          subEnvParams: {},
+          maxFee,
           recipientId: recipient.address,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
@@ -273,6 +285,7 @@ export class MyGenesisBlock {
 
   private async getLocationNameTransaction(
     sender: BFChainCoreTools.AccountModel,
+    maxFee: string,
     bfchainCore: BFChainCore,
   ) {
     const createTrs = async (fee = "AUTO") => {
@@ -285,6 +298,8 @@ export class MyGenesisBlock {
                 useOld: false,
               }
             : undefined,
+          subEnvParams: {},
+          maxFee,
           recipientId: sender.address,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
@@ -329,6 +344,7 @@ export class MyGenesisBlock {
   private async getSetLnsRecordValueTransaction(
     sender: BFChainCoreTools.AccountModel,
     record: BFChainCore.LocationNameRecordJSON,
+    maxFee: string,
     bfchainCore: BFChainCore,
   ) {
     const createTrs = async (fee = "AUTO") => {
@@ -341,6 +357,8 @@ export class MyGenesisBlock {
                 useOld: false,
               }
             : undefined,
+          subEnvParams: {},
+          maxFee,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
           applyBlockHeight: 1,
@@ -414,10 +432,14 @@ export class MyGenesisBlock {
       address,
       publicKey,
     };
+
+    const maxFee = argv.maxFee;
     this.initAccountAsset(genesisAccount, bfchainCore);
     this.allAccount.genesisAccount = genesisAccount;
     const txWithIndexList: { index: number; trs: BFChainCore.Transaction }[] = [];
-    txWithIndexList.push(await this.getLocationNameTransaction(genesisAccount, bfchainCore));
+    txWithIndexList.push(
+      await this.getLocationNameTransaction(genesisAccount, maxFee, bfchainCore),
+    );
     const nextRoundDelegates: BFChainCore.NextRoundDelegateJSON[] = [];
     const totalDelegates = bfchainCore.config.genesisBlock.asset.genesisAsset.delegates;
     const tempSecret = delegatesSecret.slice(0, totalDelegates);
@@ -452,9 +474,9 @@ export class MyGenesisBlock {
       const d1 = Date.now();
       this.allAccount["delegates"].push(delegate);
       const tempTrsWithIndexList = [
-        await this.getUsernameTransaction(delegate, bfchainCore),
-        await this.getDelegateTransaction(delegate, bfchainCore),
-        await this.getAcceptVoteTransaction(delegate, bfchainCore),
+        await this.getUsernameTransaction(delegate, maxFee, bfchainCore),
+        await this.getDelegateTransaction(delegate, maxFee, bfchainCore),
+        await this.getAcceptVoteTransaction(delegate, maxFee, bfchainCore),
       ];
       const totalFee = tempTrsWithIndexList.reduce(
         (acc_fee, twi) => (BigInt(acc_fee) + BigInt(twi.trs.fee)).toString(),
@@ -462,7 +484,13 @@ export class MyGenesisBlock {
       );
       if (totalFee !== "0") {
         txWithIndexList.push(
-          await this.getTransferAssetTransaction(genesisAccount, delegate, totalFee, bfchainCore),
+          await this.getTransferAssetTransaction(
+            genesisAccount,
+            delegate,
+            totalFee,
+            maxFee,
+            bfchainCore,
+          ),
         );
       }
       txWithIndexList.push(...tempTrsWithIndexList);

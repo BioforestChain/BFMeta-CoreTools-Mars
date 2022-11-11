@@ -11,8 +11,8 @@ import { parseHexToArrayBuffer } from "@bfchain/util";
 class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
   private async __calcGrabAssetNumber(
     argv: {
-      blockSignature: string;
-      transactionSignature: string;
+      blockId: string;
+      transactionSubId: string;
       gifterId: string;
       graberId: string;
       totalAmount: string;
@@ -22,8 +22,8 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
     bfchainCore: BFChainCore,
   ) {
     const {
-      blockSignature,
-      transactionSignature,
+      blockId,
+      transactionSubId,
       gifterId,
       graberId,
       totalAmount,
@@ -41,8 +41,8 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
       case GIFT_DISTRIBUTION_RULE.RANDOM:
         amount = await bfchainCore.transactionHelper.calcGrabRandomGiftAssetNumber(
           graberId,
-          parseHexToArrayBuffer(blockSignature),
-          parseHexToArrayBuffer(transactionSignature),
+          parseHexToArrayBuffer(blockId),
+          parseHexToArrayBuffer(transactionSubId),
           gifterId,
           totalAmount,
           totalGrabableTimes,
@@ -51,8 +51,8 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
       case GIFT_DISTRIBUTION_RULE.RECIPIENT_RANDOM:
         amount = await bfchainCore.transactionHelper.calcGrabRandomGiftAssetNumber(
           graberId,
-          parseHexToArrayBuffer(blockSignature),
-          parseHexToArrayBuffer(transactionSignature),
+          parseHexToArrayBuffer(blockId),
+          parseHexToArrayBuffer(transactionSubId),
           gifterId,
           totalAmount,
           totalGrabableTimes,
@@ -94,8 +94,8 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: asset.grabAsset.transactionSignature,
+        key: "transactionSubId",
+        value: asset.grabAsset.transactionSubId,
       },
     });
 
@@ -103,8 +103,8 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
     const giftAsset = grabAsset.giftAsset;
     grabAsset.amount = await this.__calcGrabAssetNumber(
       {
-        blockSignature: grabAsset.blockSignature,
-        transactionSignature: grabAsset.transactionSignature,
+        blockId: grabAsset.blockId,
+        transactionSubId: grabAsset.transactionSubId,
         gifterId: argv.recipientId as string,
         graberId: address,
         totalAmount: giftAsset.amount,
@@ -156,15 +156,15 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: grabAsset.transactionSignature,
+        key: "transactionSubId",
+        value: grabAsset.transactionSubId,
       },
     });
     const giftAsset = grabAsset.giftAsset;
     grabAsset.amount = await this.__calcGrabAssetNumber(
       {
-        blockSignature: grabAsset.blockSignature,
-        transactionSignature: grabAsset.transactionSignature,
+        blockId: grabAsset.blockId,
+        transactionSubId: grabAsset.transactionSubId,
         gifterId: argv.recipientId as string,
         graberId: address,
         totalAmount: giftAsset.amount,
@@ -180,7 +180,7 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
       grabAsset.ciphertextSignature = await this.getCiphertextSignature(
         ciphertext,
         address,
-        grabAsset.transactionSignature,
+        grabAsset.transactionSubId,
         bfchainCore,
       );
     }

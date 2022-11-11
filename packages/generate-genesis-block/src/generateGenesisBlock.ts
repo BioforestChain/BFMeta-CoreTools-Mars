@@ -179,6 +179,7 @@ export class GenerateGenesisBlock {
         genesisSecret,
         delegatesSecret,
         lang: secretLanguage,
+        maxFee: "666",
       },
       baseData,
       bfchainCore,

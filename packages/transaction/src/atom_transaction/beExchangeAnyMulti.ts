@@ -43,8 +43,8 @@ class MyBeExchangeAnyMulti extends TransactionBase<BeExchangeAnyMultiTransaction
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: beExchangeAnyMulti.transactionSignature,
+        key: "transactionSubId",
+        value: beExchangeAnyMulti.transactionSubId,
       },
     });
 
@@ -75,7 +75,7 @@ class MyBeExchangeAnyMulti extends TransactionBase<BeExchangeAnyMultiTransaction
       txbody,
       {
         beExchangeAnyMulti: {
-          transactionSignature: beExchangeAnyMulti.transactionSignature,
+          transactionSubId: beExchangeAnyMulti.transactionSubId,
           ciphertextSignature: beExchangeAnyMulti.ciphertextSignature,
           toExchangeAssets: beExchangeAnyMulti.toExchangeAssets,
           beExchangeAsset: {
@@ -133,8 +133,8 @@ class MyBeExchangeAnyMulti extends TransactionBase<BeExchangeAnyMultiTransaction
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: beExchangeAnyMulti.transactionSignature,
+        key: "transactionSubId",
+        value: beExchangeAnyMulti.transactionSubId,
       },
     });
     const { toExchangeAssets, beExchangeAsset } = beExchangeAnyMulti;
@@ -163,7 +163,7 @@ class MyBeExchangeAnyMulti extends TransactionBase<BeExchangeAnyMultiTransaction
       ciphertextSignature = await this.getCiphertextSignature(
         ciphertext,
         address,
-        beExchangeAnyMulti.transactionSignature,
+        beExchangeAnyMulti.transactionSubId,
         bfchainCore,
       );
     }
@@ -173,7 +173,7 @@ class MyBeExchangeAnyMulti extends TransactionBase<BeExchangeAnyMultiTransaction
       txbody,
       {
         beExchangeAnyMulti: {
-          transactionSignature: beExchangeAnyMulti.transactionSignature,
+          transactionSubId: beExchangeAnyMulti.transactionSubId,
           ciphertextSignature,
           toExchangeAssets: beExchangeAnyMulti.toExchangeAssets,
           beExchangeAsset: {

@@ -40,8 +40,8 @@ class MySignForAsset extends TransactionBase<SignForAssetTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: asset.signForAsset.transactionSignature,
+        key: "transactionSubId",
+        value: asset.signForAsset.transactionSubId,
       },
     });
 
@@ -86,8 +86,8 @@ class MySignForAsset extends TransactionBase<SignForAssetTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "transactionSignature",
-        value: signForAsset.transactionSignature,
+        key: "transactionSubId",
+        value: signForAsset.transactionSubId,
       },
     });
 

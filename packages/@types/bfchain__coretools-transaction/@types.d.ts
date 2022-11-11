@@ -9,6 +9,8 @@ declare namespace BFChainCoreTools {
         secret: string;
         secondSecretInfo?: SecondSecretInfo;
         recipientId?: string;
+        maxFee: string;
+        subEnvParams?: BFChainCore.SubEnvironmentParametersJSON;
         rangeType?: RANGE_TYPE;
         range?: string[];
         timestamp: number;
