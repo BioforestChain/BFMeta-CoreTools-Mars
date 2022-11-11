@@ -83,21 +83,25 @@ export class AddressLns {
 
     const txBody: BFChainCore.TxBodyJSON = {
       version: transactionCore.config.version,
+
+      subEnvParams: argv.subEnvParams || {},
       type: transactionCore.transactionHelper.MARK, // 交易类型
       senderId: address, // 发起者地址
       senderPublicKey: publicKey, // 发起者公钥
       senderSecondPublicKey: secondPublicKey, // 发起者二次公钥
+      maxFee: argv.maxFee,
       recipientId: argv.recipientId,
       rangeType: argv.rangeType || RANGE_TYPE.EMPTY,
       range: argv.range || [], // 接收账户地址
-      timestamp: argv.timestamp || chainTimeHelper.getTimestamp(),
-      fee: argv.fee,
       remark: argv.remark || {},
       dappid: argv.dappid,
       lns: argv.lns,
-      sourceIP: argv.sourceIP,
       fromMagic: argv.fromMagic || transactionCore.config.magic,
       toMagic: argv.toMagic || transactionCore.config.magic,
+
+      timestamp: argv.timestamp || chainTimeHelper.getTimestamp(),
+      fee: argv.fee,
+      sourceIP: argv.sourceIP,
       applyBlockHeight: argv.applyBlockHeight,
       effectiveBlockHeight:
         argv.effectiveBlockHeight ||

@@ -17,5 +17,7 @@ declare namespace BFChainCoreTools {
     fromMagic?: string;
     toMagic?: string;
     effectiveBlockHeight?: number;
+    maxFee: string;
+    subEnvParams?: BFChainCore.SubEnvironmentParametersJSON;
   }
 }
