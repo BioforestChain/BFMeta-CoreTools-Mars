@@ -69,45 +69,53 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
 
   getTransactionBody(argv: {
     version: number;
+
+    subEnvParams?: BFChainCore.SubEnvironmentParametersJSON;
     type: string;
     senderId: string;
     senderPublicKey: string;
     senderSecondPublicKey?: string;
+    maxFee: string;
     recipientId?: string;
     rangeType: BFChainCoreTools.RANGE_TYPE;
     range: string[];
     timestamp: number;
-    fee: string;
     remark?: { [key: string]: string };
     dappid: string;
     lns: string;
-    sourceIP: string;
     fromMagic: string;
     toMagic: string;
+    storage?: BFChainCore.TransactionStorageJSON;
+
+    fee: string;
+    sourceIP: string;
     applyBlockHeight: number;
     effectiveBlockHeight: number;
-    storage?: BFChainCore.TransactionStorageJSON;
   }) {
     const txBody: BFChainCore.TxBodyJSON = {
       version: argv.version,
+
+      subEnvParams: argv.subEnvParams || {},
       type: argv.type, // 交易类型
       senderId: argv.senderId, // 发起者地址
       senderPublicKey: argv.senderPublicKey, // 发起者公钥
       senderSecondPublicKey: argv.senderSecondPublicKey, // 发起者二次公钥
+      maxFee: argv.maxFee,
       recipientId: argv.recipientId || undefined,
       rangeType: argv.rangeType,
       range: argv.range, // 接收账户地址
-      timestamp: argv.timestamp, // 生成交易时间戳
-      fee: argv.fee, // 交易手续费
       remark: argv.remark || {}, // 交易备注，任意信息
       dappid: argv.dappid || undefined, // 交易所属的 dappid
       lns: argv.lns || undefined,
-      sourceIP: argv.sourceIP || undefined, // 交易来源 ip
       fromMagic: argv.fromMagic, // 交易来源链的 magic
       toMagic: argv.toMagic, // 交易去往链的 magic
+      storage: argv.storage,
+
+      fee: argv.fee, // 交易手续费
+      timestamp: argv.timestamp, // 生成交易时间戳
       applyBlockHeight: argv.applyBlockHeight, // 交易发起高度
       effectiveBlockHeight: argv.effectiveBlockHeight, // 交易有效区块数量
-      storage: argv.storage,
+      sourceIP: argv.sourceIP || undefined, // 交易来源 ip
     };
     argv.effectiveBlockHeight && (txBody.effectiveBlockHeight = argv.effectiveBlockHeight);
     return txBody;
@@ -116,14 +124,14 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
   async getCiphertextSignature(
     ciphertext: string,
     senderId: string,
-    transactionSignature: string,
+    transactionSubId: string,
     bfchainCore: BFChainCore,
   ) {
-    const transactionSignatureBuffer = parseHexToArrayBuffer(transactionSignature);
+    const transactionSubIdBuffer = parseHexToArrayBuffer(transactionSubId);
     const signature = (
       await bfchainCore.transactionHelper.getCiphertextSignature({
         secret: ciphertext,
-        transactionSignatureBuffer,
+        transactionSubIdBuffer,
         senderId,
       })
     ).toString("hex");
