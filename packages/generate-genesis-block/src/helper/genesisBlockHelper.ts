@@ -591,7 +591,7 @@ export class MyGenesisBlock {
         timestamp: 0,
         generatorPublicKey: genesisAccount.publicKey,
         generatorEquity: "0",
-        previousBlockSignature: "",
+        previousBlockId: "",
       },
       {
         genesisAsset: baseData,
