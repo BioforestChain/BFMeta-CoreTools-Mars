@@ -1,13 +1,13 @@
 import { BNID_TYPE, TPOW_AUXILIARY_SYMBOL, TPOW_PARAMETER, TPOW_OPERATOR } from "@bfchain/core";
 
 export const testnet: BFChainCore.GenesisAssetJSON = {
-  chainName: "bfmeta",
-  assetType: "BFM",
+  chainName: "bfmetatest",
+  assetType: "BFMTEST",
   magic: "00F0Y",
   bnid: BNID_TYPE.TESTNET,
   beginEpochTime: new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
   // beginEpochTime: new Date(new Date("2022-11-1").setHours(22, 10, 0, 0)).getTime(),
-  genesisLocationName: "bfm.bfmeta",
+  genesisLocationName: "bfmtest.bfmetatest",
   genesisAmount: "10000000000000000",
   minTransactionFeePerByte: {
     numerator: 3,
