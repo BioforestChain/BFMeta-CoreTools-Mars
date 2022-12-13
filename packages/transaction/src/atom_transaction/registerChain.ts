@@ -15,8 +15,8 @@ class MyRegisterChain extends TransactionBase<RegisterChainTransaction> {
   ) {
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
-    const genesisBlock = bfchainCore.blockHelper.genesisBlockBaseInfoReader(
-      parseHexToArrayBuffer(asset.registerChain.genesisBlock),
+    const certificate = bfchainCore.registerChainCertificateHelper.decode(
+      asset.registerChain.genesisBlock,
     );
     const txbody = this.getTransactionBody({
       version: argv.version || bfchainCore.config.version,
@@ -41,7 +41,7 @@ class MyRegisterChain extends TransactionBase<RegisterChainTransaction> {
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
         key: "magic",
-        value: genesisBlock.magic,
+        value: certificate.body.genesisBlockInfo.magic,
       },
     });
 
@@ -55,14 +55,12 @@ class MyRegisterChain extends TransactionBase<RegisterChainTransaction> {
   async generateRegisterChain(
     argv: BFChainCoreTools.MyTransactionArgv,
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
-    genesisBlockHexString: string,
+    certificateString: string,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
       await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
-    const genesisBlock = bfchainCore.blockHelper.genesisBlockBaseInfoReader(
-      parseHexToArrayBuffer(genesisBlockHexString),
-    );
+    const certificate = bfchainCore.registerChainCertificateHelper.decode(certificateString);
     const txbody = this.getTransactionBody({
       version: argv.version || bfchainCore.config.version,
       type: bfchainCore.transactionHelper.REGISTER_CHAIN,
@@ -86,7 +84,7 @@ class MyRegisterChain extends TransactionBase<RegisterChainTransaction> {
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
         key: "magic",
-        value: genesisBlock.magic,
+        value: certificate.body.genesisBlockInfo.magic,
       },
     });
 
@@ -95,7 +93,7 @@ class MyRegisterChain extends TransactionBase<RegisterChainTransaction> {
       txbody,
       {
         registerChain: {
-          genesisBlock: genesisBlockHexString,
+          genesisBlock: certificateString,
         },
       },
       keypair,
