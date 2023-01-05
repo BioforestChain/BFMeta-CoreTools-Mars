@@ -47,10 +47,10 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
     });
 
     let beExchangeNumber = "0";
-    if (txbody.senderId !== txbody.recipientId) {
-      if (beExchangeAsset.beExchangeNumber) {
-        beExchangeNumber = beExchangeAsset.beExchangeNumber;
-      } else {
+    if (beExchangeAsset.beExchangeNumber) {
+      beExchangeNumber = beExchangeAsset.beExchangeNumber;
+    } else {
+      if (txbody.senderId !== txbody.recipientId) {
         beExchangeNumber = this.__calcBeExchangeNumber(
           beExchangeAsset.toExchangeNumber,
           beExchangeAsset.exchangeAsset.exchangeRate,

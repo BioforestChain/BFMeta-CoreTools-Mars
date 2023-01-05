@@ -47,18 +47,22 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
     });
 
     let beExchangeAssetPrealnum = "0";
-    if (txbody.senderId !== txbody.recipientId) {
-      const { exchangeAny } = beExchangeAny;
-      if (exchangeAny.beExchangeAssetPrealnum) {
-        beExchangeAssetPrealnum = exchangeAny.beExchangeAssetPrealnum;
-      } else {
-        const { assetExchangeWeightRatio } = exchangeAny;
-        if (assetExchangeWeightRatio) {
-          beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
-            beExchangeAny.toExchangeAssetPrealnum,
-            assetExchangeWeightRatio,
-            bfchainCore,
-          );
+    if (beExchangeAny.beExchangeAssetPrealnum) {
+      beExchangeAssetPrealnum = beExchangeAny.beExchangeAssetPrealnum;
+    } else {
+      if (txbody.senderId !== txbody.recipientId) {
+        const { exchangeAny } = beExchangeAny;
+        if (exchangeAny.beExchangeAssetPrealnum) {
+          beExchangeAssetPrealnum = exchangeAny.beExchangeAssetPrealnum;
+        } else {
+          const { assetExchangeWeightRatio } = exchangeAny;
+          if (assetExchangeWeightRatio) {
+            beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
+              beExchangeAny.toExchangeAssetPrealnum,
+              assetExchangeWeightRatio,
+              bfchainCore,
+            );
+          }
         }
       }
     }
@@ -127,17 +131,21 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
     });
     const { exchangeAny } = beExchangeAny;
     let beExchangeAssetPrealnum = "0";
-    if (txbody.senderId !== txbody.recipientId) {
-      if (exchangeAny.beExchangeAssetPrealnum) {
-        beExchangeAssetPrealnum = exchangeAny.beExchangeAssetPrealnum;
-      } else {
-        const { assetExchangeWeightRatio } = exchangeAny;
-        if (assetExchangeWeightRatio) {
-          beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
-            beExchangeAny.toExchangeAssetPrealnum,
-            assetExchangeWeightRatio,
-            bfchainCore,
-          );
+    if (beExchangeAny.beExchangeAssetPrealnum) {
+      beExchangeAssetPrealnum = beExchangeAny.beExchangeAssetPrealnum;
+    } else {
+      if (txbody.senderId !== txbody.recipientId) {
+        if (exchangeAny.beExchangeAssetPrealnum) {
+          beExchangeAssetPrealnum = exchangeAny.beExchangeAssetPrealnum;
+        } else {
+          const { assetExchangeWeightRatio } = exchangeAny;
+          if (assetExchangeWeightRatio) {
+            beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
+              beExchangeAny.toExchangeAssetPrealnum,
+              assetExchangeWeightRatio,
+              bfchainCore,
+            );
+          }
         }
       }
     }
