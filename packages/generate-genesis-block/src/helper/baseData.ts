@@ -76,6 +76,7 @@ export const testnet: BFChainCore.GenesisAssetJSON = {
     growthFactor: { numerator: "2718281828459045", denominator: "1000000000000000" },
     participationRatio: { numerator: 1, denominator: 1 },
   },
+  maxBlobSizePerTransaction: 1024 * 1024 * 1024,
 };
 
 export const mainnet: BFChainCore.GenesisAssetJSON = {
@@ -129,7 +130,7 @@ export const mainnet: BFChainCore.GenesisAssetJSON = {
     scan_peer_port: 22006,
   },
   rewardPerBlock: {
-    heights: [1, 9855000, 40145000],
+    heights: [48712, 9806288, 40193712],
     rewards: ["0", "4000000000", "2000000000", "0"],
   },
   maxBeginBalance: "0",
@@ -153,4 +154,5 @@ export const mainnet: BFChainCore.GenesisAssetJSON = {
     growthFactor: { numerator: "2718281828459045", denominator: "1000000000000000" },
     participationRatio: { numerator: 1, denominator: 1 },
   },
+  maxBlobSizePerTransaction: 1024 * 1024 * 1024,
 };
