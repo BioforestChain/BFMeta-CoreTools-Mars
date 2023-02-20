@@ -98,21 +98,23 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
 
     const grabAny = asset.grabAny;
     const giftAny = grabAny.giftAny;
-    if (giftAny.parentAssetType === PARENT_ASSET_TYPE.ASSETS) {
-      grabAny.amount = await this.__calcGrabAssetNumber(
-        {
-          blockSignature: grabAny.blockSignature,
-          transactionSignature: grabAny.transactionSignature,
-          gifterId: argv.recipientId as string,
-          graberId: address,
-          totalAmount: giftAny.amount,
-          totalGrabableTimes: giftAny.totalGrabableTimes,
-          giftRule: giftAny.giftDistributionRule as GIFT_DISTRIBUTION_RULE,
-        },
-        bfchainCore,
-      );
-    } else if (grabAny.amount === "0") {
-      grabAny.amount = "1";
+    if (grabAny.amount === "0") {
+      if (giftAny.parentAssetType === PARENT_ASSET_TYPE.ASSETS) {
+        grabAny.amount = await this.__calcGrabAssetNumber(
+          {
+            blockSignature: grabAny.blockSignature,
+            transactionSignature: grabAny.transactionSignature,
+            gifterId: argv.recipientId as string,
+            graberId: address,
+            totalAmount: giftAny.amount,
+            totalGrabableTimes: giftAny.totalGrabableTimes,
+            giftRule: giftAny.giftDistributionRule as GIFT_DISTRIBUTION_RULE,
+          },
+          bfchainCore,
+        );
+      } else {
+        grabAny.amount = "1";
+      }
     }
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<GrabAnyTransaction>(
@@ -158,21 +160,23 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
       },
     });
     const giftAny = grabAny.giftAny;
-    if (giftAny.parentAssetType === PARENT_ASSET_TYPE.ASSETS) {
-      grabAny.amount = await this.__calcGrabAssetNumber(
-        {
-          blockSignature: grabAny.blockSignature,
-          transactionSignature: grabAny.transactionSignature,
-          gifterId: argv.recipientId as string,
-          graberId: address,
-          totalAmount: giftAny.amount,
-          totalGrabableTimes: giftAny.totalGrabableTimes,
-          giftRule: giftAny.giftDistributionRule as GIFT_DISTRIBUTION_RULE,
-        },
-        bfchainCore,
-      );
-    } else if (grabAny.amount === "0") {
-      grabAny.amount = "1";
+    if (grabAny.amount === "0") {
+      if (giftAny.parentAssetType === PARENT_ASSET_TYPE.ASSETS) {
+        grabAny.amount = await this.__calcGrabAssetNumber(
+          {
+            blockSignature: grabAny.blockSignature,
+            transactionSignature: grabAny.transactionSignature,
+            gifterId: argv.recipientId as string,
+            graberId: address,
+            totalAmount: giftAny.amount,
+            totalGrabableTimes: giftAny.totalGrabableTimes,
+            giftRule: giftAny.giftDistributionRule as GIFT_DISTRIBUTION_RULE,
+          },
+          bfchainCore,
+        );
+      } else {
+        grabAny.amount = "1";
+      }
     }
 
     if (giftAny.cipherPublicKeys.length > 0) {

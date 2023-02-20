@@ -97,18 +97,20 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
 
     const grabAsset = asset.grabAsset;
     const giftAsset = grabAsset.giftAsset;
-    grabAsset.amount = await this.__calcGrabAssetNumber(
-      {
-        blockSignature: grabAsset.blockSignature,
-        transactionSignature: grabAsset.transactionSignature,
-        gifterId: argv.recipientId as string,
-        graberId: address,
-        totalAmount: giftAsset.amount,
-        totalGrabableTimes: giftAsset.totalGrabableTimes,
-        giftRule: giftAsset.giftDistributionRule,
-      },
-      bfchainCore,
-    );
+    if (grabAsset.amount === "0") {
+      grabAsset.amount = await this.__calcGrabAssetNumber(
+        {
+          blockSignature: grabAsset.blockSignature,
+          transactionSignature: grabAsset.transactionSignature,
+          gifterId: argv.recipientId as string,
+          graberId: address,
+          totalAmount: giftAsset.amount,
+          totalGrabableTimes: giftAsset.totalGrabableTimes,
+          giftRule: giftAsset.giftDistributionRule,
+        },
+        bfchainCore,
+      );
+    }
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<GrabAssetTransaction>(
       GrabAssetTransactionFactory,
@@ -153,18 +155,20 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
       },
     });
     const giftAsset = grabAsset.giftAsset;
-    grabAsset.amount = await this.__calcGrabAssetNumber(
-      {
-        blockSignature: grabAsset.blockSignature,
-        transactionSignature: grabAsset.transactionSignature,
-        gifterId: argv.recipientId as string,
-        graberId: address,
-        totalAmount: giftAsset.amount,
-        totalGrabableTimes: giftAsset.totalGrabableTimes,
-        giftRule: giftAsset.giftDistributionRule,
-      },
-      bfchainCore,
-    );
+    if (grabAsset.amount === "0") {
+      grabAsset.amount = await this.__calcGrabAssetNumber(
+        {
+          blockSignature: grabAsset.blockSignature,
+          transactionSignature: grabAsset.transactionSignature,
+          gifterId: argv.recipientId as string,
+          graberId: address,
+          totalAmount: giftAsset.amount,
+          totalGrabableTimes: giftAsset.totalGrabableTimes,
+          giftRule: giftAsset.giftDistributionRule,
+        },
+        bfchainCore,
+      );
+    }
     if (giftAsset.cipherPublicKeys.length > 0) {
       if (!ciphertext) {
         throw new Error(`ciphertext is required`);
