@@ -12,7 +12,7 @@ export class BFChainGenesisInfo {
   private __chainName = "bfchain";
   private __chainAssetType = "bft";
   private __blockPerRound = 57;
-  private __forgeInterval = 128;
+  private __forgeInterval = 64;
   // FIXME: 临时改成读取 json 文件
   // private __fileSuffix = GENESIS_INFO_FILE_SUFFIX.FILE_JS;
   private __fileSuffix = GENESIS_INFO_FILE_SUFFIX.FILE_JSON;

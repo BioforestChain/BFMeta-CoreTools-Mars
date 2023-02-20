@@ -78,7 +78,7 @@ function createTwoLicense(options: BFChainCoreTools.LicenseConfigOptions) {
     const blockInfo = {
       assetType: "bft",
       blockPerRound: 57,
-      forgeInterval: 128,
+      forgeInterval: 64,
     };
 
     createOneLicense(options, blockInfo, netType);

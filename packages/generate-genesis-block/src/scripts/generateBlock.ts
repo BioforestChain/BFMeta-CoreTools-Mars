@@ -5,8 +5,8 @@ import { SECRET_LANGUAGE_TYPE } from "@bfchain/coretools-secret";
 async function generateGenesisBlock(
   options: BFChainCoreTools.GenerateBlockConfigOptins,
   blockPerRound = 57,
-  forgeInterval = 128,
-  beginEpochTime = new Date(new Date("2020-01-01").setHours(0, 0, 0, 0)).getTime(),
+  forgeInterval = 64,
+  beginEpochTime = new Date(new Date("2023-01-01").setHours(0, 0, 0, 0)).getTime(),
   tpowOfWorkExemptionBlocks?: number,
   maxVotesPerBlock?: number,
   autoCalcMaxVotesPerBlock = true,
@@ -50,7 +50,7 @@ async function generateGenesisBlock(
     await generateGenesisBlock(
       testOptions,
       10,
-      128,
+      64,
       new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
       1,
     );
@@ -58,7 +58,7 @@ async function generateGenesisBlock(
     await generateGenesisBlock(
       testOptions,
       57,
-      128,
+      64,
       new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
       1000,
     );
