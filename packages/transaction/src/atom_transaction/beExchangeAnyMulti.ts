@@ -4,6 +4,7 @@ import {
   BeExchangeAnyMultiTransaction,
   BeExchangeAnyMultiTransactionFactory,
   BFChainCore,
+  PARENT_ASSET_TYPE,
 } from "@bfchain/core";
 
 class MyBeExchangeAnyMulti extends TransactionBase<BeExchangeAnyMultiTransaction> {
@@ -44,24 +45,29 @@ class MyBeExchangeAnyMulti extends TransactionBase<BeExchangeAnyMultiTransaction
       },
     });
 
+    const { toExchangeAssets, beExchangeAsset } = beExchangeAnyMulti;
     let result = BigInt(0);
-    if (txbody.senderId !== txbody.recipientId) {
-      const { toExchangeAssets, beExchangeAsset } = beExchangeAnyMulti;
-      if (beExchangeAsset.beExchangeAssetPrealnum) {
-        result = BigInt(beExchangeAsset.beExchangeAssetPrealnum);
-      } else {
-        for (const toExchangeAsset of toExchangeAssets) {
-          const { toExchangeAssetPrealnum, assetExchangeWeightRatio } = toExchangeAsset;
-          if (assetExchangeWeightRatio) {
-            const beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
-              toExchangeAssetPrealnum,
-              assetExchangeWeightRatio,
-              bfchainCore,
-            );
-            if (result < beExchangeAssetPrealnum) {
-              result = beExchangeAssetPrealnum;
+    if (beExchangeAsset.beExchangeAssetPrealnum) {
+      result = BigInt(beExchangeAsset.beExchangeAssetPrealnum);
+    } else {
+      // 不是主动赎回 be 只能是 0
+      if (txbody.senderId !== txbody.recipientId) {
+        if (beExchangeAsset.beExchangeParentAssetType === PARENT_ASSET_TYPE.ASSETS) {
+          for (const toExchangeAsset of toExchangeAssets) {
+            const { toExchangeAssetPrealnum, assetExchangeWeightRatio } = toExchangeAsset;
+            if (assetExchangeWeightRatio) {
+              const beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
+                toExchangeAssetPrealnum,
+                assetExchangeWeightRatio,
+                bfchainCore,
+              );
+              if (result < beExchangeAssetPrealnum) {
+                result = beExchangeAssetPrealnum;
+              }
             }
           }
+        } else {
+          result = BigInt(1);
         }
       }
     }
@@ -131,22 +137,27 @@ class MyBeExchangeAnyMulti extends TransactionBase<BeExchangeAnyMultiTransaction
     });
     const { toExchangeAssets, beExchangeAsset } = beExchangeAnyMulti;
     let result = BigInt(0);
-    if (txbody.senderId !== txbody.recipientId) {
-      if (beExchangeAsset.beExchangeAssetPrealnum) {
-        result = BigInt(beExchangeAsset.beExchangeAssetPrealnum);
-      } else {
-        for (const toExchangeAsset of toExchangeAssets) {
-          const { toExchangeAssetPrealnum, assetExchangeWeightRatio } = toExchangeAsset;
-          if (assetExchangeWeightRatio) {
-            const beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
-              toExchangeAssetPrealnum,
-              assetExchangeWeightRatio,
-              bfchainCore,
-            );
-            if (result < beExchangeAssetPrealnum) {
-              result = beExchangeAssetPrealnum;
+    if (beExchangeAsset.beExchangeAssetPrealnum) {
+      result = BigInt(beExchangeAsset.beExchangeAssetPrealnum);
+    } else {
+      // 不是主动赎回 be 只能是 0
+      if (txbody.senderId !== txbody.recipientId) {
+        if (beExchangeAsset.beExchangeParentAssetType === PARENT_ASSET_TYPE.ASSETS) {
+          for (const toExchangeAsset of toExchangeAssets) {
+            const { toExchangeAssetPrealnum, assetExchangeWeightRatio } = toExchangeAsset;
+            if (assetExchangeWeightRatio) {
+              const beExchangeAssetPrealnum = this.__calcBeExchangeAssetPrealnum(
+                toExchangeAssetPrealnum,
+                assetExchangeWeightRatio,
+                bfchainCore,
+              );
+              if (result < beExchangeAssetPrealnum) {
+                result = beExchangeAssetPrealnum;
+              }
             }
           }
+        } else {
+          result = BigInt(1);
         }
       }
     }
