@@ -64,7 +64,11 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
 
   async getTransactionWithoutSignature(
     argv: BFChainCoreTools.MyTransactionOptions,
-    asset: BFChainCore.GrabAnyAssetJSON,
+    asset: {
+      grabAny: Omit<BFChainCore.GrabAnyJSON, "amount"> & {
+        amount?: string;
+      };
+    },
     bfchainCore: BFChainCore,
   ) {
     const publicKey = argv.publicKey;
@@ -98,7 +102,10 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
 
     const grabAny = asset.grabAny;
     const giftAny = grabAny.giftAny;
-    if (grabAny.amount === "0") {
+    let amount = "0";
+    if (grabAny.amount) {
+      amount = grabAny.amount;
+    } else {
       if (giftAny.parentAssetType === PARENT_ASSET_TYPE.ASSETS) {
         grabAny.amount = await this.__calcGrabAssetNumber(
           {
@@ -113,20 +120,27 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
           bfchainCore,
         );
       } else {
-        grabAny.amount = "1";
+        amount = "1";
       }
     }
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<GrabAnyTransaction>(
       GrabAnyTransactionFactory,
       txbody,
-      asset,
+      {
+        grabAny: {
+          ...grabAny,
+          amount,
+        },
+      },
     );
   }
 
   async generateGrabAny(
     argv: BFChainCoreTools.MyTransactionArgv,
-    grabAny: BFChainCore.GrabAnyJSON,
+    grabAny: Omit<BFChainCore.GrabAnyJSON, "amount"> & {
+      amount?: string;
+    },
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     ciphertext?: string,
@@ -160,7 +174,10 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
       },
     });
     const giftAny = grabAny.giftAny;
-    if (grabAny.amount === "0") {
+    let amount = "0";
+    if (grabAny.amount) {
+      amount = grabAny.amount;
+    } else {
       if (giftAny.parentAssetType === PARENT_ASSET_TYPE.ASSETS) {
         grabAny.amount = await this.__calcGrabAssetNumber(
           {
@@ -175,7 +192,7 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
           bfchainCore,
         );
       } else {
-        grabAny.amount = "1";
+        amount = "1";
       }
     }
 
@@ -195,7 +212,10 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
       GrabAnyTransactionFactory,
       txbody,
       {
-        grabAny,
+        grabAny: {
+          ...grabAny,
+          amount,
+        },
       },
       keypair,
       secondKeypair,
