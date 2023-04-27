@@ -135,10 +135,7 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
       }
     }
 
-    if (beExchangeAsset.exchangeAsset.cipherPublicKeys.length > 0) {
-      if (!ciphertext) {
-        throw new Error(`ciphertext is required`);
-      }
+    if (ciphertext !== undefined) {
       beExchangeAsset.ciphertextSignature = await this.getCiphertextSignature(
         ciphertext,
         address,

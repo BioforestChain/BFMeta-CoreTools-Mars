@@ -83,10 +83,7 @@ class MyBeExchangeSpecialAsset extends TransactionBase<BeExchangeSpecialAssetTra
         value: beExchangeSpecialAsset.transactionSignature,
       },
     });
-    if (beExchangeSpecialAsset.exchangeSpecialAsset.cipherPublicKeys.length > 0) {
-      if (!ciphertext) {
-        throw new Error(`ciphertext is required`);
-      }
+    if (ciphertext !== undefined) {
       beExchangeSpecialAsset.ciphertextSignature = await this.getCiphertextSignature(
         ciphertext,
         address,

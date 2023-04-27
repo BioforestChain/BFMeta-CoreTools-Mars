@@ -149,10 +149,7 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
         }
       }
     }
-    if (exchangeAny.cipherPublicKeys.length > 0) {
-      if (!ciphertext) {
-        throw new Error(`ciphertext is required`);
-      }
+    if (ciphertext !== undefined) {
       beExchangeAny.ciphertextSignature = await this.getCiphertextSignature(
         ciphertext,
         address,

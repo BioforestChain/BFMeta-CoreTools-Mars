@@ -196,10 +196,7 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
       }
     }
 
-    if (giftAny.cipherPublicKeys.length > 0) {
-      if (!ciphertext) {
-        throw new Error(`ciphertext is required`);
-      }
+    if (ciphertext !== undefined) {
       grabAny.ciphertextSignature = await this.getCiphertextSignature(
         ciphertext,
         address,

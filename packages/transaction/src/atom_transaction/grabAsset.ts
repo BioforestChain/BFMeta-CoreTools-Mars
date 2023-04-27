@@ -169,10 +169,7 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
         bfchainCore,
       );
     }
-    if (giftAsset.cipherPublicKeys.length > 0) {
-      if (!ciphertext) {
-        throw new Error(`ciphertext is required`);
-      }
+    if (ciphertext !== undefined) {
       grabAsset.ciphertextSignature = await this.getCiphertextSignature(
         ciphertext,
         address,

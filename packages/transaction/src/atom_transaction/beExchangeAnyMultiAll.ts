@@ -94,7 +94,7 @@ class MyBeExchangeAnyMultiAll extends TransactionBase<BeExchangeAnyMultiAllTrans
       },
     });
     let ciphertextSignature!: BFChainCore.AccountSignatureJSON;
-    if (ciphertext) {
+    if (ciphertext !== undefined) {
       ciphertextSignature = await this.getCiphertextSignature(
         ciphertext,
         address,
