@@ -4,7 +4,7 @@ export declare class DatabaseReader {
     private __magic;
     private __transactionHelper;
     constructor(__magic: string, __transactionHelper: TransactionHelper);
-    getAddresses(transaction: BFChainCore.Transaction | BFChainCore.TransactionJSON): string[];
+    getAddresses(transaction: BFChainCore.Transaction | BFChainCore.TransactionJSON, addressSet: Set<string>): void;
     compressionTransaction(transaction: BFChainCore.Transaction): import("./constants").CompressedTransaction;
     compressionTransactionInBlock(trsInBlock: BFChainCore.TransactionInBlock): import("./constants").CompressedTransactionInBlock;
     decompressionTransaction<T extends BFChainCore.TransactionJSON>(compressedTr: BFChainCoreTools.DatabaseReader.CompressedTransactionInsertModel): T;
