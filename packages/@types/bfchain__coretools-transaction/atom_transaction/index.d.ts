@@ -40,3 +40,8 @@ export * from "./toExchangeAnyMulti";
 export * from "./beExchangeAnyMulti";
 export * from "./toExchangeAnyMultiAll";
 export * from "./beExchangeAnyMultiAll";
+export * from "./multiple";
+export * from "./promise";
+export * from "./promiseResolve";
+export * from "./macro";
+export * from "./macroCall";
