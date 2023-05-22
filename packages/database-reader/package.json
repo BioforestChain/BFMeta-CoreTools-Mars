@@ -1,0 +1,25 @@
+{
+  "name": "@bfchain/coretools-database-reader",
+  "version": "3.0.19",
+  "description": "",
+  "main": "build/cjs/index.js",
+  "module": "build/esm/index.js",
+  "type": "commonjs",
+  "keywords": [
+    "core"
+  ],
+  "author": "BFChain Team",
+  "license": "MIT",
+  "dependencies": {
+    "@bfchain/core": "~8.0.91",
+    "@bfchain/coretools-typings": "3.0.19"
+  },
+  "devDependencies": {
+    "@types/mongoose": "5.10.2"
+  },
+  "gitHead": "a1fd5d86ea581425c6fd0ea63114d4d9062e6dca",
+  "files": [
+    "build"
+  ],
+  "types": "build/cjs/index.d.ts"
+}
