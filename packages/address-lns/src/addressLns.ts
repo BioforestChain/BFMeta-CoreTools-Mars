@@ -67,7 +67,7 @@ export class AddressLns {
   }
 
   async generateMarkTransaction(
-    argv: BFChainCoreTools.MarkTransactionArgv,
+    argv: BFChainCoreTools.AddressLns.MarkTransactionArgv,
     mark: BFChainCore.MarkJSON,
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     transactionCore: TransactionCore,

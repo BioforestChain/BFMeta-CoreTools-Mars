@@ -11,14 +11,14 @@ export class AccountKeypoint {
   private __fileHelper!: FileHelper;
   constructor(
     @Inject(KEYPOINT_ARGS.logger)
-    private __logger: BFChainCoreTools.Logger,
+    private __logger: BFChainCoreTools.KeypointPackager.Logger,
     @Inject(KEYPOINT_ARGS.checkpointRootPath)
     private __checkpointRootPath: string,
   ) {}
 
   static from(
     args: {
-      logger: BFChainCoreTools.Logger;
+      logger: BFChainCoreTools.KeypointPackager.Logger;
       checkpointRootPath: string;
     },
     moduleMap = new ModuleStroge(),
@@ -37,17 +37,17 @@ export class AccountKeypoint {
   private __memoryStorage = new MemoryStorage<{
     [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_MAP]: Map<
       string,
-      BFChainCoreTools.Accounts.AccountInfoModel
+      BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel
     >;
     [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_NEW_DELEGATE_MAP]: Map<
       string,
-      BFChainCoreTools.Accounts.AccountInfoModel
+      BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel
     >;
-    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ORDINARY_ACCOUNTS_INFO]: BFChainCoreTools.Accounts.OrdinaryAccountsInfoModel;
-    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_ACCOUNTS_INFO]: BFChainCoreTools.Accounts.DelegateAccountsInfoModel;
-    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_ASSETS]: BFChainCoreTools.Accounts.AccountsAssetsModel;
-    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_FROZEN_ASSETS]: BFChainCoreTools.Accounts.AccountsFrozenAssetsModel;
-    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS]: BFChainCoreTools.Accounts.DeletedFrozenAssetsModel;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ORDINARY_ACCOUNTS_INFO]: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_ACCOUNTS_INFO]: BFChainCoreTools.KeypointPackager.Accounts.DelegateAccountsInfoModel;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_ASSETS]: BFChainCoreTools.KeypointPackager.Accounts.AccountsAssetsModel;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_FROZEN_ASSETS]: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS]: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
   }>(this.__fileHelper);
 
   /**
@@ -102,21 +102,27 @@ export class AccountKeypoint {
     return this.__memoryStorage.backupInactiveMemory.bind(this.__memoryStorage);
   }
 
-  setDelegateAccountsInfo(value: BFChainCoreTools.Accounts.DelegateAccountsInfoModel) {
+  setDelegateAccountsInfo(
+    value: BFChainCoreTools.KeypointPackager.Accounts.DelegateAccountsInfoModel,
+  ) {
     this.__memoryStorage.setMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_ACCOUNTS_INFO,
       value,
     );
   }
 
-  setAccountsFrozenAssets(value: BFChainCoreTools.Accounts.AccountsFrozenAssetsModel) {
+  setAccountsFrozenAssets(
+    value: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel,
+  ) {
     this.__memoryStorage.setMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_FROZEN_ASSETS,
       value,
     );
   }
 
-  setDeletedFrozenAssets(value: BFChainCoreTools.Accounts.DeletedFrozenAssetsModel) {
+  setDeletedFrozenAssets(
+    value: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel,
+  ) {
     this.__memoryStorage.setMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS,
       value,
@@ -147,7 +153,7 @@ export class AccountKeypoint {
   }
 
   private __restoreCheckPointWithSkiper(
-    options: BFChainCoreTools.RestoreCheckPointOptions,
+    options: BFChainCoreTools.KeypointPackager.RestoreCheckPointOptions,
     skiper: (address: string) => boolean,
   ) {
     const logger = this.__logger;
@@ -184,12 +190,12 @@ export class AccountKeypoint {
       logger.debug(`开始读取 ${filePath}`);
       const buf = fileHelper.readFileFromPath(filePath);
       const __backup: {
-        memInfo_accountsInfo?: BFChainCoreTools.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_ordinaryAccountsInfo: BFChainCoreTools.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_delegateAccountsInfo: BFChainCoreTools.Accounts.DelegateAccountsInfoModel;
-        memInfo_accountsAssets: BFChainCoreTools.Accounts.AccountsAssetsModel;
-        memInfo_accountsFrozenAssets: BFChainCoreTools.Accounts.AccountsFrozenAssetsModel;
-        memInfo_deletedFrozenAssets: BFChainCoreTools.Accounts.DeletedFrozenAssetsModel;
+        memInfo_accountsInfo?: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
+        memInfo_ordinaryAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
+        memInfo_delegateAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.DelegateAccountsInfoModel;
+        memInfo_accountsAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsAssetsModel;
+        memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
+        memInfo_deletedFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
       } = (v8 as any).deserialize(buf);
       const {
         memInfo_ordinaryAccountsInfo,
@@ -268,9 +274,9 @@ export class AccountKeypoint {
       logger.debug(`开始读取 ${filePath}`);
       const buf = fileHelper.readFileFromPath(filePath);
       const __inactiveBackup: {
-        memInfo_ordinaryAccountsInfo: BFChainCoreTools.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_accountsAssets: BFChainCoreTools.Accounts.AccountsAssetsModel;
-        memInfo_accountsFrozenAssets: BFChainCoreTools.Accounts.AccountsFrozenAssetsModel;
+        memInfo_ordinaryAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
+        memInfo_accountsAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsAssetsModel;
+        memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
       } = (v8 as any).deserialize(buf);
       const { memInfo_ordinaryAccountsInfo, memInfo_accountsAssets, memInfo_accountsFrozenAssets } =
         __inactiveBackup;
@@ -340,7 +346,7 @@ export class AccountKeypoint {
   }
 
   private __restoreCheckPointWithoutSkiper(
-    options: BFChainCoreTools.RestoreCheckPointOptions,
+    options: BFChainCoreTools.KeypointPackager.RestoreCheckPointOptions,
   ) {
     const logger = this.__logger;
     const fileHelper = this.__fileHelper;
@@ -377,12 +383,12 @@ export class AccountKeypoint {
       logger.debug(`开始读取 ${filePath}`);
       const buf = fileHelper.readFileFromPath(filePath);
       const __backup: {
-        memInfo_accountsInfo?: BFChainCoreTools.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_ordinaryAccountsInfo: BFChainCoreTools.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_delegateAccountsInfo: BFChainCoreTools.Accounts.DelegateAccountsInfoModel;
-        memInfo_accountsAssets: BFChainCoreTools.Accounts.AccountsAssetsModel;
-        memInfo_accountsFrozenAssets: BFChainCoreTools.Accounts.AccountsFrozenAssetsModel;
-        memInfo_deletedFrozenAssets: BFChainCoreTools.Accounts.DeletedFrozenAssetsModel;
+        memInfo_accountsInfo?: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
+        memInfo_ordinaryAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
+        memInfo_delegateAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.DelegateAccountsInfoModel;
+        memInfo_accountsAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsAssetsModel;
+        memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
+        memInfo_deletedFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
       } = (v8 as any).deserialize(buf);
       const {
         memInfo_ordinaryAccountsInfo,
@@ -447,9 +453,9 @@ export class AccountKeypoint {
       logger.debug(`开始读取 ${filePath}`);
       const buf = fileHelper.readFileFromPath(filePath);
       const __inactiveBackup: {
-        memInfo_ordinaryAccountsInfo: BFChainCoreTools.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_accountsAssets: BFChainCoreTools.Accounts.AccountsAssetsModel;
-        memInfo_accountsFrozenAssets: BFChainCoreTools.Accounts.AccountsFrozenAssetsModel;
+        memInfo_ordinaryAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
+        memInfo_accountsAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsAssetsModel;
+        memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
       } = (v8 as any).deserialize(buf);
       const { memInfo_ordinaryAccountsInfo, memInfo_accountsAssets, memInfo_accountsFrozenAssets } =
         __inactiveBackup;
@@ -516,7 +522,7 @@ export class AccountKeypoint {
    * @param skiper
    */
   restoreCheckPoint(
-    options: BFChainCoreTools.RestoreCheckPointOptions,
+    options: BFChainCoreTools.KeypointPackager.RestoreCheckPointOptions,
     skiper?: (address: string) => boolean,
   ) {
     if (skiper) {

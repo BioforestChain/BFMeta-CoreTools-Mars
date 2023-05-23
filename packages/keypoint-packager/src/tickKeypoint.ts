@@ -20,7 +20,7 @@ export class TickKeypoint {
 
   static from(
     args: {
-      logger: BFChainCoreTools.Logger;
+      logger: BFChainCoreTools.KeypointPackager.Logger;
       checkpointRootPath: string;
     },
     moduleMap = new ModuleStroge(),
@@ -37,11 +37,11 @@ export class TickKeypoint {
   }
 
   private __memoryStorage = new MemoryStorage<{
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_ROUND_DELEGATES]: BFChainCoreTools.Ticks.RoundDelegatesModel;
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_BALANCE_AND_TX_RATE]: BFChainCoreTools.Ticks.BalanceAndTxRateModel;
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_VOTE_RECORDS]: BFChainCoreTools.Ticks.VoteRecordsModel;
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_DELEGATES_VOTERS]: BFChainCoreTools.Ticks.DelegatesVotersModel;
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_VOTE_ACCOUNTS]: BFChainCoreTools.Ticks.VoteAccountsModel;
+    [TICK_MEMORY_STORAGE_KEYS.ROUND_ROUND_DELEGATES]: BFChainCoreTools.KeypointPackager.Ticks.RoundDelegatesModel;
+    [TICK_MEMORY_STORAGE_KEYS.ROUND_BALANCE_AND_TX_RATE]: BFChainCoreTools.KeypointPackager.Ticks.BalanceAndTxRateModel;
+    [TICK_MEMORY_STORAGE_KEYS.ROUND_VOTE_RECORDS]: BFChainCoreTools.KeypointPackager.Ticks.VoteRecordsModel;
+    [TICK_MEMORY_STORAGE_KEYS.ROUND_DELEGATES_VOTERS]: BFChainCoreTools.KeypointPackager.Ticks.DelegatesVotersModel;
+    [TICK_MEMORY_STORAGE_KEYS.ROUND_VOTE_ACCOUNTS]: BFChainCoreTools.KeypointPackager.Ticks.VoteAccountsModel;
     [TICK_MEMORY_STORAGE_KEYS.ROUND_MAX_TX_COUNT]: number;
     [TICK_MEMORY_STORAGE_KEYS.ROUND_MAX_BEGIN_BALANCE]: bigint;
   }>(this.__fileHelper);
@@ -118,7 +118,7 @@ export class TickKeypoint {
    * @param options
    * @param skiper
    */
-  restoreCheckPoint(options: BFChainCoreTools.RestoreCheckPointOptions) {
+  restoreCheckPoint(options: BFChainCoreTools.KeypointPackager.RestoreCheckPointOptions) {
     const logger = this.__logger;
     const fileHelper = this.__fileHelper;
     const memoryStorage = this.__memoryStorage;

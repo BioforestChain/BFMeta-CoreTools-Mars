@@ -20,7 +20,7 @@ export class AssetKeypoint {
 
   static from(
     args: {
-      logger: BFChainCoreTools.Logger;
+      logger: BFChainCoreTools.KeypointPackager.Logger;
       checkpointRootPath: string;
     },
     moduleMap = new ModuleStroge(),
@@ -37,20 +37,20 @@ export class AssetKeypoint {
   }
 
   private __memoryStorage = new MemoryStorage<{
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ASSET]: BFChainCoreTools.Assets.MemAssetsIndexesModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DAPP]: BFChainCoreTools.Assets.MemDappsIndexesModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_LOCATIONNAME]: BFChainCoreTools.Assets.MemLocationNameIndexesModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DISABLE_LOCATIONNAME]: BFChainCoreTools.Assets.MemDisableLocationNameModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_CURRENCY]: BFChainCoreTools.Assets.MemCurrencyModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DISABLE_CURRENCY]: BFChainCoreTools.Assets.MemCurrencyModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_MAGIC]: BFChainCoreTools.Assets.MemMagicModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_CHAIN]: BFChainCoreTools.Assets.MemChainIndexesModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_VOTE]: BFChainCoreTools.Assets.MemVotesIndexesModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_USERNAME]: BFChainCoreTools.Assets.MemUsernameModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ENTITY_FACTORY]: BFChainCoreTools.Assets.MemEntityFactoryIndexesModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ENTITY]: BFChainCoreTools.Assets.MemEntityIndexesModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DELETED_ENTITIES]: BFChainCoreTools.Assets.DeletedEntitiesModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_MIGRATE_CERTIFICATE]: BFChainCoreTools.Assets.MemMigrateCertificateModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ASSET]: BFChainCoreTools.KeypointPackager.Assets.MemAssetsIndexesModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DAPP]: BFChainCoreTools.KeypointPackager.Assets.MemDappsIndexesModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_LOCATIONNAME]: BFChainCoreTools.KeypointPackager.Assets.MemLocationNameIndexesModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DISABLE_LOCATIONNAME]: BFChainCoreTools.KeypointPackager.Assets.MemDisableLocationNameModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_CURRENCY]: BFChainCoreTools.KeypointPackager.Assets.MemCurrencyModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DISABLE_CURRENCY]: BFChainCoreTools.KeypointPackager.Assets.MemCurrencyModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_MAGIC]: BFChainCoreTools.KeypointPackager.Assets.MemMagicModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_CHAIN]: BFChainCoreTools.KeypointPackager.Assets.MemChainIndexesModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_VOTE]: BFChainCoreTools.KeypointPackager.Assets.MemVotesIndexesModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_USERNAME]: BFChainCoreTools.KeypointPackager.Assets.MemUsernameModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ENTITY_FACTORY]: BFChainCoreTools.KeypointPackager.Assets.MemEntityFactoryIndexesModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ENTITY]: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DELETED_ENTITIES]: BFChainCoreTools.KeypointPackager.Assets.DeletedEntitiesModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_MIGRATE_CERTIFICATE]: BFChainCoreTools.KeypointPackager.Assets.MemMigrateCertificateModel;
   }>(this.__fileHelper);
 
   initMemoryStorage() {
@@ -110,11 +110,11 @@ export class AssetKeypoint {
     return this.__memoryStorage.backupInactiveMemory.bind(this.__memoryStorage);
   }
 
-  setEntity(value: BFChainCoreTools.Assets.MemEntityIndexesModel) {
+  setEntity(value: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel) {
     this.__memoryStorage.setMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ENTITY, value);
   }
 
-  setDeletedEntities(value: BFChainCoreTools.Assets.DeletedEntitiesModel) {
+  setDeletedEntities(value: BFChainCoreTools.KeypointPackager.Assets.DeletedEntitiesModel) {
     this.__memoryStorage.setMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DELETED_ENTITIES, value);
   }
 
@@ -147,7 +147,7 @@ export class AssetKeypoint {
    * @param inactiveMemAsset
    */
   private __restoreInactiveMemAsset(
-    inactiveMemAsset?: BFChainCoreTools.Assets.MemAssetsIndexesModel,
+    inactiveMemAsset?: BFChainCoreTools.KeypointPackager.Assets.MemAssetsIndexesModel,
   ) {
     if (!inactiveMemAsset) {
       return;
@@ -175,7 +175,7 @@ export class AssetKeypoint {
    * @param inactiveMemDApp
    */
   private __restoreInactiveMemDApp(
-    inactiveMemDApp?: BFChainCoreTools.Assets.MemDappsIndexesModel,
+    inactiveMemDApp?: BFChainCoreTools.KeypointPackager.Assets.MemDappsIndexesModel,
   ) {
     if (!inactiveMemDApp) {
       return;
@@ -203,7 +203,7 @@ export class AssetKeypoint {
    * @param inactiveMemCurrency
    */
   private __restoreInactiveMemCurrency(
-    inactiveMemCurrency?: BFChainCoreTools.Assets.MemCurrencyModel,
+    inactiveMemCurrency?: BFChainCoreTools.KeypointPackager.Assets.MemCurrencyModel,
   ) {
     if (!inactiveMemCurrency) {
       return;
@@ -225,7 +225,7 @@ export class AssetKeypoint {
    * @param inactiveMemLocationNames
    */
   private __restoreInactiveMemLocationName(
-    inactiveMemLocationNames?: BFChainCoreTools.Assets.MemLocationNameIndexesModel,
+    inactiveMemLocationNames?: BFChainCoreTools.KeypointPackager.Assets.MemLocationNameIndexesModel,
   ) {
     if (!inactiveMemLocationNames) {
       return;
@@ -253,7 +253,7 @@ export class AssetKeypoint {
    * @param inactiveMemMagics
    */
   private __restoreInactiveMemMagic(
-    inactiveMemMagics?: BFChainCoreTools.Assets.MemMagicModel,
+    inactiveMemMagics?: BFChainCoreTools.KeypointPackager.Assets.MemMagicModel,
   ) {
     if (!inactiveMemMagics) {
       return;
@@ -275,7 +275,7 @@ export class AssetKeypoint {
    * @param inactiveMemChain
    */
   private __restoreInactiveMemChain(
-    inactiveMemChain?: BFChainCoreTools.Assets.MemChainIndexesModel,
+    inactiveMemChain?: BFChainCoreTools.KeypointPackager.Assets.MemChainIndexesModel,
   ) {
     if (!inactiveMemChain) {
       return;
@@ -297,7 +297,7 @@ export class AssetKeypoint {
    * @param inactiveMemUsernames
    */
   private __restoreInactiveMemUsername(
-    inactiveMemUsernames?: BFChainCoreTools.Assets.MemUsernameModel,
+    inactiveMemUsernames?: BFChainCoreTools.KeypointPackager.Assets.MemUsernameModel,
   ) {
     if (!inactiveMemUsernames) {
       return;
@@ -319,7 +319,7 @@ export class AssetKeypoint {
    * @param inactiveMemVotes
    */
   private __restoreInactiveMemVote(
-    inactiveMemVotes?: BFChainCoreTools.Assets.MemVotesIndexesModel,
+    inactiveMemVotes?: BFChainCoreTools.KeypointPackager.Assets.MemVotesIndexesModel,
   ) {
     return true;
   }
@@ -330,7 +330,7 @@ export class AssetKeypoint {
    * @param inactiveMemEntityFactory
    */
   private __restoreInactiveMemEntityFactory(
-    inactiveMemEntityFactory?: BFChainCoreTools.Assets.MemEntityFactoryIndexesModel,
+    inactiveMemEntityFactory?: BFChainCoreTools.KeypointPackager.Assets.MemEntityFactoryIndexesModel,
   ) {
     if (!inactiveMemEntityFactory) {
       return;
@@ -358,7 +358,7 @@ export class AssetKeypoint {
    * @param inactiveMemEntity
    */
   private __restoreInactiveMemEntity(
-    inactiveMemEntity?: BFChainCoreTools.Assets.MemEntityIndexesModel,
+    inactiveMemEntity?: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel,
   ) {
     if (!inactiveMemEntity) {
       return;
@@ -393,7 +393,7 @@ export class AssetKeypoint {
    * @param inactiveMemMigrateCertificate
    */
   private __restoreInactiveMemMigrateCertificate(
-    inactiveMemMigrateCertificate?: BFChainCoreTools.Assets.MemMigrateCertificateModel,
+    inactiveMemMigrateCertificate?: BFChainCoreTools.KeypointPackager.Assets.MemMigrateCertificateModel,
   ) {
     if (!inactiveMemMigrateCertificate) {
       return;
@@ -416,7 +416,7 @@ export class AssetKeypoint {
    * @param options
    * @param skiper
    */
-  restoreCheckPoint(options: BFChainCoreTools.RestoreCheckPointOptions) {
+  restoreCheckPoint(options: BFChainCoreTools.KeypointPackager.RestoreCheckPointOptions) {
     const logger = this.__logger;
     const fileHelper = this.__fileHelper;
     const memoryStorage = this.__memoryStorage;
@@ -440,17 +440,17 @@ export class AssetKeypoint {
       logger.debug(`开始读取 ${filePath}`);
       const inactiveBuf = fileHelper.readFileFromPath(filePath);
       const inactiveResult: {
-        memTemp_memAsset: BFChainCoreTools.Assets.MemAssetsIndexesModel;
-        memTemp_memDapp: BFChainCoreTools.Assets.MemDappsIndexesModel;
-        memTemp_memLocationName: BFChainCoreTools.Assets.MemLocationNameIndexesModel;
-        memTemp_memCurrency: BFChainCoreTools.Assets.MemCurrencyModel;
-        memTemp_memMagic: BFChainCoreTools.Assets.MemMagicModel;
-        memTemp_memChain: BFChainCoreTools.Assets.MemChainIndexesModel;
-        memTemp_memVote: BFChainCoreTools.Assets.MemVotesIndexesModel;
-        memTemp_memUsername: BFChainCoreTools.Assets.MemUsernameModel;
-        memTemp_memEntityFactory: BFChainCoreTools.Assets.MemEntityFactoryIndexesModel;
-        memTemp_memEntity: BFChainCoreTools.Assets.MemEntityIndexesModel;
-        memTemp_memMigrateCertificate: BFChainCoreTools.Assets.MemMigrateCertificateModel;
+        memTemp_memAsset: BFChainCoreTools.KeypointPackager.Assets.MemAssetsIndexesModel;
+        memTemp_memDapp: BFChainCoreTools.KeypointPackager.Assets.MemDappsIndexesModel;
+        memTemp_memLocationName: BFChainCoreTools.KeypointPackager.Assets.MemLocationNameIndexesModel;
+        memTemp_memCurrency: BFChainCoreTools.KeypointPackager.Assets.MemCurrencyModel;
+        memTemp_memMagic: BFChainCoreTools.KeypointPackager.Assets.MemMagicModel;
+        memTemp_memChain: BFChainCoreTools.KeypointPackager.Assets.MemChainIndexesModel;
+        memTemp_memVote: BFChainCoreTools.KeypointPackager.Assets.MemVotesIndexesModel;
+        memTemp_memUsername: BFChainCoreTools.KeypointPackager.Assets.MemUsernameModel;
+        memTemp_memEntityFactory: BFChainCoreTools.KeypointPackager.Assets.MemEntityFactoryIndexesModel;
+        memTemp_memEntity: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel;
+        memTemp_memMigrateCertificate: BFChainCoreTools.KeypointPackager.Assets.MemMigrateCertificateModel;
       } = (v8 as any).deserialize(inactiveBuf);
       this.__restoreInactiveMemAsset(inactiveResult.memTemp_memAsset);
       this.__restoreInactiveMemDApp(inactiveResult.memTemp_memDapp);
