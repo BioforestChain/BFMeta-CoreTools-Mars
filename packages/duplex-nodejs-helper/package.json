@@ -1,0 +1,29 @@
+{
+  "name": "@bfchain/coretools-duplex-nodejs-helper",
+  "version": "3.0.24",
+  "description": "",
+  "main": "build/cjs/index.js",
+  "module": "build/esm/index.js",
+  "type": "commonjs",
+  "keywords": [
+    "core"
+  ],
+  "author": "BFChain Team",
+  "license": "MIT",
+  "dependencies": {
+    "@bfchain/core": "~8.0.91",
+    "@bfchain/coretools-transaction": "3.0.24",
+    "@bfchain/coretools-typings": "3.0.24",
+    "@bfchain/duplex": "~5.0.3",
+    "@bfchain/protobuf": "~4.1.13",
+    "@bfchain/util": "~4.12.44"
+  },
+  "peerDependencies": {
+    "@types/ws": "^6.0.4"
+  },
+  "gitHead": "a1fd5d86ea581425c6fd0ea63114d4d9062e6dca",
+  "files": [
+    "build"
+  ],
+  "types": "build/cjs/index.d.ts"
+}

@@ -8,6 +8,7 @@ const dependencies = {
   "@bfchain/license": "~4.0.5",
   "@bfchain/protobuf": "~4.1.13",
   "@bfchain/util": "~4.12.44",
+  "@bfchain/duplex": "~5.0.3",
 };
 
 function package() {

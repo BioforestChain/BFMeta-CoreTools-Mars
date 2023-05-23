@@ -625,6 +625,96 @@
     yaml "^1.10.2"
     yargs "^17.0.1"
 
+"@bfchain/duplex-core@5.0.3":
+  version "5.0.3"
+  resolved "http://192.168.250.245:4873/@bfchain%2fduplex-core/-/duplex-core-5.0.3.tgz#faa75270c96fd2a4839348602619aa6bee33a1d9"
+  integrity sha512-FgPLX0LmezYAU2K/Fb/bLJg7hrEZUyXhZpYZgiS3nsmwou3/Tx9bmnaAy7cN/R7freu+bmMw3n+ZmfvpaaiYVA==
+  dependencies:
+    "@bfchain/duplex-diht" "5.0.3"
+    "@bfchain/duplex-dpl" "5.0.3"
+    "@bfchain/duplex-exception" "5.0.3"
+    "@bfchain/duplex-helper" "5.0.3"
+    "@bfchain/duplex-model" "5.0.3"
+    "@bfchain/duplex-typings" "5.0.3"
+
+"@bfchain/duplex-diht@5.0.3":
+  version "5.0.3"
+  resolved "http://192.168.250.245:4873/@bfchain%2fduplex-diht/-/duplex-diht-5.0.3.tgz#5d031d68b73d1d666872190e6afe8f2b4a95d7f6"
+  integrity sha512-xRMxDb+KmFx5sFt7CdDmodavI0a1PFgYg2F2IKlvubGWVAwKAZYzZOw5GngPH92RLBUqw9HnnzfUwsJPrHgmUA==
+  dependencies:
+    "@bfchain/duplex-dpl" "5.0.3"
+    "@bfchain/duplex-helper" "5.0.3"
+    "@bfchain/duplex-model" "5.0.3"
+    "@bfchain/duplex-typings" "5.0.3"
+
+"@bfchain/duplex-dpl@5.0.3":
+  version "5.0.3"
+  resolved "http://192.168.250.245:4873/@bfchain%2fduplex-dpl/-/duplex-dpl-5.0.3.tgz#8a0825aad562f236fd95252b5e3795da4cd251ac"
+  integrity sha512-xUD05bsZ44PULcX1AoQ54/kO4UHoa0d8Zg2zkgn1T+TFnY3yiBCOh8cNzHeste5YOAQdMCaXKb7LBM3vFmPpWg==
+  dependencies:
+    "@bfchain/duplex-exception" "5.0.3"
+    "@bfchain/duplex-helper" "5.0.3"
+    "@bfchain/duplex-model" "5.0.3"
+    "@bfchain/duplex-typings" "5.0.3"
+
+"@bfchain/duplex-exception@5.0.3":
+  version "5.0.3"
+  resolved "http://192.168.250.245:4873/@bfchain%2fduplex-exception/-/duplex-exception-5.0.3.tgz#9ee1b5473b68834213c61b6a6e364ff571a096dc"
+  integrity sha512-yFHNBJLibkPPx4af6YZMdoy5NIl2tHh2L6mB/6q5a3yjcgz+NqvP16CFi2KhUNc9N0ARaTl7MRRBwfcDsrNI1g==
+  dependencies:
+    "@bfchain/duplex-typings" "5.0.3"
+
+"@bfchain/duplex-helper@5.0.3":
+  version "5.0.3"
+  resolved "http://192.168.250.245:4873/@bfchain%2fduplex-helper/-/duplex-helper-5.0.3.tgz#119f69456fe974e4d2d549e113c3c0f2ee6ec497"
+  integrity sha512-/fOpdFkUT4VpzPffq5J2BJCDEGII5UXYedRjn3Cn3H7E0yqCOr07jzwOXzzMXLz8ircpYUo7onAfePJsU8XU/A==
+  dependencies:
+    "@bfchain/duplex-exception" "5.0.3"
+    "@bfchain/duplex-model" "5.0.3"
+    "@bfchain/duplex-typings" "5.0.3"
+
+"@bfchain/duplex-kv-storage-channel@5.0.3":
+  version "5.0.3"
+  resolved "http://192.168.250.245:4873/@bfchain%2fduplex-kv-storage-channel/-/duplex-kv-storage-channel-5.0.3.tgz#9133ee67f6e15f5a3bb15313cb3564b0b3367432"
+  integrity sha512-vajuXER7H6fuBnLiCvH90SpozDbSeGy+20EgvGvM4mOV+mBi7FyV6zjEA8fcajG4oSRh9DEUwwNNiAJLaeixhw==
+  dependencies:
+    "@bfchain/duplex-typings" "5.0.3"
+
+"@bfchain/duplex-lns-channel@5.0.3":
+  version "5.0.3"
+  resolved "http://192.168.250.245:4873/@bfchain%2fduplex-lns-channel/-/duplex-lns-channel-5.0.3.tgz#50f5f9a75856bd0cfa236ec75a9f0e6dfaf4041e"
+  integrity sha512-+PDVrK66pnNEIbbkH4oYvBn+ZvP/7Cx0ggqh75WKSSYrZYToY30Nul0OF+qmXFDEpMymS135z76ydHwLMNsMtg==
+  dependencies:
+    "@bfchain/duplex-core" "5.0.3"
+    "@bfchain/duplex-typings" "5.0.3"
+
+"@bfchain/duplex-model@5.0.3":
+  version "5.0.3"
+  resolved "http://192.168.250.245:4873/@bfchain%2fduplex-model/-/duplex-model-5.0.3.tgz#80c1196bef1ad1827203926f47bb7111181cb0c3"
+  integrity sha512-Bu0cVw6MfNtqSVBSZpIPteSkQWgGqUZ/O3rK2SpStk3WtDO/EwqAo3Dy8MBwrAQZ+qrXDV4LeVaZhMy6K5c3AA==
+  dependencies:
+    "@bfchain/duplex-typings" "5.0.3"
+
+"@bfchain/duplex-typings@5.0.3":
+  version "5.0.3"
+  resolved "http://192.168.250.245:4873/@bfchain%2fduplex-typings/-/duplex-typings-5.0.3.tgz#61a40aa118a237c97e9370838e0c0c386b9b1b8f"
+  integrity sha512-wdyTzl67nx4hvXK9IGQrEF/1PVZEoIe8fWB4maz3z0JxkhcugcDdU+6YDXZBdJ0yal+7KK6sBzet+bkUoFwsYA==
+
+"@bfchain/duplex@~5.0.3":
+  version "5.0.3"
+  resolved "http://192.168.250.245:4873/@bfchain%2fduplex/-/duplex-5.0.3.tgz#72c8d88b6bfba0df8b9f381fbcb5a2c844edb59d"
+  integrity sha512-529szSFm6a6kjvgq/ezlOyxQ9linxLf2bu1ttFB2lqLkeunVWwe89RDaMRtfsP/Jqw+doYbkH5Tk8GzKBh7OVw==
+  dependencies:
+    "@bfchain/duplex-core" "5.0.3"
+    "@bfchain/duplex-diht" "5.0.3"
+    "@bfchain/duplex-dpl" "5.0.3"
+    "@bfchain/duplex-exception" "5.0.3"
+    "@bfchain/duplex-helper" "5.0.3"
+    "@bfchain/duplex-kv-storage-channel" "5.0.3"
+    "@bfchain/duplex-lns-channel" "5.0.3"
+    "@bfchain/duplex-model" "5.0.3"
+    "@bfchain/duplex-typings" "5.0.3"
+
 "@bfchain/license-typings@4.0.5":
   version "4.0.5"
   resolved "http://192.168.250.245:4873/@bfchain%2flicense-typings/-/license-typings-4.0.5.tgz#b4ef3147130cdd04a7471999811c043d46cc8a50"
@@ -2346,6 +2436,13 @@
   dependencies:
     "@types/node" "*"
     "@types/webidl-conversions" "*"
+
+"@types/ws@^6.0.4":
+  version "6.0.4"
+  resolved "http://192.168.250.245:4873/@types%2fws/-/ws-6.0.4.tgz#7797707c8acce8f76d8c34b370d4645b70421ff1"
+  integrity sha1-d5dwfIrM6PdtjDSzcNRkW3BCH/E=
+  dependencies:
+    "@types/node" "*"
 
 "@types/yargs-parser@*":
   version "21.0.0"

@@ -21,3 +21,5 @@ export * from "@bfchain/coretools-address-lns";
 export * from "@bfchain/coretools-keypoint-packager";
 
 export * from "@bfchain/coretools-database-reader";
+
+export * from "@bfchain/coretools-duplex-nodejs-helper";

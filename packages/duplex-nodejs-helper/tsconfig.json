@@ -1,0 +1,33 @@
+{
+  "extends": "../../config/tsconfig_base/base.tsconfig.cjs",
+  "compilerOptions": {
+    "outDir": "./build/cjs",
+    "rootDir": "./src"
+  },
+  "files": [
+    "src/channelHelper.ts",
+    "src/duplexInstallEvents.ts",
+    "src/duplexToolkit/index.ts",
+    "src/duplexToolkit/peerScanExtendsInfoToolkit.ts",
+    "src/duplexToolkit/WebRTCFiber.ts",
+    "src/duplexToolkit/WebSocketFiber.ts",
+    "src/duplexToolkit/_FlowController.ts",
+    "src/duplexToolkit/_WebRTCFiber.ts",
+    "src/duplexToolkit/_WebSocketFiber.ts",
+    "src/duplexToolkitHelper.ts",
+    "src/index.ts",
+    "src/networkInterfaceHelper.ts",
+    "src/peerFilterHelper.ts",
+    "src/peerHelper.ts",
+    "src/peerSearcher.ts",
+    "src/types.ts"
+  ],
+  "references": [
+    {
+      "path": "../transaction/tsconfig.json"
+    },
+    {
+      "path": "../typings/tsconfig.json"
+    }
+  ]
+}
