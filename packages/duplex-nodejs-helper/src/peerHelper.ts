@@ -7,7 +7,7 @@ export class PeerHelper {
   constructor(private bfchainCore: BFChainCore) {}
 
   install(
-    address = (this.bfchainCore.config.genesisBlock as BFChainCore.GenesisBlock).transactions[0]
+    address = this.bfchainCore.config.genesisBlock.transactionInfo.transactionInBlocks[0]
       .transaction.senderId,
     serverPort = 8888,
   ) {
