@@ -1,7 +1,7 @@
 import { Injectable, Inject, Resolve, ModuleStroge } from "@bfchain/util";
 import { RANGE_TYPE, TransactionHelper } from "@bfchain/core";
 import {
-  BFCHAIN_PC_DATABASE_READER_ARGS,
+  DATABASE_READER_INJECT_ARGS,
   TRANSACTIONINBLOCKKEYS,
   TRANSACTIONKEYS,
   TRANSACTIONASSETCHANGEKEY,
@@ -11,9 +11,9 @@ import {
 @Injectable()
 export class DatabaseReader {
   constructor(
-    @Inject(BFCHAIN_PC_DATABASE_READER_ARGS.magic)
+    @Inject(DATABASE_READER_INJECT_ARGS.magic)
     private __magic: string,
-    @Inject(BFCHAIN_PC_DATABASE_READER_ARGS.transactionHelper)
+    @Inject(DATABASE_READER_INJECT_ARGS.transactionHelper)
     private __transactionHelper: TransactionHelper,
   ) {}
 
@@ -344,8 +344,8 @@ export class DatabaseReader {
       DatabaseReader,
       moduleMap.installMask(
         new ModuleStroge([
-          [BFCHAIN_PC_DATABASE_READER_ARGS.magic, args.magic],
-          [BFCHAIN_PC_DATABASE_READER_ARGS.transactionHelper, args.transactionHelper],
+          [DATABASE_READER_INJECT_ARGS.magic, args.magic],
+          [DATABASE_READER_INJECT_ARGS.transactionHelper, args.transactionHelper],
         ]),
       ),
     );

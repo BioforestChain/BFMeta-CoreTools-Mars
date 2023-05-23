@@ -42,7 +42,7 @@ export const enum TICK_MEMORY_STORAGE_KEYS {
   ROUND_MAX_BEGIN_BALANCE = "round_maxBeginBalance",
 }
 
-export const KEYPOINT_ARGS = {
+export const KEYPOINT_PACKAGER_INJECT_ARGS = {
   logger: Symbol("logger"),
   checkpointRootPath: Symbol("checkpointRootPath"),
 };

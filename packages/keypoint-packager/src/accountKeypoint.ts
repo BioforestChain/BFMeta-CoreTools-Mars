@@ -1,7 +1,7 @@
 import * as fs from "node:fs";
 import * as v8 from "node:v8";
 import { Inject, Injectable, ModuleStroge, Resolve, cacheGetter } from "@bfchain/util";
-import { MEMORY_FLAG, ACCOUNT_MEMORY_STORAGE_KEYS, KEYPOINT_ARGS } from "./constants";
+import { MEMORY_FLAG, ACCOUNT_MEMORY_STORAGE_KEYS, KEYPOINT_PACKAGER_INJECT_ARGS } from "./constants";
 import { FileHelper } from "./fileHelper";
 import { MemoryStorage } from "./storage";
 
@@ -10,9 +10,9 @@ export class AccountKeypoint {
   @Inject(FileHelper)
   private __fileHelper!: FileHelper;
   constructor(
-    @Inject(KEYPOINT_ARGS.logger)
+    @Inject(KEYPOINT_PACKAGER_INJECT_ARGS.logger)
     private __logger: BFChainCoreTools.KeypointPackager.Logger,
-    @Inject(KEYPOINT_ARGS.checkpointRootPath)
+    @Inject(KEYPOINT_PACKAGER_INJECT_ARGS.checkpointRootPath)
     private __checkpointRootPath: string,
   ) {}
 
@@ -27,8 +27,8 @@ export class AccountKeypoint {
       AccountKeypoint,
       moduleMap.installMask(
         new ModuleStroge([
-          [KEYPOINT_ARGS.logger, args.logger],
-          [KEYPOINT_ARGS.checkpointRootPath, args.checkpointRootPath],
+          [KEYPOINT_PACKAGER_INJECT_ARGS.logger, args.logger],
+          [KEYPOINT_PACKAGER_INJECT_ARGS.checkpointRootPath, args.checkpointRootPath],
         ]),
       ),
     );

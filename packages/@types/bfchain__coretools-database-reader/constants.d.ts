@@ -128,7 +128,7 @@ export interface CompressedTransactionInBlockWithoutTindex {
     [TRANSACTIONINBLOCKKEYS.signSignature]?: string;
     [TRANSACTIONINBLOCKKEYS.addresses]: string[];
 }
-export declare const BFCHAIN_PC_DATABASE_READER_ARGS: {
+export declare const DATABASE_READER_INJECT_ARGS: {
     magic: symbol;
     transactionHelper: symbol;
 };

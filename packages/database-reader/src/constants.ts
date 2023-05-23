@@ -184,7 +184,7 @@ export interface CompressedTransactionInBlockWithoutTindex {
 }
 // #endregion
 
-export const BFCHAIN_PC_DATABASE_READER_ARGS = {
+export const DATABASE_READER_INJECT_ARGS = {
     magic: Symbol("magic"),
     transactionHelper: Symbol("transactionHelper"),
 };

@@ -3,18 +3,18 @@ import * as v8 from "node:v8";
 import { Inject, Injectable, ModuleStroge, Resolve, cacheGetter } from "@bfchain/util";
 import { FileHelper } from "./fileHelper";
 import { MemoryStorage } from "./storage";
-import { ASSET_MEMORY_STORAGE_KEYS, KEYPOINT_ARGS, MEMORY_FLAG } from "./constants";
+import { ASSET_MEMORY_STORAGE_KEYS, KEYPOINT_PACKAGER_INJECT_ARGS, MEMORY_FLAG } from "./constants";
 
 @Injectable()
 export class AssetKeypoint {
   @Inject(FileHelper)
   private __fileHelper!: FileHelper;
   constructor(
-    @Inject(KEYPOINT_ARGS.logger)
+    @Inject(KEYPOINT_PACKAGER_INJECT_ARGS.logger)
     private __logger: {
       debug: (message: any, data?: any) => void;
     },
-    @Inject(KEYPOINT_ARGS.checkpointRootPath)
+    @Inject(KEYPOINT_PACKAGER_INJECT_ARGS.checkpointRootPath)
     private __checkpointRootPath: string,
   ) {}
 
@@ -29,8 +29,8 @@ export class AssetKeypoint {
       AssetKeypoint,
       moduleMap.installMask(
         new ModuleStroge([
-          [KEYPOINT_ARGS.logger, args.logger],
-          [KEYPOINT_ARGS.checkpointRootPath, args.checkpointRootPath],
+          [KEYPOINT_PACKAGER_INJECT_ARGS.logger, args.logger],
+          [KEYPOINT_PACKAGER_INJECT_ARGS.checkpointRootPath, args.checkpointRootPath],
         ]),
       ),
     );
