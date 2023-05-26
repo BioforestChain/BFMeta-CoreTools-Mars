@@ -66,7 +66,7 @@ class MyBeExchangeAnyMultiAll extends TransactionBase<BeExchangeAnyMultiAllTrans
     ciphertext?: string,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
-      await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
+      await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
     const txbody = this.getTransactionBody({
       version: argv.version || bfchainCore.config.version,
       type: bfchainCore.transactionHelper.BE_EXCHANGE_ANY_MULTI_ALL,

@@ -83,12 +83,7 @@ export class MyGenesisBlock {
       return await myUsername.generateUsername(
         {
           secret: sender.secret,
-          secondSecretInfo: sender.secondSecret
-            ? {
-                secondSecret: sender.secondSecret,
-                useOld: false,
-              }
-            : undefined,
+          secondSecret: sender.secondSecret,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
           applyBlockHeight: 1,
@@ -134,12 +129,7 @@ export class MyGenesisBlock {
       return await myDelegate.generateDelegate(
         {
           secret: sender.secret,
-          secondSecretInfo: sender.secondSecret
-            ? {
-                secondSecret: sender.secondSecret,
-                useOld: false,
-              }
-            : undefined,
+          secondSecret: sender.secondSecret,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
           applyBlockHeight: 1,
@@ -178,12 +168,7 @@ export class MyGenesisBlock {
       return await myAcceptVote.generateAcceptVote(
         {
           secret: sender.secret,
-          secondSecretInfo: sender.secondSecret
-            ? {
-                secondSecret: sender.secondSecret,
-                useOld: false,
-              }
-            : undefined,
+          secondSecret: sender.secondSecret,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
           applyBlockHeight: 1,
@@ -224,12 +209,7 @@ export class MyGenesisBlock {
       return await myTransferAsset.generateTransferAsset(
         {
           secret: sender.secret,
-          secondSecretInfo: sender.secondSecret
-            ? {
-                secondSecret: sender.secondSecret,
-                useOld: false,
-              }
-            : undefined,
+          secondSecret: sender.secondSecret,
           recipientId: recipient.address,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
@@ -279,12 +259,7 @@ export class MyGenesisBlock {
       return await myLocationName.generateLocationName(
         {
           secret: sender.secret,
-          secondSecretInfo: sender.secondSecret
-            ? {
-                secondSecret: sender.secondSecret,
-                useOld: false,
-              }
-            : undefined,
+          secondSecret: sender.secondSecret,
           recipientId: sender.address,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
@@ -335,12 +310,7 @@ export class MyGenesisBlock {
       return await mySetLnsRecordValue.generateSetLnsRecordValue(
         {
           secret: sender.secret,
-          secondSecretInfo: sender.secondSecret
-            ? {
-                secondSecret: sender.secondSecret,
-                useOld: false,
-              }
-            : undefined,
+          secondSecret: sender.secondSecret,
           timestamp: 0,
           fee: fee === "AUTO" ? "1" : fee,
           applyBlockHeight: 1,

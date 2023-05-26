@@ -51,10 +51,10 @@ class MySignature extends TransactionBase<SignatureTransaction> {
     },
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
-    newSecondSecretInfo?: BFChainCoreTools.SecondSecretInfo,
+    newSecondSecret?: string,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
-      await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecretInfo);
+      await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
     const txbody = this.getTransactionBody({
       version: argv.version || bfchainCore.config.version,
       type: bfchainCore.transactionHelper.SIGNATURE,
@@ -77,16 +77,11 @@ class MySignature extends TransactionBase<SignatureTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
     });
-    if (newSecondSecretInfo) {
-      signature.publicKey = newSecondSecretInfo.useOld
-        ? await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecondSecret(
-            argv.secret,
-            newSecondSecretInfo.secondSecret,
-          )
-        : await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecondSecretV2(
-            argv.secret,
-            newSecondSecretInfo.secondSecret,
-          );
+    if (newSecondSecret) {
+      signature.publicKey = await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecondSecret(
+        argv.secret,
+        newSecondSecret,
+      );
     }
 
     let trs = await bfchainCore.transaction.createTransaction<SignatureTransaction>(

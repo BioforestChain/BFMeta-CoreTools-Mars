@@ -68,10 +68,7 @@ import type {} from "@bfchain/coretools";
 
   const txBody1: BFChainCoreTools.MyTransactionArgv = {
     secret,
-    secondSecretInfo: {
-      secondSecret,
-      useOld: false,
-    },
+    secondSecret,
     version: 1,
     timestamp: 6666,
     fee: "440000",

@@ -78,7 +78,6 @@ export class DuplexToolkitHelper implements BFChainDuplex.Toolkit {
 
     const txbody: BFChainCoreTools.MyTransactionArgv = {
       secret: mainSecret,
-      secondSecretInfo: undefined,
       timestamp: this.bfchainCore.time.getSlotNumberByTimestamp(), // 生成交易时间戳
       fee: "120",
       applyBlockHeight,

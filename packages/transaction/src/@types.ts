@@ -1,15 +1,10 @@
 declare namespace BFChainCoreTools {
   type RANGE_TYPE = import("@bfchain/core").RANGE_TYPE;
 
-  interface SecondSecretInfo {
-    secondSecret: string;
-    useOld: boolean;
-  }
-
   interface MyTransactionArgv {
     version?: number;
     secret: string;
-    secondSecretInfo?: SecondSecretInfo;
+    secondSecret?: string;
     recipientId?: string;
     rangeType?: RANGE_TYPE;
     range?: string[];

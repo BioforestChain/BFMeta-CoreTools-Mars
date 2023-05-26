@@ -5,8 +5,7 @@ export declare abstract class TransactionBase<T extends BFChainCore.Transaction>
         participation: string;
     } | undefined;
     private getKeypairFromSecret;
-    private getSecondKeypairFromSecretAndSecondSecret;
-    getAccountBySecretAndSecondSecret(bfchainCore: BFChainCore, secret: string, secondSecretInfo?: BFChainCoreTools.SecondSecretInfo): Promise<{
+    getAccountBySecretAndSecondSecret(bfchainCore: BFChainCore, secret: string, secondSecret?: string): Promise<{
         address: string;
         publicKey: string;
         keypair: BFChainCore.Keypair;
