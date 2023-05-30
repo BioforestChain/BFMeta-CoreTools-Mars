@@ -43,7 +43,9 @@ export class PeerFilter extends EventEmitterPro<BFChainCoreTools.DuplexNodeJsHel
     public readonly pool: BFChainDuplex.Pool,
     @Inject(PEER_FILTER_ARGS.DUPLEXHANDLER_REGSTER, { optional: true })
     public readonly chainChannelRegister = (endpoint: BFChainCore.ChannelEndpointInterface) =>
-      this._channelCore.registryChannel(endpoint) as BFChainCoreTools.DuplexNodeJsHelper.ChainChannelPC,
+      this._channelCore.registryChannel(
+        endpoint,
+      ) as BFChainCoreTools.DuplexNodeJsHelper.ChainChannelPC,
     private _config: ConfigHelper,
     private _timeHelper: ChainTimeHelper,
     private _channelCore: ChannelCore,
@@ -67,7 +69,9 @@ export class PeerFilter extends EventEmitterPro<BFChainCoreTools.DuplexNodeJsHel
    * 验证节点是否可信,并加入到可信节点的内存中
    * @param unknowPeer 验证节点
    */
-  private async __verifyUnknowPeer(unknowPeer: BFChainCoreTools.DuplexNodeJsHelper.ChainChannelWithOriginModel) {
+  private async __verifyUnknowPeer(
+    unknowPeer: BFChainCoreTools.DuplexNodeJsHelper.ChainChannelWithOriginModel,
+  ) {
     try {
       const result = await this.__compareBlockSignature(unknowPeer);
       if (result) {
@@ -188,7 +192,9 @@ export class PeerFilter extends EventEmitterPro<BFChainCoreTools.DuplexNodeJsHel
    * 增加一个可信节点到map中
    * @param peer
    */
-  private __addSearchResultItem(peer: BFChainCoreTools.DuplexNodeJsHelper.ChainChannelWithOriginModel) {
+  private __addSearchResultItem(
+    peer: BFChainCoreTools.DuplexNodeJsHelper.ChainChannelWithOriginModel,
+  ) {
     this.emit("connectedPeer", { peer, verifySuccess: true });
   }
 
@@ -196,7 +202,9 @@ export class PeerFilter extends EventEmitterPro<BFChainCoreTools.DuplexNodeJsHel
    * 将一个可信节点remove
    * @param peer
    */
-  private __removeSearchResultItem(peer: BFChainCoreTools.DuplexNodeJsHelper.ChainChannelWithOriginModel) {
+  private __removeSearchResultItem(
+    peer: BFChainCoreTools.DuplexNodeJsHelper.ChainChannelWithOriginModel,
+  ) {
     this.emit("removePeer", peer);
   }
 }

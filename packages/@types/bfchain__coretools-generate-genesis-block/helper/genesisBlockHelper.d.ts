@@ -6,10 +6,8 @@ export declare class MyGenesisBlock {
     private setTxs;
     private genesisBlock;
     private netType;
-    private accountAssetMap;
-    private initAccountAsset;
-    private setAccountAsset;
-    private getAccountAsset;
+    private __accountsAssets;
+    private __setAccountAsset;
     private getUsernameTransaction;
     private getDelegateTransaction;
     private getAcceptVoteTransaction;

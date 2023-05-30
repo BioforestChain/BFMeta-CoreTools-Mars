@@ -1,4 +1,4 @@
-import * as fs from "fs";
+import * as fs from "node:fs";
 
 const genesisInfosPath = process.cwd() + "/genesisInfos";
 const genesisInfosJsonPath = process.cwd() + "/genesisInfosJSON";

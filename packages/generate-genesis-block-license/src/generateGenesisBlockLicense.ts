@@ -1,5 +1,5 @@
-import * as fs from "fs";
-import * as path from "path";
+import * as fs from "node:fs";
+import * as path from "node:path";
 import { LicenseCreater } from "@bfchain/license";
 import { TRANSACTION_TYPES_BASE } from "@bfchain/core";
 import { NodeJsCryptoHelper, NodeJsKeypairHelper } from "@bfchain/coretools-helper-core";

@@ -15,6 +15,7 @@ export const testnet: BFChainCore.GenesisAssetJSON = {
   },
   maxTPSPerBlock: 1000,
   maxTransactionSize: 409600,
+  maxTransactionBlobSize: 1024 * 1024 * 1024,
   maxBlockSize: 838860800,
   consessusBeforeSyncBlockDiff: 7,
   maxDelegateTxsPerRound: 10,
@@ -76,7 +77,7 @@ export const testnet: BFChainCore.GenesisAssetJSON = {
     growthFactor: { numerator: "2718281828459045", denominator: "1000000000000000" },
     participationRatio: { numerator: 1, denominator: 1 },
   },
-  maxBlobSizePerTransaction: 1024 * 1024 * 1024,
+  assetChangeHash: "",
 };
 
 export const mainnet: BFChainCore.GenesisAssetJSON = {
@@ -93,6 +94,7 @@ export const mainnet: BFChainCore.GenesisAssetJSON = {
   },
   maxTPSPerBlock: 1000,
   maxTransactionSize: 409600,
+  maxTransactionBlobSize: 1024 * 1024 * 1024,
   maxBlockSize: 838860800,
   consessusBeforeSyncBlockDiff: 7,
   maxDelegateTxsPerRound: 10,
@@ -154,5 +156,5 @@ export const mainnet: BFChainCore.GenesisAssetJSON = {
     growthFactor: { numerator: "2718281828459045", denominator: "1000000000000000" },
     participationRatio: { numerator: 1, denominator: 1 },
   },
-  maxBlobSizePerTransaction: 1024 * 1024 * 1024,
+  assetChangeHash: "",
 };

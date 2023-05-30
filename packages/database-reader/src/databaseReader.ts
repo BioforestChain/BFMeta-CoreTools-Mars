@@ -167,20 +167,12 @@ export class DatabaseReader {
     return compressedTr;
   }
   compressionTransactionInBlock(trsInBlock: BFChainCore.TransactionInBlock) {
-    const { tIndex, transaction, transactionAssetChanges, assetPrealnum } = trsInBlock;
+    const { tIndex, transaction, assetPrealnum } = trsInBlock;
     const compressedTr = this.compressionTransaction(transaction);
     const compressedTrsInBlock: BFChainCoreTools.DatabaseReader.CompressedTransactionInBlockInsertModel =
       {
         [TRANSACTIONINBLOCKKEYS.height]: trsInBlock.height,
         [TRANSACTIONINBLOCKKEYS.tIndex]: tIndex,
-        [TRANSACTIONINBLOCKKEYS.transactionAssetChanges]: transactionAssetChanges.map((item) => {
-          return {
-            [TRANSACTIONASSETCHANGEKEY.accountType]: item.accountType,
-            [TRANSACTIONASSETCHANGEKEY.sourceChainMagic]: item.sourceChainMagic,
-            [TRANSACTIONASSETCHANGEKEY.assetType]: item.assetType,
-            [TRANSACTIONASSETCHANGEKEY.assetPrealnum]: item.assetPrealnum,
-          };
-        }),
         [TRANSACTIONINBLOCKKEYS.signature]: trsInBlock.signature,
         [TRANSACTIONINBLOCKKEYS.transaction]: compressedTr,
         [TRANSACTIONINBLOCKKEYS.addresses]: this.getAddresses(trsInBlock.transaction),
@@ -240,21 +232,11 @@ export class DatabaseReader {
   decompressionTransactionInBlock<T extends BFChainCore.TransactionJSON>(
     ctrsInBlock: BFChainCoreTools.DatabaseReader.DocumentDefinition<BFChainCoreTools.DatabaseReader.CompressedTransactionInBlockMongoModel>,
   ) {
-    const { tr, t_a_c, a_r_n } = ctrsInBlock;
+    const { tr, a_r_n } = ctrsInBlock;
     const completeTr = tr ? this.decompressionTransaction<T>(tr) : ({} as T);
     const trsInBlockJson: BFChainCore.TransactionInBlockJSON<T> = {
       tIndex: ctrsInBlock.tI,
       height: ctrsInBlock.h,
-      transactionAssetChanges: t_a_c
-        ? t_a_c.map((item) => {
-            return {
-              accountType: item.act,
-              sourceChainMagic: item.scm,
-              assetType: item.at,
-              assetPrealnum: item.apn,
-            };
-          })
-        : [],
       signature: ctrsInBlock.sign,
       transaction: completeTr,
     };
@@ -305,20 +287,12 @@ export class DatabaseReader {
     return compressedTr;
   }
   compressionTransactionInBlockJson(trsInBlock: BFChainCore.TransactionInBlockJSON) {
-    const { transaction, transactionAssetChanges, assetPrealnum } = trsInBlock;
+    const { transaction, assetPrealnum } = trsInBlock;
     const compressedTr = this.compressionTransactionJson(transaction);
     const compressedTrsInBlock: BFChainCoreTools.DatabaseReader.CompressedTransactionInBlockWithoutTindexInsertModel =
       {
         [TRANSACTIONINBLOCKKEYS.height]: trsInBlock.height,
         [TRANSACTIONINBLOCKKEYS.tIndex]: trsInBlock.tIndex,
-        [TRANSACTIONINBLOCKKEYS.transactionAssetChanges]: transactionAssetChanges.map((item) => {
-          return {
-            [TRANSACTIONASSETCHANGEKEY.accountType]: item.accountType,
-            [TRANSACTIONASSETCHANGEKEY.sourceChainMagic]: item.sourceChainMagic,
-            [TRANSACTIONASSETCHANGEKEY.assetType]: item.assetType,
-            [TRANSACTIONASSETCHANGEKEY.assetPrealnum]: item.assetPrealnum,
-          };
-        }),
         [TRANSACTIONINBLOCKKEYS.signature]: trsInBlock.signature,
         [TRANSACTIONINBLOCKKEYS.transaction]: compressedTr,
         [TRANSACTIONINBLOCKKEYS.addresses]: this.getAddresses(trsInBlock.transaction),

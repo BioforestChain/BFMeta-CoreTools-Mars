@@ -1,4 +1,4 @@
-import * as path from "path";
+import * as path from "node:path";
 import { myGenesisBlock } from "./helper";
 import { BaseHelper, testnet, mainnet } from "./helper";
 import { BNID_TYPE, BFChainCore } from "@bfchain/core";

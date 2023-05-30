@@ -53,7 +53,6 @@ export declare const enum TRANSACTIONQUERYKEY {
 export declare const enum TRANSACTIONINBLOCKKEYS {
     height = "h",
     tIndex = "tI",
-    transactionAssetChanges = "t_a_c",
     assetRestNum = "a_r_n",
     signature = "sign",
     transaction = "tr",
@@ -98,12 +97,6 @@ export interface CompressedTransaction {
     [TRANSACTIONKEYS.storageValue]?: string;
     [TRANSACTIONKEYS.nonce]: number;
 }
-export interface CompressedTransactionAssetChange {
-    [TRANSACTIONASSETCHANGEKEY.accountType]: number;
-    [TRANSACTIONASSETCHANGEKEY.sourceChainMagic]: string;
-    [TRANSACTIONASSETCHANGEKEY.assetType]: string;
-    [TRANSACTIONASSETCHANGEKEY.assetPrealnum]: string;
-}
 export interface CompressedAssetPrealnum {
     [TRANSACTIONASSETRESTNUMKEY.remainAssetNum]: string;
     [TRANSACTIONASSETRESTNUMKEY.frozenMainAssetNum]: string;
@@ -111,7 +104,6 @@ export interface CompressedAssetPrealnum {
 export interface CompressedTransactionInBlock {
     [TRANSACTIONINBLOCKKEYS.height]: number;
     [TRANSACTIONINBLOCKKEYS.tIndex]: number;
-    [TRANSACTIONINBLOCKKEYS.transactionAssetChanges]: CompressedTransactionAssetChange[];
     [TRANSACTIONINBLOCKKEYS.assetRestNum]?: CompressedAssetPrealnum;
     [TRANSACTIONINBLOCKKEYS.signature]: string;
     [TRANSACTIONINBLOCKKEYS.transaction]: CompressedTransaction;
@@ -121,7 +113,6 @@ export interface CompressedTransactionInBlock {
 export interface CompressedTransactionInBlockWithoutTindex {
     [TRANSACTIONINBLOCKKEYS.height]: number;
     [TRANSACTIONINBLOCKKEYS.tIndex]: number;
-    [TRANSACTIONINBLOCKKEYS.transactionAssetChanges]: CompressedTransactionAssetChange[];
     [TRANSACTIONINBLOCKKEYS.assetRestNum]?: CompressedAssetPrealnum;
     [TRANSACTIONINBLOCKKEYS.signature]: string;
     [TRANSACTIONINBLOCKKEYS.transaction]: CompressedTransaction;

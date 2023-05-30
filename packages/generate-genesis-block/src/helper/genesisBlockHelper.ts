@@ -1,8 +1,7 @@
-import * as fs from "fs";
+import * as fs from "node:fs";
 import {
   LOCATION_NAME_OPERATION_TYPE,
   RECORD_OPERATION_TYPE,
-  TRANSACTION_ASSET_CHANGE_ACCOUNT_TYPE,
   GenesisBlock,
   TransactionInBlock,
   GenesisBlockFactory,
@@ -48,30 +47,23 @@ export class MyGenesisBlock {
 
   private netType = "testnet";
 
-  private accountAssetMap = new Map<string, any>();
   //#region 模拟账户表的变更
-  private initAccountAsset(
-    genesisAccount: BFChainCoreTools.AccountModel,
-    bfchainCore: BFChainCore,
-  ) {
-    this.accountAssetMap.set(
-      `${genesisAccount.address}_${bfchainCore.config.magic}_${bfchainCore.config.assetType}`,
-      BigInt(bfchainCore.config.genesisBlock.asset.genesisAsset.genesisAmount),
-    );
-  }
-
-  private setAccountAsset(key: string, assetNumber: bigint) {
-    const remainAsset = this.accountAssetMap.get(key);
-    if (remainAsset) {
-      this.accountAssetMap.set(key, remainAsset + assetNumber);
-    } else {
-      this.accountAssetMap.set(key, assetNumber);
+  private __accountsAssets: BFChainCore.AccountsAssetsChange = {};
+  private __setAccountAsset(magic: string, address: string, assetType: string, amount: string) {
+    const accountsAssets = this.__accountsAssets;
+    if (!accountsAssets[magic]) {
+      accountsAssets[magic] = {};
     }
-  }
-
-  private getAccountAsset(key: string) {
-    const assetNumber = this.accountAssetMap.get(key);
-    return assetNumber ? assetNumber.toString() : "0";
+    if (!accountsAssets[magic][address]) {
+      accountsAssets[magic][address] = {};
+    }
+    if (accountsAssets[magic][address][assetType]) {
+      accountsAssets[magic][address][assetType] = (
+        BigInt(accountsAssets[magic][address][assetType]) + BigInt(amount)
+      ).toString();
+    } else {
+      accountsAssets[magic][address][assetType] = amount;
+    }
   }
   //#endregion
 
@@ -356,6 +348,7 @@ export class MyGenesisBlock {
     baseData: BFChainCore.GenesisAssetJSON,
     bfchainCore: BFChainCore,
   ) {
+    this.__accountsAssets = {};
     baseData.bnid === "b" && (this.netType = "mainnet");
     const bfchainSecret = new BFChainSecret(bfchainCore.cryptoHelper);
     let genesisSecret = argv.genesisSecret;
@@ -384,11 +377,9 @@ export class MyGenesisBlock {
       address,
       publicKey,
     };
-    this.initAccountAsset(genesisAccount, bfchainCore);
     this.allAccount.genesisAccount = genesisAccount;
     const txWithIndexList: { index: number; trs: BFChainCore.Transaction }[] = [];
     txWithIndexList.push(await this.getLocationNameTransaction(genesisAccount, bfchainCore));
-    const nextRoundDelegates: BFChainCore.NextRoundDelegateJSON[] = [];
     const totalDelegates = bfchainCore.config.genesisBlock.asset.genesisAsset.delegates;
     const tempSecret = delegatesSecret.slice(0, totalDelegates);
     if (tempSecret.length < totalDelegates) {
@@ -404,8 +395,11 @@ export class MyGenesisBlock {
     }
 
     let index = 0;
+    const newDelegates: string[] = [];
+    const nextRoundDelegates: BFChainCore.NextRoundDelegateJSON[] = [];
     for (const secret of tempSecret) {
       const address = await bfchainCore.accountBaseHelper.getAddressFromSecret(secret);
+      newDelegates.push(address);
       if (nextRoundDelegates.length < baseData.blockPerRound) {
         nextRoundDelegates[nextRoundDelegates.length] = {
           address,
@@ -442,8 +436,8 @@ export class MyGenesisBlock {
       );
       index++;
     }
+    baseData.newDelegates = newDelegates;
     baseData.nextRoundDelegates = nextRoundDelegates;
-    let count = 0;
     const transactionInBlock: BFChainCore.TransactionInBlock[] = [];
     const height = 1;
     const statistics = Resolve(BlockBaseStatisticsHelper, bfchainCore.moduleMap);
@@ -452,12 +446,6 @@ export class MyGenesisBlock {
     const statisticsInfo = statistics.forceGetStatisticsInfoByBlock(taskname, statisticsInfoStr);
     const eventEmitter = new QueneEventEmitter() as BFChainCore.ApplyTransactionEventEmitter<{}>;
     eventEmitter.taskname = taskname;
-    // eventEmitter.on("verifyTransactionProfOfWork", ({ transaction, count }) => {
-    //   return bfchainCore.transactionHelper.checkTransactionProfOfWork(transaction.signatureBuffer, {
-    //     accountParticipation: "0",
-    //     accountNumberOfTransactionInBlock: count,
-    //   });
-    // });
     eventEmitter.on("verifyTransactionProfOfWork", ({ transaction, count }) => {
       return bfchainCore.transactionHelper.checkTransactionProfOfWork(
         transaction.signatureBuffer,
@@ -466,65 +454,28 @@ export class MyGenesisBlock {
       );
     });
     statistics.bindApplyTransactionEventEmiter(eventEmitter, statisticsInfo);
-    const { transactionHelper, chainAssetInfoHelper } = bfchainCore;
-    const chainAssetType = bfchainCore.config.assetType;
+    const { transactionHelper } = bfchainCore;
+    const { magic, assetType } = bfchainCore.config;
+    this.__setAccountAsset(magic, genesisAccount.address, assetType, baseData.genesisAmount);
     for (let i = 0; i < txWithIndexList.length; i++) {
-      const { index, trs } = txWithIndexList[i];
-      const { senderId, recipientId, type, fee, fromMagic } = trs;
-      let amount = "0";
-      if (type === transactionHelper.TRANSFER_ASSET) {
-        amount = (trs as TransferAssetTransaction).asset.transferAsset.amount;
-      }
-      const chainAssetInfo = chainAssetInfoHelper.getAssetInfo(fromMagic, chainAssetType);
-      const assetChanges: {
-        accountType: number;
-        magic: string;
-        assetType: string;
-        assetNumber: string;
-      }[] = [];
-      const key = `${senderId}_${fromMagic}_${chainAssetType}`;
-      const totalSpend = BigInt("-" + amount) + BigInt("-" + fee);
-      this.setAccountAsset(key, totalSpend);
-      assetChanges[assetChanges.length] = {
-        accountType: TRANSACTION_ASSET_CHANGE_ACCOUNT_TYPE.SENDER,
-        magic: fromMagic,
-        assetType: chainAssetType,
-        assetNumber: this.getAccountAsset(key),
-      };
-      if (recipientId) {
-        const rkey = `${recipientId}_${fromMagic}_${chainAssetType}`;
-        this.setAccountAsset(rkey, BigInt(amount));
-        assetChanges[assetChanges.length] = {
-          accountType: TRANSACTION_ASSET_CHANGE_ACCOUNT_TYPE.RECIPIENT,
-          magic: fromMagic,
-          assetType: chainAssetType,
-          assetNumber: this.getAccountAsset(rkey),
-        };
-      }
-      const transactionAssetChanges: BFChainCore.TransactionAssetChangeJSON[] = [];
-      for (const assetChange of assetChanges) {
-        const { accountType, magic, assetType, assetNumber } = assetChange;
-        const asset = statisticsInfo.getAssetStatistic(chainAssetInfo);
-        if (!asset) {
-          throw new Error("Statistic asset lose");
-        }
-        transactionAssetChanges[transactionAssetChanges.length] = {
-          accountType,
-          sourceChainMagic: magic,
-          assetType,
-          assetPrealnum: assetNumber,
-        };
-      }
-
+      const { trs } = txWithIndexList[i];
       const trsWithIndex = TransactionInBlock.fromObject({
         tIndex: i,
         height: 1,
-        transactionAssetChanges:
-          bfchainCore.transactionHelper.sortTransactionAssetChanges(transactionAssetChanges),
         transaction: trs,
       });
       transactionInBlock[transactionInBlock.length] = trsWithIndex;
+      const { type, senderId, recipientId, fee } = trs;
+      this.__setAccountAsset(magic, senderId, assetType, `-${fee}`);
+      if (type === transactionHelper.TRANSFER_ASSET) {
+        const amount = (trs as TransferAssetTransaction).asset.transferAsset.amount;
+        this.__setAccountAsset(magic, senderId, assetType, `-${amount}`);
+        this.__setAccountAsset(magic, recipientId as string, assetType, amount);
+      }
     }
+    baseData.assetChangeHash = await bfchainCore.blockHelper.calcAssetChangeHash(
+      this.__accountsAssets,
+    );
     this.genesisBlock = await bfchainCore.block.generateBlock(
       GenesisBlockFactory,
       {

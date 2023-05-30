@@ -1,7 +1,11 @@
 import * as fs from "node:fs";
 import * as v8 from "node:v8";
 import { Inject, Injectable, ModuleStroge, Resolve, cacheGetter } from "@bfchain/util";
-import { MEMORY_FLAG, ACCOUNT_MEMORY_STORAGE_KEYS, KEYPOINT_PACKAGER_INJECT_ARGS } from "./constants";
+import {
+  MEMORY_FLAG,
+  ACCOUNT_MEMORY_STORAGE_KEYS,
+  KEYPOINT_PACKAGER_INJECT_ARGS,
+} from "./constants";
 import { FileHelper } from "./fileHelper";
 import { MemoryStorage } from "./storage";
 
