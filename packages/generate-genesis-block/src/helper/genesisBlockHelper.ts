@@ -456,6 +456,7 @@ export class MyGenesisBlock {
     statistics.bindApplyTransactionEventEmiter(eventEmitter, statisticsInfo);
     const { transactionHelper } = bfchainCore;
     const { magic, assetType } = bfchainCore.config;
+    let totalFee = BigInt(0);
     this.__setAccountAsset(magic, genesisAccount.address, assetType, baseData.genesisAmount);
     for (let i = 0; i < txWithIndexList.length; i++) {
       const { trs } = txWithIndexList[i];
@@ -467,12 +468,14 @@ export class MyGenesisBlock {
       transactionInBlock[transactionInBlock.length] = trsWithIndex;
       const { type, senderId, recipientId, fee } = trs;
       this.__setAccountAsset(magic, senderId, assetType, `-${fee}`);
+      totalFee += BigInt(fee);
       if (type === transactionHelper.TRANSFER_ASSET) {
         const amount = (trs as TransferAssetTransaction).asset.transferAsset.amount;
         this.__setAccountAsset(magic, senderId, assetType, `-${amount}`);
         this.__setAccountAsset(magic, recipientId as string, assetType, amount);
       }
     }
+    this.__setAccountAsset(magic, genesisAccount.address, assetType, totalFee.toString());
     baseData.assetChangeHash = await bfchainCore.blockHelper.calcAssetChangeHash(
       this.__accountsAssets,
     );
