@@ -17,11 +17,13 @@ export class DatabaseReader {
     private __transactionHelper: TransactionHelper,
   ) {}
 
-  getAddresses(transaction: BFChainCore.Transaction | BFChainCore.TransactionJSON) {
-    const set = new Set<string>();
-    set.add(transaction.senderId);
+  getAddresses(
+    transaction: BFChainCore.Transaction | BFChainCore.TransactionJSON,
+    addressSet: Set<string>,
+  ) {
+    addressSet.add(transaction.senderId);
     if (transaction.recipientId) {
-      set.add(transaction.recipientId);
+      addressSet.add(transaction.recipientId);
     }
     // if (transaction.rangeType === RANGE_TYPE.MULTI_ADDRESS) {
     //     const range = transaction.range;
@@ -35,7 +37,7 @@ export class DatabaseReader {
         const trustees = (transaction as BFChainCore.Transaction<BFChainCore.TrustAssetAssetJSON>)
           .asset.trustAsset.trustees;
         for (const trustee of trustees) {
-          set.add(trustee);
+          addressSet.add(trustee);
         }
         break;
       }
@@ -45,13 +47,13 @@ export class DatabaseReader {
         ).asset.signForAsset;
         const trustees = trustAsset.trustees;
         for (const trustee of trustees) {
-          set.add(trustee);
+          addressSet.add(trustee);
         }
-        set.add(trustSenderId);
+        addressSet.add(trustSenderId);
         break;
       }
       case transactionHelper.ISSUE_ENTITY:
-        set.add(
+        addressSet.add(
           (transaction as BFChainCore.Transaction<BFChainCore.IssueEntityAssetJSON>).asset
             .issueEntity.entityFactoryPossessor,
         );
@@ -60,15 +62,15 @@ export class DatabaseReader {
         const { entityFactoryApplicant, entityFactoryPossessor } = (
           transaction as BFChainCore.Transaction<BFChainCore.DestoryEntityAssetJSON>
         ).asset.destoryEntity;
-        set.add(entityFactoryApplicant);
-        set.add(entityFactoryPossessor);
+        addressSet.add(entityFactoryApplicant);
+        addressSet.add(entityFactoryPossessor);
         break;
       case transactionHelper.TRANSFER_ANY: {
         const { taxInformation } = (
           transaction as BFChainCore.Transaction<BFChainCore.TransferAnyAssetJSON>
         ).asset.transferAny;
         if (taxInformation) {
-          set.add(taxInformation.taxCollector);
+          addressSet.add(taxInformation.taxCollector);
         }
         break;
       }
@@ -77,7 +79,7 @@ export class DatabaseReader {
           transaction as BFChainCore.Transaction<BFChainCore.GrabAnyAssetJSON>
         ).asset.grabAny.giftAny;
         if (taxInformation) {
-          set.add(taxInformation.taxCollector);
+          addressSet.add(taxInformation.taxCollector);
         }
         break;
       }
@@ -86,10 +88,10 @@ export class DatabaseReader {
           transaction as BFChainCore.Transaction<BFChainCore.BeExchangeAnyAssetJSON>
         ).asset.beExchangeAny;
         if (taxInformation) {
-          set.add(taxInformation.taxCollector);
+          addressSet.add(taxInformation.taxCollector);
         }
         if (exchangeAny.taxInformation) {
-          set.add(exchangeAny.taxInformation.taxCollector);
+          addressSet.add(exchangeAny.taxInformation.taxCollector);
         }
         break;
       }
@@ -99,11 +101,11 @@ export class DatabaseReader {
         ).asset.beExchangeAnyMulti;
         for (const { taxInformation } of toExchangeAssets) {
           if (taxInformation) {
-            set.add(taxInformation.taxCollector);
+            addressSet.add(taxInformation.taxCollector);
           }
         }
         if (beExchangeAsset.taxInformation) {
-          set.add(beExchangeAsset.taxInformation.taxCollector);
+          addressSet.add(beExchangeAsset.taxInformation.taxCollector);
         }
         break;
       }
@@ -113,20 +115,28 @@ export class DatabaseReader {
         ).asset.beExchangeAnyMultiAll;
         for (const { taxInformation } of toExchangeAssets) {
           if (taxInformation) {
-            set.add(taxInformation.taxCollector);
+            addressSet.add(taxInformation.taxCollector);
           }
         }
         for (const { taxInformation } of beExchangeAssets) {
           if (taxInformation) {
-            set.add(taxInformation.taxCollector);
+            addressSet.add(taxInformation.taxCollector);
           }
+        }
+        break;
+      }
+      case transactionHelper.MULTIPLE: {
+        const { transactions } = (
+          transaction as BFChainCore.Transaction<BFChainCore.MultipleAssetJSON>
+        ).asset.multiple;
+        for (const subTransaction of transactions) {
+          this.getAddresses(subTransaction, addressSet);
         }
         break;
       }
       default:
         break;
     }
-    return [...set.keys()];
   }
 
   compressionTransaction(transaction: BFChainCore.Transaction) {
@@ -169,13 +179,17 @@ export class DatabaseReader {
   compressionTransactionInBlock(trsInBlock: BFChainCore.TransactionInBlock) {
     const { tIndex, transaction, assetPrealnum } = trsInBlock;
     const compressedTr = this.compressionTransaction(transaction);
+    const addressSet = new Set<string>();
+    this.getAddresses(trsInBlock.transaction, addressSet);
     const compressedTrsInBlock: BFChainCoreTools.DatabaseReader.CompressedTransactionInBlockInsertModel =
       {
         [TRANSACTIONINBLOCKKEYS.height]: trsInBlock.height,
         [TRANSACTIONINBLOCKKEYS.tIndex]: tIndex,
         [TRANSACTIONINBLOCKKEYS.signature]: trsInBlock.signature,
         [TRANSACTIONINBLOCKKEYS.transaction]: compressedTr,
-        [TRANSACTIONINBLOCKKEYS.addresses]: this.getAddresses(trsInBlock.transaction),
+        [TRANSACTIONINBLOCKKEYS.addresses]: [...addressSet],
+        [TRANSACTIONINBLOCKKEYS.parentId]: "",
+        [TRANSACTIONINBLOCKKEYS.childIds]: [],
       };
     assetPrealnum &&
       (compressedTrsInBlock[TRANSACTIONINBLOCKKEYS.assetRestNum] = {
@@ -289,13 +303,17 @@ export class DatabaseReader {
   compressionTransactionInBlockJson(trsInBlock: BFChainCore.TransactionInBlockJSON) {
     const { transaction, assetPrealnum } = trsInBlock;
     const compressedTr = this.compressionTransactionJson(transaction);
+    const addressSet = new Set<string>();
+    this.getAddresses(trsInBlock.transaction, addressSet);
     const compressedTrsInBlock: BFChainCoreTools.DatabaseReader.CompressedTransactionInBlockWithoutTindexInsertModel =
       {
         [TRANSACTIONINBLOCKKEYS.height]: trsInBlock.height,
         [TRANSACTIONINBLOCKKEYS.tIndex]: trsInBlock.tIndex,
         [TRANSACTIONINBLOCKKEYS.signature]: trsInBlock.signature,
         [TRANSACTIONINBLOCKKEYS.transaction]: compressedTr,
-        [TRANSACTIONINBLOCKKEYS.addresses]: this.getAddresses(trsInBlock.transaction),
+        [TRANSACTIONINBLOCKKEYS.addresses]: [...addressSet],
+        [TRANSACTIONINBLOCKKEYS.parentId]: "",
+        [TRANSACTIONINBLOCKKEYS.childIds]: [],
       };
     assetPrealnum &&
       (compressedTrsInBlock[TRANSACTIONINBLOCKKEYS.assetRestNum] = {
