@@ -124,6 +124,7 @@ export class GenerateGenesisBlock {
           genesisAsset: this.__baseData,
         },
       } as any);
+      this.__bfchainCore.moduleMap.set("transactionGetterHelper", {});
     }
     return this.__bfchainCore;
   }
