@@ -57,7 +57,9 @@ export declare const enum TRANSACTIONINBLOCKKEYS {
     signature = "sign",
     transaction = "tr",
     signSignature = "ssign",
-    addresses = "add"
+    addresses = "add",
+    parentId = "pid",
+    childIds = "cids"
 }
 export declare const enum TRANSACTIONASSETCHANGEKEY {
     accountType = "act",
@@ -109,6 +111,8 @@ export interface CompressedTransactionInBlock {
     [TRANSACTIONINBLOCKKEYS.transaction]: CompressedTransaction;
     [TRANSACTIONINBLOCKKEYS.signSignature]?: string;
     [TRANSACTIONINBLOCKKEYS.addresses]: string[];
+    [TRANSACTIONINBLOCKKEYS.parentId]: string;
+    [TRANSACTIONINBLOCKKEYS.childIds]: string[];
 }
 export interface CompressedTransactionInBlockWithoutTindex {
     [TRANSACTIONINBLOCKKEYS.height]: number;
@@ -118,6 +122,8 @@ export interface CompressedTransactionInBlockWithoutTindex {
     [TRANSACTIONINBLOCKKEYS.transaction]: CompressedTransaction;
     [TRANSACTIONINBLOCKKEYS.signSignature]?: string;
     [TRANSACTIONINBLOCKKEYS.addresses]: string[];
+    [TRANSACTIONINBLOCKKEYS.parentId]: string;
+    [TRANSACTIONINBLOCKKEYS.childIds]: string[];
 }
 export declare const DATABASE_READER_INJECT_ARGS: {
     magic: symbol;
