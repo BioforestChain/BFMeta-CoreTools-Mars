@@ -189,7 +189,7 @@ export class DatabaseReader {
         [TRANSACTIONINBLOCKKEYS.transaction]: compressedTr,
         [TRANSACTIONINBLOCKKEYS.addresses]: [...addressSet],
         [TRANSACTIONINBLOCKKEYS.parentId]: "",
-        [TRANSACTIONINBLOCKKEYS.childIds]: [],
+        [TRANSACTIONINBLOCKKEYS.children]: [],
       };
     assetPrealnum &&
       (compressedTrsInBlock[TRANSACTIONINBLOCKKEYS.assetRestNum] = {
@@ -313,7 +313,7 @@ export class DatabaseReader {
         [TRANSACTIONINBLOCKKEYS.transaction]: compressedTr,
         [TRANSACTIONINBLOCKKEYS.addresses]: [...addressSet],
         [TRANSACTIONINBLOCKKEYS.parentId]: "",
-        [TRANSACTIONINBLOCKKEYS.childIds]: [],
+        [TRANSACTIONINBLOCKKEYS.children]: [],
       };
     assetPrealnum &&
       (compressedTrsInBlock[TRANSACTIONINBLOCKKEYS.assetRestNum] = {

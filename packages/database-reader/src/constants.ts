@@ -64,8 +64,8 @@ export const enum TRANSACTIONINBLOCKKEYS {
   addresses = "add",
   /**爸爸的 id */
   parentId = "pid",
-  /**龟儿子们的 id */
-  childIds = "cids",
+  /**龟儿子们 */
+  children = "cde",
 }
 export const enum TRANSACTIONASSETCHANGEKEY {
   accountType = "act",
@@ -155,8 +155,11 @@ export interface CompressedTransactionInBlock {
   [TRANSACTIONINBLOCKKEYS.addresses]: string[];
   /**parentId */
   [TRANSACTIONINBLOCKKEYS.parentId]: string;
-  /**childIds */
-  [TRANSACTIONINBLOCKKEYS.childIds]: string[];
+  /**children */
+  [TRANSACTIONINBLOCKKEYS.children]: {
+    id: string;
+    index: string;
+  }[];
 }
 export interface CompressedTransactionInBlockWithoutTindex {
   /**height */
@@ -175,8 +178,11 @@ export interface CompressedTransactionInBlockWithoutTindex {
   [TRANSACTIONINBLOCKKEYS.addresses]: string[];
   /**parentId */
   [TRANSACTIONINBLOCKKEYS.parentId]: string;
-  /**childIds */
-  [TRANSACTIONINBLOCKKEYS.childIds]: string[];
+  /**children */
+  [TRANSACTIONINBLOCKKEYS.children]: {
+    id: string;
+    index: string;
+  }[];
 }
 // #endregion
 
