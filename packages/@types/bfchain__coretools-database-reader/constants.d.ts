@@ -112,10 +112,7 @@ export interface CompressedTransactionInBlock {
     [TRANSACTIONINBLOCKKEYS.signSignature]?: string;
     [TRANSACTIONINBLOCKKEYS.addresses]: string[];
     [TRANSACTIONINBLOCKKEYS.parentId]: string;
-    [TRANSACTIONINBLOCKKEYS.children]: {
-        id: string;
-        index: string;
-    }[];
+    [TRANSACTIONINBLOCKKEYS.children]: BFChainCoreTools.DatabaseReader.ChildInfo[];
 }
 export interface CompressedTransactionInBlockWithoutTindex {
     [TRANSACTIONINBLOCKKEYS.height]: number;
@@ -126,10 +123,7 @@ export interface CompressedTransactionInBlockWithoutTindex {
     [TRANSACTIONINBLOCKKEYS.signSignature]?: string;
     [TRANSACTIONINBLOCKKEYS.addresses]: string[];
     [TRANSACTIONINBLOCKKEYS.parentId]: string;
-    [TRANSACTIONINBLOCKKEYS.children]: {
-        id: string;
-        index: string;
-    }[];
+    [TRANSACTIONINBLOCKKEYS.children]: BFChainCoreTools.DatabaseReader.ChildInfo[];
 }
 export declare const DATABASE_READER_INJECT_ARGS: {
     magic: symbol;

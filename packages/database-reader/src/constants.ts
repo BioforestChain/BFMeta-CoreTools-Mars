@@ -156,10 +156,7 @@ export interface CompressedTransactionInBlock {
   /**parentId */
   [TRANSACTIONINBLOCKKEYS.parentId]: string;
   /**children */
-  [TRANSACTIONINBLOCKKEYS.children]: {
-    id: string;
-    index: string;
-  }[];
+  [TRANSACTIONINBLOCKKEYS.children]: BFChainCoreTools.DatabaseReader.ChildInfo[];
 }
 export interface CompressedTransactionInBlockWithoutTindex {
   /**height */
@@ -179,10 +176,7 @@ export interface CompressedTransactionInBlockWithoutTindex {
   /**parentId */
   [TRANSACTIONINBLOCKKEYS.parentId]: string;
   /**children */
-  [TRANSACTIONINBLOCKKEYS.children]: {
-    id: string;
-    index: string;
-  }[];
+  [TRANSACTIONINBLOCKKEYS.children]: BFChainCoreTools.DatabaseReader.ChildInfo[];
 }
 // #endregion
 
