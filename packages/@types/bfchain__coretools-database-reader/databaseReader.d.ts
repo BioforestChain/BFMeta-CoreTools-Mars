@@ -8,7 +8,11 @@ export declare class DatabaseReader {
     compressionTransaction(transaction: BFChainCore.Transaction): import("./constants").CompressedTransaction;
     compressionTransactionInBlock(trsInBlock: BFChainCore.TransactionInBlock): import("./constants").CompressedTransactionInBlock;
     decompressionTransaction<T extends BFChainCore.TransactionJSON>(compressedTr: BFChainCoreTools.DatabaseReader.CompressedTransactionInsertModel): T;
-    decompressionTransactionInBlock<T extends BFChainCore.TransactionJSON>(ctrsInBlock: BFChainCoreTools.DatabaseReader.DocumentDefinition<BFChainCoreTools.DatabaseReader.CompressedTransactionInBlockMongoModel>): BFChainCore.TransactionInBlockJSON<T>;
+    decompressionTransactionInBlock<T extends BFChainCore.TransactionJSON>(ctrsInBlock: BFChainCoreTools.DatabaseReader.DocumentDefinition<BFChainCoreTools.DatabaseReader.CompressedTransactionInBlockMongoModel>): {
+        tib: BFChainCore.TransactionInBlockJSON<T>;
+        parentId: string;
+        children: BFChainCoreTools.DatabaseReader.ChildInfo[];
+    };
     compressionTransactionJson(transaction: BFChainCore.TransactionJSON): import("./constants").CompressedTransaction;
     compressionTransactionInBlockJson(trsInBlock: BFChainCore.TransactionInBlockJSON): import("./constants").CompressedTransactionInBlockWithoutTindex;
     static from(args: {
