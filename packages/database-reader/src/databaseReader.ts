@@ -260,7 +260,7 @@ export class DatabaseReader {
         remainAssetPrealnum: a_r_n.ran,
         frozenMainAssetPrealnum: a_r_n.fman,
       });
-    return { tib: trsInBlockJson, parentId: ctrsInBlock.pid, children: ctrsInBlock.cde };
+    return trsInBlockJson;
   }
 
   compressionTransactionJson(transaction: BFChainCore.TransactionJSON) {
