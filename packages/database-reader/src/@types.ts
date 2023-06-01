@@ -2,7 +2,7 @@ declare namespace BFChainCoreTools {
   namespace DatabaseReader {
     interface ChildInfo {
       id: string;
-      index: string;
+      index: number;
     }
 
     type MongooseDocument = import("mongoose").Document;
