@@ -1,5 +1,7 @@
-import type { BFChainCore } from "@bfchain/core";
+import { BFChainCore, CoreExceptionGenerator, ERROR_LIST } from "@bfchain/core";
 import { parseHexToArrayBuffer } from "@bfchain/util";
+
+const { ArgumentIllegalException } = CoreExceptionGenerator("CONTROLLER", "TransactionCreater");
 
 export abstract class TransactionBase<T extends BFChainCore.Transaction> {
   getPowInfo(
@@ -131,10 +133,23 @@ export abstract class TransactionBase<T extends BFChainCore.Transaction> {
     signSignature?: string,
   ) {
     const transaction = bfchainCore.transaction.parseBytesToSomeTransaction<T>(bytes);
+    const baseHelper = bfchainCore.baseHelper;
     if (signature) {
+      if (baseHelper.isValidTransactionSignature(signature) === false) {
+        throw new ArgumentIllegalException(ERROR_LIST.PROP_IS_INVALID, {
+          prop: `signature ${signature}`,
+          target: "transaction",
+        });
+      }
       transaction.signature = signature;
     }
     if (signSignature) {
+      if (baseHelper.isValidTransactionSignature(signSignature) === false) {
+        throw new ArgumentIllegalException(ERROR_LIST.PROP_IS_INVALID, {
+          prop: `signSignature ${signSignature}`,
+          target: "transaction",
+        });
+      }
       transaction.signSignature = signSignature;
     }
     return transaction;
