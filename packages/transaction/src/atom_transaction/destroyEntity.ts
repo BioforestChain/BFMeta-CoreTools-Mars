@@ -1,22 +1,22 @@
 import { TransactionBase } from "./_txbase";
 import {
   RANGE_TYPE,
-  DestoryAssetTransaction,
-  DestoryAssetTransactionFactory,
+  DestroyEntityTransaction,
+  DestroyEntityTransactionFactory,
   BFChainCore,
 } from "@bfchain/core";
 
-class MyDestoryAsset extends TransactionBase<DestoryAssetTransaction> {
+class MyDestroyEntity extends TransactionBase<DestroyEntityTransaction> {
   async getTransactionWithoutSignature(
     argv: BFChainCoreTools.MyTransactionOptions,
-    asset: BFChainCore.DestoryAssetAssetJSON,
+    asset: BFChainCore.DestroyEntityAssetJSON,
     bfchainCore: BFChainCore,
   ) {
     const publicKey = argv.publicKey;
     const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
     const txbody = this.getTransactionBody({
       version: argv.version || bfchainCore.config.version,
-      type: bfchainCore.transactionHelper.DESTORY_ASSET,
+      type: bfchainCore.transactionHelper.DESTROY_ENTITY,
       senderId: address,
       senderPublicKey: publicKey,
       senderSecondPublicKey: argv.secondPublicKey,
@@ -36,21 +36,21 @@ class MyDestoryAsset extends TransactionBase<DestoryAssetTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "assetType",
-        value: asset.destoryAsset.assetType,
+        key: "entityId",
+        value: asset.destroyEntity.entityId,
       },
     });
 
-    return await bfchainCore.transaction.createTransactionWithoutSignature<DestoryAssetTransaction>(
-      DestoryAssetTransactionFactory,
+    return await bfchainCore.transaction.createTransactionWithoutSignature<DestroyEntityTransaction>(
+      DestroyEntityTransactionFactory,
       txbody,
       asset,
     );
   }
 
-  async generateDestoryAsset(
+  async generateDestroyEntity(
     argv: BFChainCoreTools.MyTransactionArgv,
-    destoryAsset: BFChainCore.DestoryAssetJSON,
+    destroyEntity: BFChainCore.DestroyEntityJSON,
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
@@ -58,7 +58,7 @@ class MyDestoryAsset extends TransactionBase<DestoryAssetTransaction> {
       await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
     const txbody = this.getTransactionBody({
       version: argv.version || bfchainCore.config.version,
-      type: bfchainCore.transactionHelper.DESTORY_ASSET,
+      type: bfchainCore.transactionHelper.DESTROY_ENTITY,
       senderId: address,
       senderPublicKey: publicKey,
       senderSecondPublicKey: secondPublicKey,
@@ -78,16 +78,16 @@ class MyDestoryAsset extends TransactionBase<DestoryAssetTransaction> {
         argv.effectiveBlockHeight ||
         argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
       storage: {
-        key: "assetType",
-        value: destoryAsset.assetType,
+        key: "entityId",
+        value: destroyEntity.entityId,
       },
     });
 
-    let trs = await bfchainCore.transaction.createTransaction<DestoryAssetTransaction>(
-      DestoryAssetTransactionFactory,
+    let trs = await bfchainCore.transaction.createTransaction<DestroyEntityTransaction>(
+      DestroyEntityTransactionFactory,
       txbody,
       {
-        destoryAsset,
+        destroyEntity,
       },
       keypair,
       secondKeypair,
@@ -109,4 +109,4 @@ class MyDestoryAsset extends TransactionBase<DestoryAssetTransaction> {
   }
 }
 
-export const myDestoryAsset = new MyDestoryAsset();
+export const myDestroyEntity = new MyDestroyEntity();

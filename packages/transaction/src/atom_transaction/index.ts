@@ -10,7 +10,7 @@ export * from "./rejectVote";
 
 export * from "./issueAsset";
 export * from "./transferAsset";
-export * from "./destoryAsset";
+export * from "./destroyAsset";
 export * from "./toExchangeAsset";
 export * from "./beExchangeAsset";
 export * from "./giftAsset";
@@ -32,7 +32,7 @@ export * from "./issueEntityFactory";
 export * from "./issueEntityFactoryV1";
 export * from "./issueEntity";
 export * from "./issueEntityV1";
-export * from "./destoryEntity";
+export * from "./destroyEntity";
 export * from "./toExchangeSpecialAsset";
 export * from "./beExchangeSpecialAsset";
 

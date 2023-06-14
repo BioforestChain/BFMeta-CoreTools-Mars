@@ -218,7 +218,7 @@ declare namespace BFChainCoreTools {
                 factoryId: string;
                 entityPrealnum: bigint;
                 remainEntityPrealnum: bigint;
-                destoryedEntityPrealnum: bigint;
+                destroyedEntityPrealnum: bigint;
                 entityFrozenAssetPrealnum: string;
                 frozenMainAssetPrealnum: string;
                 purchaseAssetPrealnum: string;

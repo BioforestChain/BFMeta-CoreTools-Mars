@@ -79,10 +79,10 @@ export abstract class _FlowControllerBase<C extends { send: (data: Uint8Array) =
     this._dataCollection.length = 0;
     Object.freeze(this._dataCollection);
     this.send = () => {
-      throw new IllegalStateException("connection be destoryed.");
+      throw new IllegalStateException("connection be destroyed.");
     };
     this.resume = () => {
-      throw new IllegalStateException("connection be destoryed.");
+      throw new IllegalStateException("connection be destroyed.");
     };
   }
 }

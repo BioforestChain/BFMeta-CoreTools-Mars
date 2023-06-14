@@ -56,10 +56,10 @@ export class DatabaseReader {
             .issueEntity.entityFactoryPossessor,
         );
         break;
-      case transactionHelper.DESTORY_ENTITY:
+      case transactionHelper.DESTROY_ENTITY:
         const { entityFactoryApplicant, entityFactoryPossessor } = (
-          transaction as BFChainCore.Transaction<BFChainCore.DestoryEntityAssetJSON>
-        ).asset.destoryEntity;
+          transaction as BFChainCore.Transaction<BFChainCore.DestroyEntityAssetJSON>
+        ).asset.destroyEntity;
         set.add(entityFactoryApplicant);
         set.add(entityFactoryPossessor);
         break;

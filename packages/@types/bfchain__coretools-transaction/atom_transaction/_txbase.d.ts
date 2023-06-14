@@ -1,4 +1,4 @@
-import type { BFChainCore } from "@bfchain/core";
+import { BFChainCore } from "@bfchain/core";
 export declare abstract class TransactionBase<T extends BFChainCore.Transaction> {
     getPowInfo(bfchainCore: BFChainCore, applyBlockHeight: number, accountPowInfo: BFChainCoreTools.AccountPowInfoModel): {
         count: number;
