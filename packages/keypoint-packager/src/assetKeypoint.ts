@@ -51,6 +51,7 @@ export class AssetKeypoint {
     [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ENTITY]: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel;
     [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DELETED_ENTITIES]: BFChainCoreTools.KeypointPackager.Assets.DeletedEntitiesModel;
     [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_MIGRATE_CERTIFICATE]: BFChainCoreTools.KeypointPackager.Assets.MemMigrateCertificateModel;
+    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_CERTIFICATE]: BFChainCoreTools.KeypointPackager.Assets.MemCertificateIndexesModel;
   }>(this.__fileHelper);
 
   initMemoryStorage() {
@@ -86,6 +87,8 @@ export class AssetKeypoint {
     memoryStorage.initInactiveMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DELETED_ENTITIES, {});
     memoryStorage.initMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_MIGRATE_CERTIFICATE, {});
     memoryStorage.initInactiveMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_MIGRATE_CERTIFICATE, {});
+    memoryStorage.initMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_CERTIFICATE, {});
+    memoryStorage.initInactiveMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_CERTIFICATE, {});
 
     this.__logger.debug(`Init asset memory storage`);
   }
@@ -411,6 +414,34 @@ export class AssetKeypoint {
   }
 
   /**
+   * 恢复不活跃的 certificate 信息
+   *
+   * @param inactiveMemCertificate
+   */
+  private __restoreInactiveMemCertificate(
+    inactiveMemCertificate?: BFChainCoreTools.KeypointPackager.Assets.MemCertificateIndexesModel,
+  ) {
+    if (!inactiveMemCertificate) {
+      return;
+    }
+    const memCertificateMemory = this.__memoryStorage.getInactiveMemory(
+      ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_CERTIFICATE,
+    );
+    for (const magic in inactiveMemCertificate) {
+      const magicCertificate = inactiveMemCertificate[magic];
+      for (const certificateId in magicCertificate) {
+        if (!memCertificateMemory[magic]) {
+          memCertificateMemory[magic] = {};
+        }
+        if (memCertificateMemory[magic][certificateId]) {
+          continue;
+        }
+        memCertificateMemory[magic][certificateId] = magicCertificate[certificateId];
+      }
+    }
+  }
+
+  /**
    * 从文件中读取关键检查点
    *
    * @param options
@@ -451,6 +482,7 @@ export class AssetKeypoint {
         memTemp_memEntityFactory: BFChainCoreTools.KeypointPackager.Assets.MemEntityFactoryIndexesModel;
         memTemp_memEntity: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel;
         memTemp_memMigrateCertificate: BFChainCoreTools.KeypointPackager.Assets.MemMigrateCertificateModel;
+        memTemp_memCertificate: BFChainCoreTools.KeypointPackager.Assets.MemCertificateIndexesModel;
       } = (v8 as any).deserialize(inactiveBuf);
       this.__restoreInactiveMemAsset(inactiveResult.memTemp_memAsset);
       this.__restoreInactiveMemDApp(inactiveResult.memTemp_memDapp);
@@ -463,6 +495,7 @@ export class AssetKeypoint {
       this.__restoreInactiveMemEntityFactory(inactiveResult.memTemp_memEntityFactory);
       this.__restoreInactiveMemEntity(inactiveResult.memTemp_memEntity);
       this.__restoreInactiveMemMigrateCertificate(inactiveResult.memTemp_memMigrateCertificate);
+      this.__restoreInactiveMemCertificate(inactiveResult.memTemp_memCertificate);
       logger.debug(`读取 ${filePath} 完成`);
     };
     // 如果存在旧版的不活跃数据则恢复

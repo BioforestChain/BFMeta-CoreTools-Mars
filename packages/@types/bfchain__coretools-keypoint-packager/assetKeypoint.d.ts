@@ -28,6 +28,7 @@ export declare class AssetKeypoint {
         memTemp_memEntity: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel;
         memInfo_deletedEntities: BFChainCoreTools.KeypointPackager.Assets.DeletedEntitiesModel;
         memTemp_memMigrateCertificate: BFChainCoreTools.KeypointPackager.Assets.MemMigrateCertificateModel;
+        memTemp_memCertificate: BFChainCoreTools.KeypointPackager.Assets.MemCertificateIndexesModel;
     }[K];
     get getInactiveMemory(): <K extends ASSET_MEMORY_STORAGE_KEYS>(key: K) => {
         memTemp_memAsset: BFChainCoreTools.KeypointPackager.Assets.MemAssetsIndexesModel;
@@ -44,6 +45,7 @@ export declare class AssetKeypoint {
         memTemp_memEntity: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel;
         memInfo_deletedEntities: BFChainCoreTools.KeypointPackager.Assets.DeletedEntitiesModel;
         memTemp_memMigrateCertificate: BFChainCoreTools.KeypointPackager.Assets.MemMigrateCertificateModel;
+        memTemp_memCertificate: BFChainCoreTools.KeypointPackager.Assets.MemCertificateIndexesModel;
     }[K];
     get backup(): (path: string) => void;
     get backupInactiveMemory(): (path: string) => void;
@@ -62,5 +64,6 @@ export declare class AssetKeypoint {
     private __restoreInactiveMemEntityFactory;
     private __restoreInactiveMemEntity;
     private __restoreInactiveMemMigrateCertificate;
+    private __restoreInactiveMemCertificate;
     restoreCheckPoint(options: BFChainCoreTools.KeypointPackager.RestoreCheckPointOptions): void;
 }

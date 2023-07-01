@@ -27,7 +27,8 @@ export declare const enum ASSET_MEMORY_STORAGE_KEYS {
     MEMTEMP_MEM_ENTITY_FACTORY = "memTemp_memEntityFactory",
     MEMTEMP_MEM_ENTITY = "memTemp_memEntity",
     MEMTEMP_MEM_MIGRATE_CERTIFICATE = "memTemp_memMigrateCertificate",
-    MEMTEMP_MEM_DELETED_ENTITIES = "memInfo_deletedEntities"
+    MEMTEMP_MEM_DELETED_ENTITIES = "memInfo_deletedEntities",
+    MEMTEMP_MEM_CERTIFICATE = "memTemp_memCertificate"
 }
 export declare const enum TICK_MEMORY_STORAGE_KEYS {
     ROUND_ROUND_DELEGATES = "round_roundDelegates",

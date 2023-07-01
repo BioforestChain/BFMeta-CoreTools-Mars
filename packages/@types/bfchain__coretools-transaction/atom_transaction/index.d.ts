@@ -45,3 +45,5 @@ export * from "./promise";
 export * from "./promiseResolve";
 export * from "./macro";
 export * from "./macroCall";
+export * from "./issueCertificate";
+export * from "./destroyCertificate";
