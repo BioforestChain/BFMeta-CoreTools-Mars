@@ -269,6 +269,25 @@ declare namespace BFChainCoreTools {
                     migrateId: string;
                 };
             }
+            interface MemCertificateModel {
+                issueId: string;
+                applyAddress: string;
+                possessorAddress: string;
+                sourceChainName: string;
+                sourceChainMagic: string;
+                certificateId: string;
+                type: BFChainCore.CERTIFICATE_TYPE;
+                height: number;
+                status: number;
+                maxFrozenBlockHeight: number;
+                frozenId: string;
+                isDelete?: boolean;
+            }
+            interface MemCertificateIndexesModel {
+                [sourceChainMagic: string]: {
+                    [certificateId: string]: MemCertificateModel;
+                };
+            }
         }
         namespace Ticks {
             interface RoundDelegatesModel {

@@ -1,5 +1,10 @@
 declare namespace BFChainCoreTools {
   namespace DatabaseReader {
+    interface ChildInfo {
+      id: string;
+      index: number;
+    }
+
     type MongooseDocument = import("mongoose").Document;
     type DocumentDefinition<T> = Omit<T, Exclude<keyof MongooseDocument, "_id">>;
 
