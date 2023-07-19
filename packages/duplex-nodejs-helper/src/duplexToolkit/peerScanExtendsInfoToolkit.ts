@@ -33,7 +33,7 @@ export class PeerScanExtendsInfoToolkit
       onQueryBlock: true,
       onIndexTransaction: true,
       onDownloadTransaction: true,
-      blobSupportAlgorithms: [],
+      blobSupportAlgorithms: ["SHA256"],
     };
     if (fs.existsSync(configPath)) {
       const configOptions: BFChainDuplex.Model.INTERFACESTATUSJSON = JSON.parse(
@@ -54,6 +54,7 @@ export class PeerScanExtendsInfoToolkit
       onQueryBlock,
       onIndexTransaction,
       onDownloadTransaction,
+      blobSupportAlgorithms,
     } = configOptions;
     onNewTransaction !== undefined && (this.__config.onNewTransaction = onNewTransaction);
     onNewBlock !== undefined && (this.__config.onNewBlock = onNewBlock);
@@ -62,6 +63,8 @@ export class PeerScanExtendsInfoToolkit
     onIndexTransaction !== undefined && (this.__config.onIndexTransaction = onIndexTransaction);
     onDownloadTransaction !== undefined &&
       (this.__config.onDownloadTransaction = onDownloadTransaction);
+    blobSupportAlgorithms !== undefined &&
+      (this.__config.blobSupportAlgorithms = blobSupportAlgorithms);
   }
 
   get config() {
@@ -116,7 +119,7 @@ export class PeerScanExtendsInfoToolkit
         onQueryBlock: onQueryBlock ?? config.onQueryBlock,
         onIndexTransaction: onIndexTransaction ?? config.onIndexTransaction,
         onDownloadTransaction: onDownloadTransaction ?? config.onDownloadTransaction,
-        blobSupportAlgorithms: blobSupportAlgorithms ?? config.blobSupportAlgorithms ?? [],
+        blobSupportAlgorithms: blobSupportAlgorithms ?? config.blobSupportAlgorithms ?? ["SHA256"],
       },
     };
   }
