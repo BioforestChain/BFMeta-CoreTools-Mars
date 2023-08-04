@@ -63,7 +63,11 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
 
   async getTransactionWithoutSignature(
     argv: BFChainCoreTools.MyTransactionOptions,
-    asset: BFChainCore.GrabAssetAssetJSON,
+    asset: {
+      grabAsset: Omit<BFChainCore.GrabAssetJSON, "amount"> & {
+        amount?: string;
+      };
+    },
     bfchainCore: BFChainCore,
   ) {
     const publicKey = argv.publicKey;
@@ -129,7 +133,9 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
 
   async generateGrabAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
-    grabAsset: BFChainCore.GrabAssetJSON,
+    grabAsset: Omit<BFChainCore.GrabAssetJSON, "amount"> & {
+      amount?: string;
+    },
     accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     ciphertext?: string,
