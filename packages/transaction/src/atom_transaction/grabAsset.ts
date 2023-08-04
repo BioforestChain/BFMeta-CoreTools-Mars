@@ -97,8 +97,11 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
 
     const grabAsset = asset.grabAsset;
     const giftAsset = grabAsset.giftAsset;
-    if (grabAsset.amount === "0") {
-      grabAsset.amount = await this.__calcGrabAssetNumber(
+    let amount = "0";
+    if (grabAsset.amount) {
+      amount = grabAsset.amount;
+    } else {
+      amount = await this.__calcGrabAssetNumber(
         {
           blockSignature: grabAsset.blockSignature,
           transactionSignature: grabAsset.transactionSignature,
@@ -115,7 +118,12 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
     return await bfchainCore.transaction.createTransactionWithoutSignature<GrabAssetTransaction>(
       GrabAssetTransactionFactory,
       txbody,
-      asset,
+      {
+        grabAsset: {
+          ...grabAsset,
+          amount,
+        },
+      },
     );
   }
 
@@ -155,8 +163,11 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
       },
     });
     const giftAsset = grabAsset.giftAsset;
-    if (grabAsset.amount === "0") {
-      grabAsset.amount = await this.__calcGrabAssetNumber(
+    let amount = "0";
+    if (grabAsset.amount) {
+      amount = grabAsset.amount;
+    } else {
+      amount = await this.__calcGrabAssetNumber(
         {
           blockSignature: grabAsset.blockSignature,
           transactionSignature: grabAsset.transactionSignature,
@@ -182,7 +193,10 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
       GrabAssetTransactionFactory,
       txbody,
       {
-        grabAsset,
+        grabAsset: {
+          ...grabAsset,
+          amount,
+        },
       },
       keypair,
       secondKeypair,

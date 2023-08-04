@@ -107,7 +107,7 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
       amount = grabAny.amount;
     } else {
       if (giftAny.parentAssetType === PARENT_ASSET_TYPE.ASSETS) {
-        grabAny.amount = await this.__calcGrabAssetNumber(
+        amount = await this.__calcGrabAssetNumber(
           {
             blockSignature: grabAny.blockSignature,
             transactionSignature: grabAny.transactionSignature,
@@ -179,7 +179,7 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
       amount = grabAny.amount;
     } else {
       if (giftAny.parentAssetType === PARENT_ASSET_TYPE.ASSETS) {
-        grabAny.amount = await this.__calcGrabAssetNumber(
+        amount = await this.__calcGrabAssetNumber(
           {
             blockSignature: grabAny.blockSignature,
             transactionSignature: grabAny.transactionSignature,
