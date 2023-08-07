@@ -40,8 +40,10 @@ class MyTrustAsset extends TransactionBase<TrustAssetTransaction> {
         value: asset.trustAsset.assetType,
       },
     });
-    asset.trustAsset.trustees.push(txbody.senderId);
-    asset.trustAsset.trustees.push(txbody.recipientId as string);
+    const trustList = [
+      ...new Set([...asset.trustAsset.trustees, txbody.senderId, txbody.recipientId as string]),
+    ];
+    asset.trustAsset.trustees = trustList;
 
     return await bfchainCore.transaction.createTransactionWithoutSignature<TrustAssetTransaction>(
       TrustAssetTransactionFactory,
@@ -84,8 +86,10 @@ class MyTrustAsset extends TransactionBase<TrustAssetTransaction> {
         value: trustAsset.assetType,
       },
     });
-    trustAsset.trustees.push(txbody.senderId);
-    trustAsset.trustees.push(txbody.recipientId as string);
+    const trustList = [
+      ...new Set([...trustAsset.trustees, txbody.senderId, txbody.recipientId as string]),
+    ];
+    trustAsset.trustees = trustList;
 
     let trs = await bfchainCore.transaction.createTransaction<TrustAssetTransaction>(
       TrustAssetTransactionFactory,
