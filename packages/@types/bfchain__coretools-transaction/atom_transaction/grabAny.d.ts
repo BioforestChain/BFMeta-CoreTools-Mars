@@ -9,7 +9,7 @@ declare class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
     }, bfchainCore: BFChainCore): Promise<GrabAnyTransaction>;
     generateGrabAny(argv: BFChainCoreTools.MyTransactionArgv, grabAny: Omit<BFChainCore.GrabAnyJSON, "amount"> & {
         amount?: string;
-    }, accountPowInfo: BFChainCoreTools.AccountPowInfoModel, bfchainCore: BFChainCore, ciphertext?: string): Promise<GrabAnyTransaction>;
+    }, bfchainCore: BFChainCore, ciphertext?: string): Promise<GrabAnyTransaction>;
 }
 export declare const myGrabAny: MyGrabAny;
 export {};

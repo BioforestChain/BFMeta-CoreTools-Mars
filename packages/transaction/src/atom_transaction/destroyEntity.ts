@@ -51,7 +51,6 @@ class MyDestroyEntity extends TransactionBase<DestroyEntityTransaction> {
   async generateDestroyEntity(
     argv: BFChainCoreTools.MyTransactionArgv,
     destroyEntity: BFChainCore.DestroyEntityJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

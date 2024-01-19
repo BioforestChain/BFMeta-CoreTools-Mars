@@ -15,7 +15,6 @@ export class GenerateGenesisBlock {
   private __useLocalSecret = true;
   private __randomMagic = false;
   private __beginEpochTime!: number;
-  private __tpowOfWorkExemptionBlocks!: number;
   private __secretLanguage = SECRET_LANGUAGE_TYPE.ENGLISH;
   private __saveToFile = false;
   private __baseData = testnet;
@@ -36,10 +35,9 @@ export class GenerateGenesisBlock {
         randomMagic,
         secretLanguage,
         genesisSecret,
-        genesisDelegatesSecret,
+        genesisGeneratorsSecret: genesisDelegatesSecret,
         saveToFile,
         beginEpochTime,
-        tpowOfWorkExemptionBlocks,
       } = options;
       bnidType === BNID_TYPE.MAINNET && (this.__netType = "mainnet");
       useLocalSecret !== undefined && (this.__useLocalSecret = useLocalSecret);
@@ -49,7 +47,6 @@ export class GenerateGenesisBlock {
       genesisSecret !== undefined && (this.__genesisSecret = genesisSecret);
       genesisDelegatesSecret && (this.__delegatesSecret = genesisDelegatesSecret);
       beginEpochTime && (this.__beginEpochTime = beginEpochTime);
-      tpowOfWorkExemptionBlocks && (this.__tpowOfWorkExemptionBlocks = tpowOfWorkExemptionBlocks);
 
       if (this.__useLocalSecret && genesisSecret === undefined) {
         this.__genesisSecret = config.genesisSecret;
@@ -140,9 +137,6 @@ export class GenerateGenesisBlock {
     blockPerRound?: number,
     forgeInterval?: number,
     beginEpochTime?: number,
-    tpowOfWorkExemptionBlocks?: number,
-    maxVotesPerBlock?: number,
-    autoCalcMaxVotesPerBlock = true,
   ) {
     baseData.magic = this.__baseData.magic;
     blockPerRound && (baseData.blockPerRound = blockPerRound);
@@ -163,7 +157,7 @@ export class GenerateGenesisBlock {
     const { genesisBlock, allAccount } = await myGenesisBlock.generateGenesisBlock(
       {
         genesisSecret,
-        delegatesSecret,
+        generatorsSecret: delegatesSecret,
         lang: secretLanguage,
       },
       baseData,

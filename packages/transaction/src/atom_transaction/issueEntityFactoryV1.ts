@@ -51,7 +51,6 @@ class MyIssueEntityFactoryV1 extends TransactionBase<IssueEntityFactoryTransacti
   async generateEntityFactory(
     argv: BFChainCoreTools.MyTransactionArgv,
     issueEntityFactory: BFChainCore.IssueEntityFactoryJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

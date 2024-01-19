@@ -51,7 +51,6 @@ class MyIssueEntityMultiV1 extends TransactionBase<IssueEntityMultiTransactionV1
   async generateEntityMulti(
     argv: BFChainCoreTools.MyTransactionArgv,
     issueEntityMulti: BFChainCore.IssueEntityMultiV1JSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

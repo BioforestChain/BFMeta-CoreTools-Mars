@@ -9,7 +9,7 @@ declare class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransacti
     private __calcBeExchangeNumber;
     generateBeExchangeAsset(argv: BFChainCoreTools.MyTransactionArgv, beExchangeAsset: Omit<BFChainCore.BeExchangeAssetJSON, "beExchangeNumber"> & {
         beExchangeNumber?: string;
-    }, accountPowInfo: BFChainCoreTools.AccountPowInfoModel, bfchainCore: BFChainCore, ciphertext?: string): Promise<BeExchangeAssetTransaction>;
+    }, bfchainCore: BFChainCore, ciphertext?: string): Promise<BeExchangeAssetTransaction>;
 }
 export declare const myBeExchangeAsset: MyBeExchangeAsset;
 export {};

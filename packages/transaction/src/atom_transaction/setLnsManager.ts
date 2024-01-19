@@ -51,7 +51,6 @@ class MySetLnsManager extends TransactionBase<SetLnsManagerTransaction> {
   async generateSetLnsManager(
     argv: BFChainCoreTools.MyTransactionArgv,
     lnsManager: BFChainCore.SetLnsManagerJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

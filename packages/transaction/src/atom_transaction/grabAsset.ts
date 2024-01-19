@@ -136,7 +136,6 @@ class MyGrabAsset extends TransactionBase<GrabAssetTransaction> {
     grabAsset: Omit<BFChainCore.GrabAssetJSON, "amount"> & {
       amount?: string;
     },
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     ciphertext?: string,
   ) {

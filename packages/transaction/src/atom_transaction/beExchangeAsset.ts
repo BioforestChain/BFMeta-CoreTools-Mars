@@ -89,7 +89,6 @@ class MyBeExchangeAsset extends TransactionBase<BeExchangeAssetTransaction> {
     beExchangeAsset: Omit<BFChainCore.BeExchangeAssetJSON, "beExchangeNumber"> & {
       beExchangeNumber?: string;
     },
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     ciphertext?: string,
   ) {

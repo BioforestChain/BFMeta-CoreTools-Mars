@@ -52,7 +52,6 @@ class MyGiftAny extends TransactionBase<GiftAnyTransaction> {
     argv: BFChainCoreTools.MyTransactionArgv,
     giftAny: BFChainCore.GiftAnyJSON,
     ciphertexts: string[] = [],
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

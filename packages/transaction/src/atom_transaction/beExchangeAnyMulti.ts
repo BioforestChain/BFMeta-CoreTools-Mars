@@ -103,7 +103,6 @@ class MyBeExchangeAnyMulti extends TransactionBase<BeExchangeAnyMultiTransaction
   async generateBeExchangeAnyMulti(
     argv: BFChainCoreTools.MyTransactionArgv,
     beExchangeAnyMulti: BFChainCore.BeExchangeAnyMultiJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     ciphertext?: string,
   ) {

@@ -54,7 +54,6 @@ class MyRegisterChain extends TransactionBase<RegisterChainTransaction> {
 
   async generateRegisterChain(
     argv: BFChainCoreTools.MyTransactionArgv,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     certificateString: string,
     bfchainCore: BFChainCore,
   ) {

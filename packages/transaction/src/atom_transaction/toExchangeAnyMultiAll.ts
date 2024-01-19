@@ -48,7 +48,6 @@ class MyToExchangeAnyMultiAll extends TransactionBase<ToExchangeAnyMultiAllTrans
     argv: BFChainCoreTools.MyTransactionArgv,
     toExchangeAnyMultiAll: BFChainCore.ToExchangeAnyMultiAllJSON,
     ciphertexts: string[] = [],
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

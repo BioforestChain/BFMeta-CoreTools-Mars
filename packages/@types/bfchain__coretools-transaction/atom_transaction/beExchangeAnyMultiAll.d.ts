@@ -4,7 +4,7 @@ declare class MyBeExchangeAnyMultiAll extends TransactionBase<BeExchangeAnyMulti
     getTransactionWithoutSignature(argv: BFChainCoreTools.MyTransactionOptions, asset: {
         beExchangeAnyMultiAll: BFChainCore.BeExchangeAnyMultiAllJSON;
     }, bfchainCore: BFChainCore): Promise<BeExchangeAnyMultiAllTransaction>;
-    generateBeExchangeAnyMultiAll(argv: BFChainCoreTools.MyTransactionArgv, beExchangeAnyMultiAll: BFChainCore.BeExchangeAnyMultiAllJSON, accountPowInfo: BFChainCoreTools.AccountPowInfoModel, bfchainCore: BFChainCore, ciphertext?: string): Promise<BeExchangeAnyMultiAllTransaction>;
+    generateBeExchangeAnyMultiAll(argv: BFChainCoreTools.MyTransactionArgv, beExchangeAnyMultiAll: BFChainCore.BeExchangeAnyMultiAllJSON, bfchainCore: BFChainCore, ciphertext?: string): Promise<BeExchangeAnyMultiAllTransaction>;
 }
 export declare const myBeExchangeAnyMultiAll: MyBeExchangeAnyMultiAll;
 export {};

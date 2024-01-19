@@ -51,7 +51,6 @@ class MyIssueCertificate extends TransactionBase<IssueCertificateTransaction> {
   async generateCertificate(
     argv: BFChainCoreTools.MyTransactionArgv,
     issueCertificate: BFChainCore.IssueCertificateJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

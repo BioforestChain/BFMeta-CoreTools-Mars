@@ -51,7 +51,6 @@ class MyDestroyAsset extends TransactionBase<DestroyAssetTransaction> {
   async generateDestroyAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
     destroyAsset: BFChainCore.DestroyAssetJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

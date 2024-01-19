@@ -8,23 +8,21 @@ export declare class MyGenesisBlock {
     private netType;
     private __accountsAssets;
     private __setAccountAsset;
-    private getUsernameTransaction;
-    private getDelegateTransaction;
-    private getAcceptVoteTransaction;
-    private getTransferAssetTransaction;
-    private getLocationNameTransaction;
-    private getSetLnsRecordValueTransaction;
+    private __getTransferAssetTransaction;
+    private __getLocationNameTransaction;
+    private __getIssueEntityFactoryTransaction;
+    private __getIssueEntityTransaction;
     generateGenesisBlock(argv: BFChainCoreTools.GenerateBlockArgv, baseData: BFChainCore.GenesisAssetJSON, bfchainCore: BFChainCore): Promise<{
         genesisBlock: GenesisBlock;
         allAccount: {
             genesisAccount: BFChainCoreTools.AccountModel;
-            delegates: BFChainCoreTools.AccountModel[];
+            generators: BFChainCoreTools.AccountModel[];
         };
     }>;
     getGenesisBlock(): BFChainCore.GenesisBlockJSON;
     getAllAccount(): {
         genesisAccount: BFChainCoreTools.AccountModel;
-        delegates: BFChainCoreTools.AccountModel[];
+        generators: BFChainCoreTools.AccountModel[];
     };
     saveGenesisBlock(fileRootPath: string): void;
     saveAllAccounts(fileRootPath: string): void;

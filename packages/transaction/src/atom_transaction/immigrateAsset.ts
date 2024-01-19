@@ -71,7 +71,6 @@ class MyImmigrateAsset extends TransactionBase<ImmigrateAssetTransaction> {
   async generateImmigrateAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
     immigrateAsset: BFChainCore.ImmigrateAssetJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     let migrateCertificate: BFChainCore.CrossChain.MigrateCertificateJSON;

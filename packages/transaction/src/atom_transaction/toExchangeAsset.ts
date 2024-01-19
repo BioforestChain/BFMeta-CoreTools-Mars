@@ -48,7 +48,6 @@ class MyToExchangeAsset extends TransactionBase<ToExchangeAssetTransaction> {
     argv: BFChainCoreTools.MyTransactionArgv,
     toExchangeAsset: BFChainCore.ToExchangeAssetJSON,
     ciphertexts: string[] = [],
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

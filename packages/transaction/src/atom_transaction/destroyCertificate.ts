@@ -51,7 +51,6 @@ class MyDestroyCertificate extends TransactionBase<DestroyCertificateTransaction
   async generateDestroyCertificate(
     argv: BFChainCoreTools.MyTransactionArgv,
     destroyCertificate: BFChainCore.DestroyCertificateJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

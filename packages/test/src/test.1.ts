@@ -82,17 +82,7 @@ import type {} from "@bfchain/coretools";
 
   giftAsset.cipherPublicKeys = [];
   const txJson = (
-    await myGiftAsset.generateGiftAsset(
-      txBody1,
-      giftAsset,
-      ciphertexts,
-      {
-        round: 1,
-        equity: "0",
-        txCount: 0,
-      },
-      bfchainCore,
-    )
+    await myGiftAsset.generateGiftAsset(txBody1, giftAsset, ciphertexts, bfchainCore)
   ).toJSON();
   console.log(`signature ${signature === txJson.signature}`);
   console.log(`signSignature ${signSignature === txJson.signSignature}`);

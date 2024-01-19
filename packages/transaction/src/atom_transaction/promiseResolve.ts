@@ -51,7 +51,6 @@ class MyPromiseResolve extends TransactionBase<PromiseResolveTransaction> {
   async generatePromiseResolve(
     argv: BFChainCoreTools.MyTransactionArgv,
     resolve: BFChainCore.PromiseResolveJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

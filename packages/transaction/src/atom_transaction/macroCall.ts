@@ -51,7 +51,6 @@ class MyMacroCall extends TransactionBase<MacroCallTransaction> {
   async generateMacroCall(
     argv: BFChainCoreTools.MyTransactionArgv,
     call: BFChainCore.MacroCallJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

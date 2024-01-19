@@ -42,7 +42,6 @@ class MyMacro extends TransactionBase<MacroTransaction> {
   async generateMacro(
     argv: BFChainCoreTools.MyTransactionArgv,
     macro: BFChainCore.MacroJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

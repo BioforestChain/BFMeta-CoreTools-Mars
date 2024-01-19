@@ -97,7 +97,6 @@ class MyBeExchangeAny extends TransactionBase<BeExchangeAnyTransaction> {
     beExchangeAny: Omit<BFChainCore.BeExchangeAnyJSON, "beExchangeAssetPrealnum"> & {
       beExchangeAssetPrealnum?: string;
     },
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     ciphertext?: string,
   ) {

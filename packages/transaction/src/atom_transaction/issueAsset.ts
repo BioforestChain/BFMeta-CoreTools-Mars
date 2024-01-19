@@ -51,7 +51,6 @@ class MyIssueAsset extends TransactionBase<IssueAssetTransaction> {
   async generateAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
     issueAsset: BFChainCore.IssueAssetJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

@@ -49,7 +49,6 @@ class MySignature extends TransactionBase<SignatureTransaction> {
     signature: {
       publicKey: string;
     },
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     newSecondSecret?: string,
   ) {

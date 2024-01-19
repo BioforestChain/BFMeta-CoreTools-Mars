@@ -55,7 +55,6 @@ class MyTrustAsset extends TransactionBase<TrustAssetTransaction> {
   async generateTrustAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
     trustAsset: BFChainCore.TrustAssetJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

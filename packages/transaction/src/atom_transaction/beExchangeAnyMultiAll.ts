@@ -61,7 +61,6 @@ class MyBeExchangeAnyMultiAll extends TransactionBase<BeExchangeAnyMultiAllTrans
   async generateBeExchangeAnyMultiAll(
     argv: BFChainCoreTools.MyTransactionArgv,
     beExchangeAnyMultiAll: BFChainCore.BeExchangeAnyMultiAllJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     ciphertext?: string,
   ) {

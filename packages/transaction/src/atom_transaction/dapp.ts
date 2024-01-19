@@ -46,7 +46,6 @@ class MyDApp extends TransactionBase<DAppTransaction> {
   async generateDApp(
     argv: BFChainCoreTools.MyTransactionArgv,
     dapp: BFChainCore.DAppJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     newDAppid?: string,
   ) {

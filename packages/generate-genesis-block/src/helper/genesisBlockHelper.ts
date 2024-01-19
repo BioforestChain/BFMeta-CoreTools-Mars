@@ -8,11 +8,14 @@ import {
   TransferAssetTransaction,
   BlockBaseStatisticsHelper,
   BFChainCore,
+  Transaction,
 } from "@bfchain/core";
 import {
   myLocationName,
   myTransferAsset,
   mySetLnsRecordValue,
+  myIssueEntityFactoryV1,
+  myIssueEntityV1,
 } from "@bfchain/coretools-transaction";
 import { BFChainSecret } from "@bfchain/coretools-secret";
 import { QueneEventEmitter, Resolve } from "@bfchain/util";
@@ -20,12 +23,12 @@ import { QueneEventEmitter, Resolve } from "@bfchain/util";
 export class MyGenesisBlock {
   private allAccount: {
     genesisAccount: BFChainCoreTools.AccountModel;
-    delegates: BFChainCoreTools.AccountModel[];
+    generators: BFChainCoreTools.AccountModel[];
   } = {
     genesisAccount: {
       secret: "",
     },
-    delegates: [],
+    generators: [],
   };
 
   private _txs: { [address: string]: number } = {};
@@ -64,131 +67,7 @@ export class MyGenesisBlock {
   }
   //#endregion
 
-  private async getUsernameTransaction(
-    sender: BFChainCoreTools.AccountModel,
-    bfchainCore: BFChainCore,
-  ) {
-    const createTrs = async (fee = "AUTO") => {
-      return await myUsername.generateUsername(
-        {
-          secret: sender.secret,
-          secondSecret: sender.secondSecret,
-          timestamp: 0,
-          fee: fee === "AUTO" ? "1" : fee,
-          applyBlockHeight: 1,
-          effectiveBlockHeight: 1,
-          dappid: "",
-          lns: "",
-          sourceIP: "",
-          storage: {
-            key: "alias",
-            value: sender.username as string,
-          },
-        },
-        {
-          alias: sender.username as string,
-        },
-        {
-          round: 1,
-          equity: "0",
-          txCount: 0,
-        },
-        bfchainCore,
-      );
-    };
-
-    const trs = await createTrs(
-      bfchainCore.transactionHelper.calcTransactionFee(
-        await createTrs(),
-        bfchainCore.config.minTransactionFeePerByte,
-      ),
-    );
-
-    return {
-      index: this.getTxs(trs.senderId),
-      trs,
-    };
-  }
-
-  private async getDelegateTransaction(
-    sender: BFChainCoreTools.AccountModel,
-    bfchainCore: BFChainCore,
-  ) {
-    const createTrs = async (fee = "AUTO") => {
-      return await myDelegate.generateDelegate(
-        {
-          secret: sender.secret,
-          secondSecret: sender.secondSecret,
-          timestamp: 0,
-          fee: fee === "AUTO" ? "1" : fee,
-          applyBlockHeight: 1,
-          effectiveBlockHeight: 1,
-          dappid: "",
-          lns: "",
-          sourceIP: "",
-        },
-        {
-          round: 1,
-          equity: "0",
-          txCount: 0,
-        },
-        bfchainCore,
-      );
-    };
-
-    const trs = await createTrs(
-      bfchainCore.transactionHelper.calcTransactionFee(
-        await createTrs(),
-        bfchainCore.config.minTransactionFeePerByte,
-      ),
-    );
-
-    return {
-      index: this.getTxs(trs.senderId),
-      trs,
-    };
-  }
-
-  private async getAcceptVoteTransaction(
-    sender: BFChainCoreTools.AccountModel,
-    bfchainCore: BFChainCore,
-  ) {
-    const createTrs = async (fee = "AUTO") => {
-      return await myAcceptVote.generateAcceptVote(
-        {
-          secret: sender.secret,
-          secondSecret: sender.secondSecret,
-          timestamp: 0,
-          fee: fee === "AUTO" ? "1" : fee,
-          applyBlockHeight: 1,
-          effectiveBlockHeight: 1,
-          dappid: "",
-          lns: "",
-          sourceIP: "",
-        },
-        {
-          round: 1,
-          equity: "0",
-          txCount: 0,
-        },
-        bfchainCore,
-      );
-    };
-
-    const trs = await createTrs(
-      bfchainCore.transactionHelper.calcTransactionFee(
-        await createTrs(),
-        bfchainCore.config.minTransactionFeePerByte,
-      ),
-    );
-
-    return {
-      index: this.getTxs(trs.senderId),
-      trs,
-    };
-  }
-
-  private async getTransferAssetTransaction(
+  private async __getTransferAssetTransaction(
     sender: BFChainCoreTools.AccountModel,
     recipient: BFChainCoreTools.AccountModel,
     amount: string,
@@ -218,29 +97,26 @@ export class MyGenesisBlock {
           assetType: bfchainCore.config.assetType,
           amount,
         },
-        {
-          round: 1,
-          equity: "0",
-          txCount: 0,
-        },
         bfchainCore,
       );
     };
-
-    const trs = await createTrs(
-      bfchainCore.transactionHelper.calcTransactionFee(
-        await createTrs(),
-        bfchainCore.config.minTransactionFeePerByte,
-      ),
+    let trs = await createTrs();
+    trs = await createTrs(
+      bfchainCore.transactionHelper
+        .calcTransactionMinFee(
+          trs,
+          trs.getBytes().length,
+          bfchainCore.config.minTransactionFeePerByte,
+        )
+        .toString(),
     );
-
     return {
       index: this.getTxs(trs.senderId),
       trs,
     };
   }
 
-  private async getLocationNameTransaction(
+  private async __getLocationNameTransaction(
     sender: BFChainCoreTools.AccountModel,
     bfchainCore: BFChainCore,
   ) {
@@ -268,35 +144,31 @@ export class MyGenesisBlock {
           name: bfchainCore.config.genesisBlock.asset.genesisAsset.genesisLocationName,
           operationType: LOCATION_NAME_OPERATION_TYPE.REGISTRATION,
         },
-        {
-          round: 1,
-          equity: "0",
-          txCount: 0,
-        },
         bfchainCore,
       );
     };
-
-    const trs = await createTrs(
-      bfchainCore.transactionHelper.calcTransactionFee(
-        await createTrs(),
-        bfchainCore.config.minTransactionFeePerByte,
-      ),
+    let trs = await createTrs();
+    trs = await createTrs(
+      bfchainCore.transactionHelper
+        .calcTransactionMinFee(
+          trs,
+          trs.getBytes().length,
+          bfchainCore.config.minTransactionFeePerByte,
+        )
+        .toString(),
     );
-
     return {
       index: this.getTxs(trs.senderId),
       trs,
     };
   }
 
-  private async getSetLnsRecordValueTransaction(
+  private async __getIssueEntityFactoryTransaction(
     sender: BFChainCoreTools.AccountModel,
-    record: BFChainCore.LocationNameRecordJSON,
     bfchainCore: BFChainCore,
   ) {
     const createTrs = async (fee = "AUTO") => {
-      return await mySetLnsRecordValue.generateSetLnsRecordValue(
+      return await myIssueEntityFactoryV1.generateEntityFactory(
         {
           secret: sender.secret,
           secondSecret: sender.secondSecret,
@@ -308,32 +180,83 @@ export class MyGenesisBlock {
           lns: "",
           sourceIP: "",
           storage: {
-            key: "name",
-            value: bfchainCore.config.genesisBlock.asset.genesisAsset.genesisLocationName,
+            key: "factoryId",
+            value: "generator",
           },
         },
         {
           sourceChainName: bfchainCore.config.chainName,
           sourceChainMagic: bfchainCore.config.magic,
-          name: bfchainCore.config.genesisBlock.asset.genesisAsset.genesisLocationName,
-          operationType: RECORD_OPERATION_TYPE.ADD,
-          addRecord: record,
-        },
-        {
-          round: 1,
-          equity: "0",
-          txCount: 0,
+          factoryId: "generator",
+          entityPrealnum: "1000",
+          entityFrozenAssetPrealnum: "0",
+          purchaseAssetPrealnum: "0",
         },
         bfchainCore,
       );
     };
-    const trs = await createTrs(
-      bfchainCore.transactionHelper.calcTransactionFee(
-        await createTrs(),
-        bfchainCore.config.minTransactionFeePerByte,
-      ),
+    let trs = await createTrs();
+    trs = await createTrs(
+      bfchainCore.transactionHelper
+        .calcTransactionMinFee(
+          trs,
+          trs.getBytes().length,
+          bfchainCore.config.minTransactionFeePerByte,
+        )
+        .toString(),
     );
+    return {
+      index: this.getTxs(trs.senderId),
+      trs,
+    };
+  }
 
+  private async __getIssueEntityTransaction(
+    sender: BFChainCoreTools.AccountModel,
+    factory: BFChainCore.IssueEntityFactoryJSON,
+    entityFactoryPossessor: string,
+    index: string,
+    bfchainCore: BFChainCore,
+  ) {
+    const entityId = `${factory.factoryId}_${factory.factoryId}${index}`;
+    const createTrs = async (fee = "AUTO") => {
+      return await myIssueEntityV1.generateEntity(
+        {
+          secret: sender.secret,
+          secondSecret: sender.secondSecret,
+          timestamp: 0,
+          fee: fee === "AUTO" ? "1" : fee,
+          applyBlockHeight: 1,
+          effectiveBlockHeight: 1,
+          dappid: "",
+          lns: "",
+          sourceIP: "",
+          storage: {
+            key: "entityId",
+            value: entityId,
+          },
+        },
+        {
+          sourceChainName: bfchainCore.config.chainName,
+          sourceChainMagic: bfchainCore.config.magic,
+          entityId,
+          entityFactoryPossessor,
+          entityFactory: factory,
+          taxAssetPrealnum: "0",
+        },
+        bfchainCore,
+      );
+    };
+    let trs = await createTrs();
+    trs = await createTrs(
+      bfchainCore.transactionHelper
+        .calcTransactionMinFee(
+          trs,
+          trs.getBytes().length,
+          bfchainCore.config.minTransactionFeePerByte,
+        )
+        .toString(),
+    );
     return {
       index: this.getTxs(trs.senderId),
       trs,
@@ -349,17 +272,17 @@ export class MyGenesisBlock {
     baseData.bnid === "b" && (this.netType = "mainnet");
     const bfchainSecret = new BFChainSecret(bfchainCore.cryptoHelper);
     let genesisSecret = argv.genesisSecret;
-    let delegatesSecret = argv.delegatesSecret;
+    let generatorsSecret = argv.generatorsSecret;
     if (genesisSecret === undefined) {
       genesisSecret = await bfchainSecret.generatePassphrase(argv.lang);
     }
 
-    if (delegatesSecret === undefined) {
-      delegatesSecret = [];
+    if (generatorsSecret === undefined) {
+      generatorsSecret = [];
     }
 
     do {
-      if (!delegatesSecret.includes(genesisSecret)) {
+      if (!generatorsSecret.includes(genesisSecret)) {
         break;
       }
       genesisSecret = await bfchainSecret.generatePassphrase(argv.lang);
@@ -376,12 +299,19 @@ export class MyGenesisBlock {
     };
     this.allAccount.genesisAccount = genesisAccount;
     const txWithIndexList: { index: number; trs: BFChainCore.Transaction }[] = [];
-    txWithIndexList.push(await this.getLocationNameTransaction(genesisAccount, bfchainCore));
-    const totalDelegates = bfchainCore.config.genesisBlock.asset.genesisAsset.delegates;
-    const tempSecret = delegatesSecret.slice(0, totalDelegates);
-    if (tempSecret.length < totalDelegates) {
+    txWithIndexList.push(await this.__getLocationNameTransaction(genesisAccount, bfchainCore));
+    const entityFactory = await this.__getIssueEntityFactoryTransaction(
+      genesisAccount,
+      bfchainCore,
+    );
+    txWithIndexList.push(entityFactory);
+    const totalGenerators = baseData.whetherToAllowGeneratorContinusElections
+      ? baseData.blockPerRound
+      : baseData.blockPerRound * 2;
+    const tempSecret = generatorsSecret.slice(0, totalGenerators);
+    if (tempSecret.length < totalGenerators) {
       do {
-        if (tempSecret.length === totalDelegates) {
+        if (tempSecret.length === totalGenerators) {
           break;
         }
         const newSecret = await bfchainSecret.generatePassphrase(argv.lang);
@@ -391,12 +321,15 @@ export class MyGenesisBlock {
       } while (true);
     }
 
+    let entityIndex = 0;
+    const getEntityIndex = () => {
+      entityIndex++;
+      return "0".repeat(4 - entityIndex.toString().length) + entityIndex;
+    };
     let index = 0;
-    const newDelegates: string[] = [];
     const nextRoundGenerators: BFChainCore.NextRoundGeneratorJSON[] = [];
     for (const secret of tempSecret) {
       const address = await bfchainCore.accountBaseHelper.getAddressFromSecret(secret);
-      newDelegates.push(address);
       if (nextRoundGenerators.length < baseData.blockPerRound) {
         nextRoundGenerators[nextRoundGenerators.length] = {
           address,
@@ -404,26 +337,41 @@ export class MyGenesisBlock {
         };
       }
       const publicKey = await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(secret);
-      const delegate: BFChainCoreTools.AccountModel = {
+      const generator: BFChainCoreTools.AccountModel = {
         secret,
         address,
         publicKey,
         username: `${baseData.chainName}${index + 1}`,
       };
       const d1 = Date.now();
-      this.allAccount["delegates"].push(delegate);
-      const tempTrsWithIndexList = [
-        await this.getUsernameTransaction(delegate, bfchainCore),
-        await this.getDelegateTransaction(delegate, bfchainCore),
-        await this.getAcceptVoteTransaction(delegate, bfchainCore),
-      ];
+      this.allAccount["generators"].push(generator);
+      const tempTrsWithIndexList: {
+        index: number;
+        trs: Transaction;
+      }[] = [];
+      for (let i = 0; i < 4; i++) {
+        tempTrsWithIndexList.push(
+          await this.__getIssueEntityTransaction(
+            generator,
+            entityFactory.trs.asset.issueEntityFactory,
+            entityFactory.trs.senderId,
+            getEntityIndex(),
+            bfchainCore,
+          ),
+        );
+      }
       const totalFee = tempTrsWithIndexList.reduce(
         (acc_fee, twi) => (BigInt(acc_fee) + BigInt(twi.trs.fee)).toString(),
         "0",
       );
       if (totalFee !== "0") {
         txWithIndexList.push(
-          await this.getTransferAssetTransaction(genesisAccount, delegate, totalFee, bfchainCore),
+          await this.__getTransferAssetTransaction(
+            genesisAccount,
+            generator,
+            totalFee,
+            bfchainCore,
+          ),
         );
       }
       txWithIndexList.push(...tempTrsWithIndexList);

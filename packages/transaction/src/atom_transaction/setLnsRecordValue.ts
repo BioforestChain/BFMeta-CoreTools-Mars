@@ -51,7 +51,6 @@ class MySetLnsRecordValue extends TransactionBase<SetLnsRecordValueTransaction> 
   async generateSetLnsRecordValue(
     argv: BFChainCoreTools.MyTransactionArgv,
     lnsRecordValue: BFChainCore.SetLnsRecordValueJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

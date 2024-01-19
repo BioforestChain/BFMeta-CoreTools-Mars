@@ -51,7 +51,6 @@ class MyDAppPurchasing extends TransactionBase<DAppPurchasingTransaction> {
   async generateDapppurchasing(
     argv: BFChainCoreTools.MyTransactionArgv,
     dappPurchasing: BFChainCore.DAppPurchasingJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

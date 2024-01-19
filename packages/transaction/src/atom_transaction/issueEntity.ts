@@ -51,7 +51,6 @@ class MyIssueEntity extends TransactionBase<IssueEntityTransaction> {
   async generateEntity(
     argv: BFChainCoreTools.MyTransactionArgv,
     issueEntity: BFChainCore.IssueEntityJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

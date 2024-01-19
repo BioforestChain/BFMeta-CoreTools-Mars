@@ -89,11 +89,6 @@ export class DuplexToolkitHelper implements BFChainDuplex.Toolkit {
     const lnsTrs = await mySetLnsRecordValue.generateSetLnsRecordValue(
       txbody,
       lnsRecordValue,
-      {
-        round: 1,
-        equity: "0",
-        txCount: 0,
-      },
       this.bfchainCore,
     );
     const t = lnsTrs as BFChainCore.Transaction<BFChainCore.SetLnsRecordValueAssetJSON>;

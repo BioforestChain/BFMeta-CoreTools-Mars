@@ -47,7 +47,6 @@ class MyMultiple extends TransactionBase<MultipleTransaction> {
   async generateMultiple(
     argv: BFChainCoreTools.MyTransactionArgv,
     multiple: BFChainCore.MultipleJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

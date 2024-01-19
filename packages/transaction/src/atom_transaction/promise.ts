@@ -47,7 +47,6 @@ class MyPromise extends TransactionBase<PromiseTransaction> {
   async generatePromise(
     argv: BFChainCoreTools.MyTransactionArgv,
     promise: BFChainCore.PromiseJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

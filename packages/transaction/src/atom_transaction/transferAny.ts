@@ -51,7 +51,6 @@ class MyTransferAny extends TransactionBase<TransferAnyTransaction> {
   async generateTransferAny(
     argv: BFChainCoreTools.MyTransactionArgv,
     transferAny: BFChainCore.TransferAnyJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

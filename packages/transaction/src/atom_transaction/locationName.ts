@@ -51,7 +51,6 @@ class MyLocationName extends TransactionBase<LocationNameTransaction> {
   async generateLocationName(
     argv: BFChainCoreTools.MyTransactionArgv,
     locationName: BFChainCore.LocationNameJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

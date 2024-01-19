@@ -141,7 +141,6 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
     grabAny: Omit<BFChainCore.GrabAnyJSON, "amount"> & {
       amount?: string;
     },
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
     ciphertext?: string,
   ) {

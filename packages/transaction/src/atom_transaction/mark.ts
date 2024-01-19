@@ -46,7 +46,6 @@ class MyMark extends TransactionBase<MarkTransaction> {
   async generateMark(
     argv: BFChainCoreTools.MyTransactionArgv,
     mark: BFChainCore.MarkJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =

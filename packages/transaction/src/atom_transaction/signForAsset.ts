@@ -51,7 +51,6 @@ class MySignForAsset extends TransactionBase<SignForAssetTransaction> {
   async generateSignForAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
     signForAsset: BFChainCore.SignForAssetJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
