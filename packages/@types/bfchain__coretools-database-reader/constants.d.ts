@@ -21,8 +21,7 @@ export declare const enum TRANSACTIONKEYS {
     remark = "rmk",
     asset = "a",
     storageKey = "s_k",
-    storageValue = "s_v",
-    nonce = "n"
+    storageValue = "s_v"
 }
 export declare const enum TRANSACTIONQUERYKEY {
     "transaction.version" = "tr.v",
@@ -47,8 +46,7 @@ export declare const enum TRANSACTIONQUERYKEY {
     "transaction.remark" = "tr.rmk",
     "transaction.asset" = "tr.a",
     "transaction.storageKey" = "tr.s_k",
-    "transaction.storageValue" = "tr.s_v",
-    "transaction.nonce" = "tr.n"
+    "transaction.storageValue" = "tr.s_v"
 }
 export declare const enum TRANSACTIONINBLOCKKEYS {
     height = "h",
@@ -97,7 +95,6 @@ export interface CompressedTransaction {
     [TRANSACTIONKEYS.asset]: object;
     [TRANSACTIONKEYS.storageKey]?: string;
     [TRANSACTIONKEYS.storageValue]?: string;
-    [TRANSACTIONKEYS.nonce]: number;
 }
 export interface CompressedAssetPrealnum {
     [TRANSACTIONASSETRESTNUMKEY.remainAssetNum]: string;

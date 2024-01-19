@@ -25,7 +25,6 @@ export const enum TRANSACTIONKEYS {
   asset = "a",
   storageKey = "s_k",
   storageValue = "s_v",
-  nonce = "n",
 }
 
 export const enum TRANSACTIONQUERYKEY {
@@ -52,7 +51,6 @@ export const enum TRANSACTIONQUERYKEY {
   "transaction.asset" = "tr.a",
   "transaction.storageKey" = "tr.s_k",
   "transaction.storageValue" = "tr.s_v",
-  "transaction.nonce" = "tr.n",
 }
 export const enum TRANSACTIONINBLOCKKEYS {
   height = "h",
@@ -127,8 +125,6 @@ export interface CompressedTransaction {
   [TRANSACTIONKEYS.storageKey]?: string;
   /**storageValue */
   [TRANSACTIONKEYS.storageValue]?: string;
-  /**nonce */
-  [TRANSACTIONKEYS.nonce]: number;
 }
 
 export interface CompressedAssetPrealnum {

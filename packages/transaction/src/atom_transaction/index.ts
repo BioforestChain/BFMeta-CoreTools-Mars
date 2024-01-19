@@ -1,12 +1,6 @@
 export * from "./_txbase";
 
 export * from "./signature";
-export * from "./username";
-
-export * from "./delegate";
-export * from "./vote";
-export * from "./acceptVote";
-export * from "./rejectVote";
 
 export * from "./issueAsset";
 export * from "./transferAsset";
@@ -33,8 +27,6 @@ export * from "./issueEntityFactoryV1";
 export * from "./issueEntity";
 export * from "./issueEntityV1";
 export * from "./destroyEntity";
-export * from "./toExchangeSpecialAsset";
-export * from "./beExchangeSpecialAsset";
 
 export * from "./transferAny";
 export * from "./giftAny";

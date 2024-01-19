@@ -217,18 +217,7 @@ class MyGrabAny extends TransactionBase<GrabAnyTransaction> {
       keypair,
       secondKeypair,
       undefined,
-      undefined,
     );
-
-    const pow = this.getPowInfo(bfchainCore, argv.applyBlockHeight, accountPowInfo);
-    if (pow) {
-      trs = await bfchainCore.transaction.transactionPowCalculator(
-        trs,
-        pow,
-        keypair,
-        secondKeypair,
-      );
-    }
 
     return trs;
   }

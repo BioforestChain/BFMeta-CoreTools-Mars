@@ -10,9 +10,6 @@ import {
   BFChainCore,
 } from "@bfchain/core";
 import {
-  myUsername,
-  myDelegate,
-  myAcceptVote,
   myLocationName,
   myTransferAsset,
   mySetLnsRecordValue,
@@ -396,14 +393,14 @@ export class MyGenesisBlock {
 
     let index = 0;
     const newDelegates: string[] = [];
-    const nextRoundDelegates: BFChainCore.NextRoundDelegateJSON[] = [];
+    const nextRoundGenerators: BFChainCore.NextRoundGeneratorJSON[] = [];
     for (const secret of tempSecret) {
       const address = await bfchainCore.accountBaseHelper.getAddressFromSecret(secret);
       newDelegates.push(address);
-      if (nextRoundDelegates.length < baseData.blockPerRound) {
-        nextRoundDelegates[nextRoundDelegates.length] = {
+      if (nextRoundGenerators.length < baseData.blockPerRound) {
+        nextRoundGenerators[nextRoundGenerators.length] = {
           address,
-          equity: "0",
+          numberOfEntities: 0,
         };
       }
       const publicKey = await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(secret);
@@ -436,8 +433,7 @@ export class MyGenesisBlock {
       );
       index++;
     }
-    baseData.newDelegates = newDelegates;
-    baseData.nextRoundDelegates = nextRoundDelegates;
+    baseData.nextRoundGenerators = nextRoundGenerators;
     const transactionInBlock: BFChainCore.TransactionInBlock[] = [];
     const height = 1;
     const statistics = Resolve(BlockBaseStatisticsHelper, bfchainCore.moduleMap);
@@ -446,13 +442,6 @@ export class MyGenesisBlock {
     const statisticsInfo = statistics.forceGetStatisticsInfoByBlock(taskname, statisticsInfoStr);
     const eventEmitter = new QueneEventEmitter() as BFChainCore.ApplyTransactionEventEmitter<{}>;
     eventEmitter.taskname = taskname;
-    eventEmitter.on("verifyTransactionProfOfWork", ({ transaction, count }) => {
-      return bfchainCore.transactionHelper.checkTransactionProfOfWork(
-        transaction.signatureBuffer,
-        count,
-        "0",
-      );
-    });
     statistics.bindApplyTransactionEventEmiter(eventEmitter, statisticsInfo);
     const { transactionHelper } = bfchainCore;
     const { magic, assetType } = bfchainCore.config;
@@ -486,7 +475,6 @@ export class MyGenesisBlock {
         height: 1,
         timestamp: 0,
         generatorPublicKey: genesisAccount.publicKey,
-        generatorEquity: "0",
         previousBlockSignature: "",
       },
       {

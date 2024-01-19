@@ -70,15 +70,10 @@ export class GenerateGenesisBlock {
     if (this.__beginEpochTime !== undefined) {
       this.__baseData.beginEpochTime = this.__beginEpochTime;
     }
-    if (this.__tpowOfWorkExemptionBlocks !== undefined) {
-      this.__baseData.tpowOfWorkExemptionBlocks = this.__tpowOfWorkExemptionBlocks;
-    }
 
     const { forgeInterval, maxTPSPerBlock } = this.__baseData;
 
-    this.__baseData.maxApplyAndConfirmedBlockHeightDiff = (3600 * 24 * 30) / forgeInterval;
-
-    this.__baseData.maxVotesPerBlock = maxTPSPerBlock * forgeInterval;
+    this.__baseData.maxApplyAndConfirmedBlockHeightDiff = (3600 * 24 * 1) / forgeInterval;
   }
 
   private async genesisSecret() {
@@ -97,18 +92,18 @@ export class GenerateGenesisBlock {
       __secretLanguage: secretLanguage,
       __delegatesSecret: _delegatesSecret,
     } = this;
-    const { delegates } = baseData;
-    if (_delegatesSecret.length > delegates) {
-      return _delegatesSecret.slice(0, delegates);
+    const generatorsCount = baseData.nextRoundGenerators.length * 2;
+    if (_delegatesSecret.length > generatorsCount) {
+      return _delegatesSecret.slice(0, generatorsCount);
     }
-    if (_delegatesSecret.length < delegates) {
+    if (_delegatesSecret.length < generatorsCount) {
       const genesisSecret = await this.genesisSecret();
       do {
         const newSecret = await this.bfchainSecret.generatePassphrase(secretLanguage);
         if (newSecret !== genesisSecret) {
           _delegatesSecret[_delegatesSecret.length] = newSecret;
         }
-        if (_delegatesSecret.length === delegates) {
+        if (_delegatesSecret.length === generatorsCount) {
           break;
         }
       } while (true);
@@ -157,16 +152,6 @@ export class GenerateGenesisBlock {
     }
     if (beginEpochTime !== undefined) {
       baseData.beginEpochTime = beginEpochTime;
-    }
-    if (tpowOfWorkExemptionBlocks !== undefined) {
-      baseData.tpowOfWorkExemptionBlocks = tpowOfWorkExemptionBlocks;
-    }
-    if (maxVotesPerBlock !== undefined) {
-      baseData.maxVotesPerBlock = maxVotesPerBlock;
-    } else {
-      if (autoCalcMaxVotesPerBlock) {
-        baseData.maxVotesPerBlock = baseData.maxTPSPerBlock * baseData.forgeInterval;
-      }
     }
     this.__baseData = baseData;
     const { __secretLanguage: secretLanguage, bfchainCore } = this;

@@ -152,7 +152,6 @@ export class DatabaseReader {
       [TRANSACTIONKEYS.applyBlockHeight]: transaction.applyBlockHeight,
       [TRANSACTIONKEYS.effectiveBlockHeight]: transaction.effectiveBlockHeight,
       [TRANSACTIONKEYS.asset]: transaction.asset.toJSON(),
-      [TRANSACTIONKEYS.nonce]: transaction.nonce,
     };
     transaction.senderSecondPublicKey &&
       (compressedTr[TRANSACTIONKEYS.senderSecondPublicKey] = transaction.senderSecondPublicKey);
@@ -216,7 +215,6 @@ export class DatabaseReader {
       effectiveBlockHeight: compressedTr.ebh,
       signature: compressedTr.sign,
       asset: compressedTr.a,
-      nonce: compressedTr.n,
       rangeType: RANGE_TYPE.EMPTY,
       range: [],
       fromMagic: magic,
@@ -276,7 +274,6 @@ export class DatabaseReader {
       [TRANSACTIONKEYS.applyBlockHeight]: transaction.applyBlockHeight,
       [TRANSACTIONKEYS.effectiveBlockHeight]: transaction.effectiveBlockHeight,
       [TRANSACTIONKEYS.asset]: transaction.asset,
-      [TRANSACTIONKEYS.nonce]: transaction.nonce,
     };
     transaction.senderSecondPublicKey &&
       (compressedTr[TRANSACTIONKEYS.senderSecondPublicKey] = transaction.senderSecondPublicKey);

@@ -1,9 +1,5 @@
 import { BFChainCore } from "@bfchain/core";
 export declare abstract class TransactionBase<T extends BFChainCore.Transaction> {
-    getPowInfo(bfchainCore: BFChainCore, applyBlockHeight: number, accountPowInfo: BFChainCoreTools.AccountPowInfoModel): {
-        count: number;
-        participation: string;
-    } | undefined;
     private getKeypairFromSecret;
     getAccountBySecretAndSecondSecret(bfchainCore: BFChainCore, secret: string, secondSecret?: string): Promise<{
         address: string;

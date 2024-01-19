@@ -4,30 +4,6 @@ import { parseHexToArrayBuffer } from "@bfchain/util";
 const { ArgumentIllegalException } = CoreExceptionGenerator("CONTROLLER", "TransactionCreater");
 
 export abstract class TransactionBase<T extends BFChainCore.Transaction> {
-  getPowInfo(
-    bfchainCore: BFChainCore,
-    applyBlockHeight: number,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
-  ) {
-    const curRound = bfchainCore.blockHelper.calcRoundByHeight(applyBlockHeight);
-    let equity = "0";
-    if (curRound - 1 === accountPowInfo.round) {
-      equity = accountPowInfo.equity;
-    }
-    // return applyBlockHeight > bfchainCore.config.tpowOfWorkExemptionBlocks
-    //   ? {
-    //       accountNumberOfTransactionInBlock: accountPowInfo.txCount,
-    //       accountParticipation: equity,
-    //     }
-    //   : undefined;
-    return applyBlockHeight > bfchainCore.config.tpowOfWorkExemptionBlocks
-      ? {
-          count: accountPowInfo.txCount,
-          participation: equity,
-        }
-      : undefined;
-  }
-
   private getKeypairFromSecret(bfchainCore: BFChainCore, secret: string) {
     return bfchainCore.accountBaseHelper.createSecretKeypair(secret);
   }

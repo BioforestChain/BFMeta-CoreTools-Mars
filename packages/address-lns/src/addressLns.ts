@@ -10,25 +10,6 @@ import { RANGE_TYPE, RECORD_TYPE } from "@bfchain/core-model";
 
 @Injectable()
 export class AddressLns {
-  private __getPowInfo(
-    blockHelper: BlockHelper,
-    configHelper: BFChainCore.ConfigHelper,
-    applyBlockHeight: number,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
-  ) {
-    const curRound = blockHelper.calcRoundByHeight(applyBlockHeight);
-    let equity = "0";
-    if (curRound - 1 === accountPowInfo.round) {
-      equity = accountPowInfo.equity;
-    }
-    return applyBlockHeight > configHelper.tpowOfWorkExemptionBlocks
-      ? {
-          count: accountPowInfo.txCount,
-          participation: equity,
-        }
-      : undefined;
-  }
-
   private __getKeypairFromSecret(accountBaseHelper: AccountBaseHelper, secret: string) {
     return accountBaseHelper.createSecretKeypair(secret);
   }
@@ -69,7 +50,6 @@ export class AddressLns {
   async generateMarkTransaction(
     argv: BFChainCoreTools.AddressLns.MarkTransactionArgv,
     mark: BFChainCore.MarkJSON,
-    accountPowInfo: BFChainCoreTools.AccountPowInfoModel,
     transactionCore: TransactionCore,
     chainTimeHelper: ChainTimeHelper,
     blockHelper: BlockHelper,
@@ -118,18 +98,7 @@ export class AddressLns {
       keypair,
       secondKeypair,
       undefined,
-      undefined,
     );
-
-    const pow = this.__getPowInfo(
-      blockHelper,
-      transactionCore.config,
-      argv.applyBlockHeight,
-      accountPowInfo,
-    );
-    if (pow) {
-      trs = await transactionCore.transactionPowCalculator(trs, pow, keypair, secondKeypair);
-    }
 
     return trs;
   }
