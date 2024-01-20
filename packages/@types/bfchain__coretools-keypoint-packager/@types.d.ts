@@ -19,66 +19,34 @@ declare namespace BFChainCoreTools {
         };
         type ACCOUNT_MEMORY_STORAGE_KEYS = import("./constants").ACCOUNT_MEMORY_STORAGE_KEYS;
         type ASSET_MEMORY_STORAGE_KEYS = import("./constants").ASSET_MEMORY_STORAGE_KEYS;
-        type TICK_MEMORY_STORAGE_KEYS = import("./constants").TICK_MEMORY_STORAGE_KEYS;
         namespace Accounts {
-            interface EquityInfoModel {
-                round: number;
-                equity: bigint;
-                fixedEquity: bigint;
-            }
-            interface VoteInfoModel {
-                round: number;
-                vote: bigint;
-            }
-            interface RoundInfoModel {
-                round: number;
-                assetNumber: bigint;
-                txCount: number;
-            }
-            interface AccountInfoModel {
-                address: string;
-                publicKey?: string;
-                secondPublicKey?: string;
-                username?: string;
-                accountStatus: number;
-                isDelegate: boolean;
-                isAcceptVote: boolean;
-                producedblocks: number;
-                missedblocks: number;
-                voteInfo: VoteInfoModel;
-                equityInfo: EquityInfoModel;
-                lastRoundInfo: RoundInfoModel;
-                height: number;
-                productivity?: number;
-            }
-            interface OrdinaryAccountsInfoModel {
-                [address: string]: AccountInfoModel;
-            }
-            type DelegateAccountsInfoModel = AccountInfoModel[];
             interface AccountAssetSubModel {
                 sourceChainMagic: string;
                 assetType: string;
                 sourceChainName?: string;
                 assetNumber: bigint;
-                penultimateRoundInfo?: RoundInfoModel;
-                lastRoundInfo?: RoundInfoModel;
             }
             interface AssetsModel {
                 [sourceChainMagic: string]: {
                     [assetType: string]: AccountAssetSubModel;
                 };
             }
-            interface AccountAssetsModel {
+            interface AccountInfoModel {
                 address: string;
                 publicKey?: string;
+                secondPublicKey?: string;
+                accountStatus: number;
+                producedblocks: number;
+                numberOfGeneratorEntities: number;
+                numberOfRewardEntities: number;
                 assets: AssetsModel;
                 paidFee: bigint;
-                votingRewards: bigint;
+                holdingRewards: bigint;
                 forgingRewards: bigint;
                 height: number;
             }
-            interface AccountsAssetsModel {
-                [address: string]: AccountAssetsModel;
+            interface AccountsInfosModel {
+                [address: string]: AccountInfoModel;
             }
             interface FrozenAssetInfoModel {
                 sourceChainMagic: string;
@@ -190,25 +158,12 @@ declare namespace BFChainCoreTools {
             interface MemMagicModel {
                 [magic: string]: number;
             }
-            interface MemUsernameModel {
-                [username: string]: number;
-            }
             interface MemChainModel {
                 genesisBlock: BFChainCore.RegisterChainBlockInfoJSON;
                 height: number;
             }
             interface MemChainIndexesModel {
                 [magic: string]: MemChainModel;
-            }
-            interface MemVoteModel {
-                [dappid: string]: number;
-            }
-            interface MemVotesIndexesModel {
-                [round: number]: {
-                    [address: string]: {
-                        [delegateAddress: string]: MemVoteModel;
-                    };
-                };
             }
             interface MemEntityFactoryModel {
                 applyAddress: string;

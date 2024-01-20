@@ -22,8 +22,6 @@ export declare class AssetKeypoint {
         memTemp_memDisableCurrency: BFChainCoreTools.KeypointPackager.Assets.MemCurrencyModel;
         memTemp_memMagic: BFChainCoreTools.KeypointPackager.Assets.MemMagicModel;
         memTemp_memChain: BFChainCoreTools.KeypointPackager.Assets.MemChainIndexesModel;
-        memTemp_memVote: BFChainCoreTools.KeypointPackager.Assets.MemVotesIndexesModel;
-        memTemp_memUsername: BFChainCoreTools.KeypointPackager.Assets.MemUsernameModel;
         memTemp_memEntityFactory: BFChainCoreTools.KeypointPackager.Assets.MemEntityFactoryIndexesModel;
         memTemp_memEntity: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel;
         memInfo_deletedEntities: BFChainCoreTools.KeypointPackager.Assets.DeletedEntitiesModel;
@@ -39,8 +37,6 @@ export declare class AssetKeypoint {
         memTemp_memDisableCurrency: BFChainCoreTools.KeypointPackager.Assets.MemCurrencyModel;
         memTemp_memMagic: BFChainCoreTools.KeypointPackager.Assets.MemMagicModel;
         memTemp_memChain: BFChainCoreTools.KeypointPackager.Assets.MemChainIndexesModel;
-        memTemp_memVote: BFChainCoreTools.KeypointPackager.Assets.MemVotesIndexesModel;
-        memTemp_memUsername: BFChainCoreTools.KeypointPackager.Assets.MemUsernameModel;
         memTemp_memEntityFactory: BFChainCoreTools.KeypointPackager.Assets.MemEntityFactoryIndexesModel;
         memTemp_memEntity: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel;
         memInfo_deletedEntities: BFChainCoreTools.KeypointPackager.Assets.DeletedEntitiesModel;
@@ -59,8 +55,6 @@ export declare class AssetKeypoint {
     private __restoreInactiveMemLocationName;
     private __restoreInactiveMemMagic;
     private __restoreInactiveMemChain;
-    private __restoreInactiveMemUsername;
-    private __restoreInactiveMemVote;
     private __restoreInactiveMemEntityFactory;
     private __restoreInactiveMemEntity;
     private __restoreInactiveMemMigrateCertificate;
