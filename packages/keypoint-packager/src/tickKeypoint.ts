@@ -3,7 +3,7 @@ import * as v8 from "node:v8";
 import { Inject, Injectable, ModuleStroge, Resolve, cacheGetter } from "@bfchain/util";
 import { FileHelper } from "./fileHelper";
 import { MemoryStorage } from "./storage";
-import { TICK_MEMORY_STORAGE_KEYS, KEYPOINT_PACKAGER_INJECT_ARGS, MEMORY_FLAG } from "./constants";
+import { KEYPOINT_PACKAGER_INJECT_ARGS, MEMORY_FLAG } from "./constants";
 
 @Injectable()
 export class TickKeypoint {
@@ -36,20 +36,10 @@ export class TickKeypoint {
     );
   }
 
-  private __memoryStorage = new MemoryStorage<{
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_ROUND_DELEGATES]: BFChainCoreTools.KeypointPackager.Ticks.RoundDelegatesModel;
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_BALANCE_AND_TX_RATE]: BFChainCoreTools.KeypointPackager.Ticks.BalanceAndTxRateModel;
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_VOTE_RECORDS]: BFChainCoreTools.KeypointPackager.Ticks.VoteRecordsModel;
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_DELEGATES_VOTERS]: BFChainCoreTools.KeypointPackager.Ticks.DelegatesVotersModel;
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_VOTE_ACCOUNTS]: BFChainCoreTools.KeypointPackager.Ticks.VoteAccountsModel;
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_MAX_TX_COUNT]: number;
-    [TICK_MEMORY_STORAGE_KEYS.ROUND_MAX_BEGIN_BALANCE]: bigint;
-  }>(this.__fileHelper);
+  private __memoryStorage = new MemoryStorage<{}>(this.__fileHelper);
 
   initMemoryStorage() {
     const memoryStorage = this.__memoryStorage;
-    memoryStorage.initMemory(TICK_MEMORY_STORAGE_KEYS.ROUND_BALANCE_AND_TX_RATE, {});
-    memoryStorage.initMemory(TICK_MEMORY_STORAGE_KEYS.ROUND_DELEGATES_VOTERS, {});
 
     this.resetMemory();
 
@@ -58,23 +48,6 @@ export class TickKeypoint {
 
   resetMemory() {
     const memoryStorage = this.__memoryStorage;
-    memoryStorage.initMemory(TICK_MEMORY_STORAGE_KEYS.ROUND_VOTE_ACCOUNTS, {});
-    memoryStorage.initMemory(TICK_MEMORY_STORAGE_KEYS.ROUND_VOTE_RECORDS, {});
-    memoryStorage.initMemory(TICK_MEMORY_STORAGE_KEYS.ROUND_MAX_BEGIN_BALANCE, BigInt(0));
-    memoryStorage.initMemory(TICK_MEMORY_STORAGE_KEYS.ROUND_MAX_TX_COUNT, 0);
-    memoryStorage.initMemory(TICK_MEMORY_STORAGE_KEYS.ROUND_ROUND_DELEGATES, {});
-  }
-
-  setBalanceAndTxRate(value: { [key: number]: bigint }) {
-    this.__memoryStorage.setMemory(TICK_MEMORY_STORAGE_KEYS.ROUND_BALANCE_AND_TX_RATE, value);
-  }
-
-  setMaxBeginBalance(value: bigint) {
-    this.__memoryStorage.setMemory(TICK_MEMORY_STORAGE_KEYS.ROUND_MAX_BEGIN_BALANCE, value);
-  }
-
-  setMaxTxCount(value: number) {
-    this.__memoryStorage.setMemory(TICK_MEMORY_STORAGE_KEYS.ROUND_MAX_TX_COUNT, value);
   }
 
   @cacheGetter
@@ -82,20 +55,10 @@ export class TickKeypoint {
     return this.__memoryStorage.getMemory.bind(this.__memoryStorage);
   }
 
-  // @cacheGetter
-  // get getInactiveMemory() {
-  //     return this.__memoryStorage.getInactiveMemory.bind(this.__memoryStorage);
-  // }
-
   @cacheGetter
   get backup() {
     return this.__memoryStorage.backup.bind(this.__memoryStorage);
   }
-
-  // @cacheGetter
-  // get backupInactiveMemory() {
-  //     return this.__memoryStorage.backupInactiveMemory.bind(this.__memoryStorage);
-  // }
 
   private __getCheckpointPath(checkpointName: string) {
     return `${this.__checkpointRootPath}/${checkpointName}`;

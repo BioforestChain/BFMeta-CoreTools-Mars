@@ -32,12 +32,6 @@ export class MemoryStorage<T extends object> {
     const _store = this.__store;
     const store = Object.create(null);
     for (const key in _store) {
-      if (
-        key === ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_MAP ||
-        key === ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_NEW_DELEGATE_MAP
-      ) {
-        continue;
-      }
       store[key] = _store[key];
     }
     const buf = v8.serialize(store);
@@ -47,12 +41,6 @@ export class MemoryStorage<T extends object> {
     const _inactiveStore = this.__inactiveStore;
     const inactiveStore = Object.create(null);
     for (const key in _inactiveStore) {
-      if (
-        key === ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_MAP ||
-        key === ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_NEW_DELEGATE_MAP
-      ) {
-        continue;
-      }
       inactiveStore[key] = _inactiveStore[key];
     }
     const buf = v8.serialize(inactiveStore);

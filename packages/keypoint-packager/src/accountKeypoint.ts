@@ -39,17 +39,7 @@ export class AccountKeypoint {
   }
 
   private __memoryStorage = new MemoryStorage<{
-    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_MAP]: Map<
-      string,
-      BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel
-    >;
-    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_NEW_DELEGATE_MAP]: Map<
-      string,
-      BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel
-    >;
-    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ORDINARY_ACCOUNTS_INFO]: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
-    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_ACCOUNTS_INFO]: BFChainCoreTools.KeypointPackager.Accounts.DelegateAccountsInfoModel;
-    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_ASSETS]: BFChainCoreTools.KeypointPackager.Accounts.AccountsAssetsModel;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS]: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
     [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_FROZEN_ASSETS]: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
     [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS]: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
   }>(this.__fileHelper);
@@ -60,17 +50,8 @@ export class AccountKeypoint {
    */
   initMemoryStorage() {
     const memoryStorage = this.__memoryStorage;
-    memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_MAP, new Map());
-    memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_ACCOUNTS_INFO, []);
-    memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_NEW_DELEGATE_MAP, new Map());
-    memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ORDINARY_ACCOUNTS_INFO, {});
-    memoryStorage.initInactiveMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ORDINARY_ACCOUNTS_INFO,
-      {},
-    );
-
-    memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_ASSETS, {});
-    memoryStorage.initInactiveMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_ASSETS, {});
+    memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS, {});
+    memoryStorage.initInactiveMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS, {});
 
     memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_FROZEN_ASSETS, {
       limited: {},
@@ -104,15 +85,6 @@ export class AccountKeypoint {
   @cacheGetter
   get backupInactiveMemory() {
     return this.__memoryStorage.backupInactiveMemory.bind(this.__memoryStorage);
-  }
-
-  setDelegateAccountsInfo(
-    value: BFChainCoreTools.KeypointPackager.Accounts.DelegateAccountsInfoModel,
-  ) {
-    this.__memoryStorage.setMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_ACCOUNTS_INFO,
-      value,
-    );
   }
 
   setAccountsFrozenAssets(
@@ -169,18 +141,8 @@ export class AccountKeypoint {
     const { memInfoFilePaths, uselessMemInfoFilePaths } = this.__getCheckpointPaths(__path);
     // 2 读取所有备份信息内存.
     // 读取时加入 判断 inactive_memInfo 是否存在。存在需要恢复。
-    const __delegateMap = memoryStorage.getMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_MAP);
-    const __newDelegateMap = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_NEW_DELEGATE_MAP,
-    );
-    const __ordinaryAccountsInfo = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ORDINARY_ACCOUNTS_INFO,
-    );
-    const __delegateAccountsInfo = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_ACCOUNTS_INFO,
-    );
-    const __accountsAssets = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_ASSETS,
+    const __accountsInfos = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS,
     );
     const __accountsFrozenAssets = memoryStorage.getMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_FROZEN_ASSETS,
@@ -189,53 +151,21 @@ export class AccountKeypoint {
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS,
     );
     let numberOfAccountInfo = 0;
-    let numberOfAccountAsset = 0;
     const restoreActiveData = (filePath: string) => {
       logger.debug(`开始读取 ${filePath}`);
       const buf = fileHelper.readFileFromPath(filePath);
       const __backup: {
-        memInfo_accountsInfo?: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_ordinaryAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_delegateAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.DelegateAccountsInfoModel;
-        memInfo_accountsAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsAssetsModel;
+        memInfo_accountsInfos: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
         memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
         memInfo_deletedFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
       } = (v8 as any).deserialize(buf);
-      const {
-        memInfo_ordinaryAccountsInfo,
-        memInfo_delegateAccountsInfo,
-        memInfo_accountsAssets,
-        memInfo_accountsFrozenAssets,
-        memInfo_deletedFrozenAssets,
-      } = __backup;
+      const { memInfo_accountsInfos, memInfo_accountsFrozenAssets, memInfo_deletedFrozenAssets } =
+        __backup;
 
-      for (const delegateAccountInfo of memInfo_delegateAccountsInfo) {
-        const { address, missedblocks, producedblocks } = delegateAccountInfo;
-        if (skiper(address)) {
-          continue;
-        }
-        __delegateMap.set(address, delegateAccountInfo);
-        __delegateAccountsInfo.push(delegateAccountInfo);
-        if (missedblocks === 0 && producedblocks === 0) {
-          __newDelegateMap.set(address, delegateAccountInfo);
-        }
-        numberOfAccountInfo++;
-      }
-
-      for (const address in memInfo_ordinaryAccountsInfo) {
-        if (__delegateMap.has(address)) {
-          throw new Error(`Checkpoint error`);
-        }
+      for (const address in memInfo_accountsInfos) {
         if (!skiper(address)) {
-          __ordinaryAccountsInfo[address] = memInfo_ordinaryAccountsInfo[address];
+          __accountsInfos[address] = memInfo_accountsInfos[address];
           numberOfAccountInfo++;
-        }
-      }
-
-      for (const address in memInfo_accountsAssets) {
-        if (!skiper(address)) {
-          __accountsAssets[address] = memInfo_accountsAssets[address];
-          numberOfAccountAsset++;
         }
       }
 
@@ -264,11 +194,8 @@ export class AccountKeypoint {
       restoreActiveData(memInfoFilePath);
     }
 
-    const __inactiveOrdinaryAccountsInfo = memoryStorage.getInactiveMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ORDINARY_ACCOUNTS_INFO,
-    );
-    const __inactiveAccountsAssets = memoryStorage.getInactiveMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_ASSETS,
+    const __inactiveAccountsInfos = memoryStorage.getInactiveMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS,
     );
     const __inactiveAccountsFrozenAssets = memoryStorage.getInactiveMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_FROZEN_ASSETS,
@@ -278,29 +205,18 @@ export class AccountKeypoint {
       logger.debug(`开始读取 ${filePath}`);
       const buf = fileHelper.readFileFromPath(filePath);
       const __inactiveBackup: {
-        memInfo_ordinaryAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_accountsAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsAssetsModel;
+        memInfo_accountsInfos: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
         memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
       } = (v8 as any).deserialize(buf);
-      const { memInfo_ordinaryAccountsInfo, memInfo_accountsAssets, memInfo_accountsFrozenAssets } =
-        __inactiveBackup;
-      for (const address in memInfo_ordinaryAccountsInfo) {
-        if (__ordinaryAccountsInfo[address] || __delegateMap.has(address)) {
-          continue;
-        }
-        if (!skiper(address)) {
-          __inactiveOrdinaryAccountsInfo[address] = memInfo_ordinaryAccountsInfo[address];
-          numberOfAccountInfo++;
-        }
-      }
+      const { memInfo_accountsInfos, memInfo_accountsFrozenAssets } = __inactiveBackup;
 
-      for (const address in memInfo_accountsAssets) {
-        if (__accountsAssets[address]) {
+      for (const address in memInfo_accountsInfos) {
+        if (__accountsInfos[address]) {
           continue;
         }
         if (!skiper(address)) {
-          __inactiveAccountsAssets[address] = memInfo_accountsAssets[address];
-          numberOfAccountAsset++;
+          __inactiveAccountsInfos[address] = memInfo_accountsInfos[address];
+          numberOfAccountInfo++;
         }
       }
 
@@ -343,9 +259,7 @@ export class AccountKeypoint {
       }
     }
 
-    logger.debug(
-      `memInfo_Accounts: ${numberOfAccountInfo}, memInfo_accountsAssets: ${numberOfAccountAsset}`,
-    );
+    logger.debug(`memInfo_Accounts: ${numberOfAccountInfo}`);
     logger.debug(`读取检查点完成 lastBlockHeight ${lastBlockHeight}`);
   }
 
@@ -362,18 +276,8 @@ export class AccountKeypoint {
 
     // 2 读取所有备份信息内存.
     // 读取时加入 判断 inactive_memInfo 是否存在。存在需要恢复。
-    const __delegateMap = memoryStorage.getMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_MAP);
-    const __newDelegateMap = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_NEW_DELEGATE_MAP,
-    );
-    const __ordinaryAccountsInfo = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ORDINARY_ACCOUNTS_INFO,
-    );
-    const __delegateAccountsInfo = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELEGATE_ACCOUNTS_INFO,
-    );
-    const __accountsAssets = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_ASSETS,
+    const __accountsInfos = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS,
     );
     const __accountsFrozenAssets = memoryStorage.getMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_FROZEN_ASSETS,
@@ -382,46 +286,20 @@ export class AccountKeypoint {
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS,
     );
     let numberOfAccountInfo = 0;
-    let numberOfAccountAsset = 0;
     const resotreActiveData = (filePath: string) => {
       logger.debug(`开始读取 ${filePath}`);
       const buf = fileHelper.readFileFromPath(filePath);
       const __backup: {
-        memInfo_accountsInfo?: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_ordinaryAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_delegateAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.DelegateAccountsInfoModel;
-        memInfo_accountsAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsAssetsModel;
+        memInfo_accountsInfos: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
         memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
         memInfo_deletedFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
       } = (v8 as any).deserialize(buf);
-      const {
-        memInfo_ordinaryAccountsInfo,
-        memInfo_delegateAccountsInfo,
-        memInfo_accountsAssets,
-        memInfo_accountsFrozenAssets,
-        memInfo_deletedFrozenAssets,
-      } = __backup;
+      const { memInfo_accountsInfos, memInfo_accountsFrozenAssets, memInfo_deletedFrozenAssets } =
+        __backup;
 
-      for (const delegateAccountInfo of memInfo_delegateAccountsInfo) {
-        const { address, missedblocks, producedblocks } = delegateAccountInfo;
-        __delegateMap.set(address, delegateAccountInfo);
-        __delegateAccountsInfo.push(delegateAccountInfo);
-        if (missedblocks === 0 && producedblocks === 0) {
-          __newDelegateMap.set(address, delegateAccountInfo);
-        }
+      for (const address in memInfo_accountsInfos) {
+        __accountsInfos[address] = memInfo_accountsInfos[address];
         numberOfAccountInfo++;
-      }
-      for (const address in memInfo_ordinaryAccountsInfo) {
-        if (__delegateMap.has(address)) {
-          throw new Error(`Checkpoint error`);
-        }
-        __ordinaryAccountsInfo[address] = memInfo_ordinaryAccountsInfo[address];
-        numberOfAccountInfo++;
-      }
-
-      for (const address in memInfo_accountsAssets) {
-        __accountsAssets[address] = memInfo_accountsAssets[address];
-        numberOfAccountAsset++;
       }
 
       const limitedFrozenAsset = memInfo_accountsFrozenAssets.limited;
@@ -443,11 +321,8 @@ export class AccountKeypoint {
       resotreActiveData(memInfoFilePath);
     }
 
-    const __inactiveOrdinaryAccountsInfo = memoryStorage.getInactiveMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ORDINARY_ACCOUNTS_INFO,
-    );
-    const __inactiveAccountsAssets = memoryStorage.getInactiveMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_ASSETS,
+    const __inactiveAccountsInfos = memoryStorage.getInactiveMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS,
     );
     const __inactiveAccountsFrozenAssets = memoryStorage.getInactiveMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_FROZEN_ASSETS,
@@ -457,26 +332,17 @@ export class AccountKeypoint {
       logger.debug(`开始读取 ${filePath}`);
       const buf = fileHelper.readFileFromPath(filePath);
       const __inactiveBackup: {
-        memInfo_ordinaryAccountsInfo: BFChainCoreTools.KeypointPackager.Accounts.OrdinaryAccountsInfoModel;
-        memInfo_accountsAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsAssetsModel;
+        memInfo_accountsInfos: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
         memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
       } = (v8 as any).deserialize(buf);
-      const { memInfo_ordinaryAccountsInfo, memInfo_accountsAssets, memInfo_accountsFrozenAssets } =
-        __inactiveBackup;
-      for (const address in memInfo_ordinaryAccountsInfo) {
-        if (__ordinaryAccountsInfo[address] || __delegateMap.has(address)) {
-          continue;
-        }
-        __inactiveOrdinaryAccountsInfo[address] = memInfo_ordinaryAccountsInfo[address];
-        numberOfAccountInfo++;
-      }
+      const { memInfo_accountsInfos, memInfo_accountsFrozenAssets } = __inactiveBackup;
 
-      for (const address in memInfo_accountsAssets) {
-        if (__accountsAssets[address]) {
+      for (const address in memInfo_accountsInfos) {
+        if (__accountsInfos[address]) {
           continue;
         }
-        __inactiveAccountsAssets[address] = memInfo_accountsAssets[address];
-        numberOfAccountAsset++;
+        __inactiveAccountsInfos[address] = memInfo_accountsInfos[address];
+        numberOfAccountInfo++;
       }
 
       const limitedFrozenAsset = memInfo_accountsFrozenAssets.limited;
@@ -514,9 +380,7 @@ export class AccountKeypoint {
       }
     }
 
-    logger.debug(
-      `memInfo_Accounts: ${numberOfAccountInfo}, memInfo_accountsAssets: ${numberOfAccountAsset}, lastBlockHeight ${lastBlockHeight}`,
-    );
+    logger.debug(`memInfo_Accounts: ${numberOfAccountInfo}, lastBlockHeight ${lastBlockHeight}`);
   }
 
   /**

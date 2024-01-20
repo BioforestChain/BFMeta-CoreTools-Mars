@@ -45,8 +45,6 @@ export class AssetKeypoint {
     [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DISABLE_CURRENCY]: BFChainCoreTools.KeypointPackager.Assets.MemCurrencyModel;
     [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_MAGIC]: BFChainCoreTools.KeypointPackager.Assets.MemMagicModel;
     [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_CHAIN]: BFChainCoreTools.KeypointPackager.Assets.MemChainIndexesModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_VOTE]: BFChainCoreTools.KeypointPackager.Assets.MemVotesIndexesModel;
-    [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_USERNAME]: BFChainCoreTools.KeypointPackager.Assets.MemUsernameModel;
     [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ENTITY_FACTORY]: BFChainCoreTools.KeypointPackager.Assets.MemEntityFactoryIndexesModel;
     [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ENTITY]: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel;
     [ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_DELETED_ENTITIES]: BFChainCoreTools.KeypointPackager.Assets.DeletedEntitiesModel;
@@ -75,10 +73,6 @@ export class AssetKeypoint {
     memoryStorage.initInactiveMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_MAGIC, {});
     memoryStorage.initMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_CHAIN, {});
     memoryStorage.initInactiveMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_CHAIN, {});
-    memoryStorage.initMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_VOTE, {});
-    memoryStorage.initInactiveMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_VOTE, {});
-    memoryStorage.initMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_USERNAME, {});
-    memoryStorage.initInactiveMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_USERNAME, {});
     memoryStorage.initMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ENTITY_FACTORY, {});
     memoryStorage.initInactiveMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ENTITY_FACTORY, {});
     memoryStorage.initMemory(ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_ENTITY, {});
@@ -295,39 +289,6 @@ export class AssetKeypoint {
   }
 
   /**
-   * 恢复不活跃的 username
-   *
-   * @param inactiveMemUsernames
-   */
-  private __restoreInactiveMemUsername(
-    inactiveMemUsernames?: BFChainCoreTools.KeypointPackager.Assets.MemUsernameModel,
-  ) {
-    if (!inactiveMemUsernames) {
-      return;
-    }
-    const memUsernameMemory = this.__memoryStorage.getInactiveMemory(
-      ASSET_MEMORY_STORAGE_KEYS.MEMTEMP_MEM_USERNAME,
-    );
-    for (const magic in inactiveMemUsernames) {
-      if (memUsernameMemory[magic]) {
-        continue;
-      }
-      memUsernameMemory[magic] = inactiveMemUsernames[magic];
-    }
-  }
-
-  /**
-   * 恢复不活跃的 vote
-   *
-   * @param inactiveMemVotes
-   */
-  private __restoreInactiveMemVote(
-    inactiveMemVotes?: BFChainCoreTools.KeypointPackager.Assets.MemVotesIndexesModel,
-  ) {
-    return true;
-  }
-
-  /**
    * 恢复不活跃的 entityFactory
    *
    * @param inactiveMemEntityFactory
@@ -477,8 +438,6 @@ export class AssetKeypoint {
         memTemp_memCurrency: BFChainCoreTools.KeypointPackager.Assets.MemCurrencyModel;
         memTemp_memMagic: BFChainCoreTools.KeypointPackager.Assets.MemMagicModel;
         memTemp_memChain: BFChainCoreTools.KeypointPackager.Assets.MemChainIndexesModel;
-        memTemp_memVote: BFChainCoreTools.KeypointPackager.Assets.MemVotesIndexesModel;
-        memTemp_memUsername: BFChainCoreTools.KeypointPackager.Assets.MemUsernameModel;
         memTemp_memEntityFactory: BFChainCoreTools.KeypointPackager.Assets.MemEntityFactoryIndexesModel;
         memTemp_memEntity: BFChainCoreTools.KeypointPackager.Assets.MemEntityIndexesModel;
         memTemp_memMigrateCertificate: BFChainCoreTools.KeypointPackager.Assets.MemMigrateCertificateModel;
@@ -490,8 +449,6 @@ export class AssetKeypoint {
       this.__restoreInactiveMemLocationName(inactiveResult.memTemp_memLocationName);
       this.__restoreInactiveMemMagic(inactiveResult.memTemp_memMagic);
       this.__restoreInactiveMemChain(inactiveResult.memTemp_memChain);
-      this.__restoreInactiveMemUsername(inactiveResult.memTemp_memUsername);
-      this.__restoreInactiveMemVote(inactiveResult.memTemp_memVote);
       this.__restoreInactiveMemEntityFactory(inactiveResult.memTemp_memEntityFactory);
       this.__restoreInactiveMemEntity(inactiveResult.memTemp_memEntity);
       this.__restoreInactiveMemMigrateCertificate(inactiveResult.memTemp_memMigrateCertificate);
