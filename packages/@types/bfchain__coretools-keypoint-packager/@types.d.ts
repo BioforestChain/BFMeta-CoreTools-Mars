@@ -33,7 +33,7 @@ declare namespace BFChainCoreTools {
             }
             interface AccountInfoModel {
                 address: string;
-                publicKey?: string;
+                publicKey: string;
                 secondPublicKey?: string;
                 accountStatus: number;
                 producedblocks: number;
@@ -97,6 +97,7 @@ declare namespace BFChainCoreTools {
                 assetType: string;
                 issuedAssetPrealnum: bigint;
                 remainAssetPrealnum: bigint;
+                circulatedAssetPrealnum: bigint;
                 frozenMainAssetPrealnum: bigint;
                 height: number;
             }

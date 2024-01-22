@@ -49,7 +49,7 @@ declare namespace BFChainCoreTools {
         /**账户地址 */
         address: string;
         /**账户公钥 */
-        publicKey?: string;
+        publicKey: string;
         /**账户安全公钥 */
         secondPublicKey?: string;
         /**账户状态：0 为正常 1 为冻结状态 */
@@ -144,6 +144,7 @@ declare namespace BFChainCoreTools {
         assetType: string;
         issuedAssetPrealnum: bigint;
         remainAssetPrealnum: bigint;
+        circulatedAssetPrealnum: bigint;
         frozenMainAssetPrealnum: bigint;
         height: number;
       }
