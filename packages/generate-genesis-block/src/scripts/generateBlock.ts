@@ -31,22 +31,15 @@ async function generateGenesisBlock(
 
     await generateGenesisBlock(
       testOptions,
-      57,
       10,
+      20,
       new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
     );
 
     await generateGenesisBlock(
       testOptions,
-      10,
-      64,
-      new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
-    );
-
-    await generateGenesisBlock(
-      testOptions,
-      57,
-      64,
+      50,
+      15,
       new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
     );
 

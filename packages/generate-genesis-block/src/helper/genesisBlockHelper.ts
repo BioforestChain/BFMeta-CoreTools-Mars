@@ -165,6 +165,8 @@ export class MyGenesisBlock {
 
   private async __getIssueEntityFactoryTransaction(
     sender: BFChainCoreTools.AccountModel,
+    factoryId: string,
+    entityPrealnum: string,
     bfchainCore: BFChainCore,
   ) {
     const createTrs = async (fee = "AUTO") => {
@@ -181,14 +183,14 @@ export class MyGenesisBlock {
           sourceIP: "",
           storage: {
             key: "factoryId",
-            value: "generator",
+            value: factoryId,
           },
         },
         {
           sourceChainName: bfchainCore.config.chainName,
           sourceChainMagic: bfchainCore.config.magic,
-          factoryId: "generator",
-          entityPrealnum: "1000",
+          factoryId: factoryId,
+          entityPrealnum,
           entityFrozenAssetPrealnum: "0",
           purchaseAssetPrealnum: "0",
         },
@@ -302,9 +304,14 @@ export class MyGenesisBlock {
     txWithIndexList.push(await this.__getLocationNameTransaction(genesisAccount, bfchainCore));
     const entityFactory = await this.__getIssueEntityFactoryTransaction(
       genesisAccount,
+      "forging",
+      "1000",
       bfchainCore,
     );
     txWithIndexList.push(entityFactory);
+    txWithIndexList.push(
+      await this.__getIssueEntityFactoryTransaction(genesisAccount, "share", "10000", bfchainCore),
+    );
     const totalGenerators = baseData.whetherToAllowGeneratorContinusElections
       ? baseData.blockPerRound
       : baseData.blockPerRound * 2;
@@ -333,7 +340,7 @@ export class MyGenesisBlock {
       if (nextRoundGenerators.length < baseData.blockPerRound) {
         nextRoundGenerators[nextRoundGenerators.length] = {
           address,
-          numberOfEntities: 0,
+          numberOfGeneratorEntities: 0,
         };
       }
       const publicKey = await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(secret);

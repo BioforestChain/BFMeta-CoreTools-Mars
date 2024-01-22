@@ -1,15 +1,15 @@
 import { TransactionBase } from "./_txbase";
 import {
   RANGE_TYPE,
-  IssueEntityMultiTransactionV1,
-  IssueEntityMultiTransactionFactoryV1,
+  IssueEntityMultiTransaction,
+  IssueEntityMultiTransactionFactory,
   BFChainCore,
 } from "@bfchain/core";
 
-class MyIssueEntityMultiV1 extends TransactionBase<IssueEntityMultiTransactionV1> {
+class MyIssueEntityMultiV1 extends TransactionBase<IssueEntityMultiTransaction> {
   async getTransactionWithoutSignature(
     argv: BFChainCoreTools.MyTransactionOptions,
-    asset: BFChainCore.IssueEntityMultiAssetV1JSON,
+    asset: BFChainCore.IssueEntityMultiAssetJSON,
     bfchainCore: BFChainCore,
   ) {
     const publicKey = argv.publicKey;
@@ -41,8 +41,8 @@ class MyIssueEntityMultiV1 extends TransactionBase<IssueEntityMultiTransactionV1
       },
     });
 
-    return await bfchainCore.transaction.createTransactionWithoutSignature<IssueEntityMultiTransactionV1>(
-      IssueEntityMultiTransactionFactoryV1,
+    return await bfchainCore.transaction.createTransactionWithoutSignature<IssueEntityMultiTransaction>(
+      IssueEntityMultiTransactionFactory,
       txbody,
       asset,
     );
@@ -50,7 +50,7 @@ class MyIssueEntityMultiV1 extends TransactionBase<IssueEntityMultiTransactionV1
 
   async generateEntityMulti(
     argv: BFChainCoreTools.MyTransactionArgv,
-    issueEntityMulti: BFChainCore.IssueEntityMultiV1JSON,
+    issueEntityMulti: BFChainCore.IssueEntityMultiJSON,
     bfchainCore: BFChainCore,
   ) {
     const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
@@ -82,8 +82,8 @@ class MyIssueEntityMultiV1 extends TransactionBase<IssueEntityMultiTransactionV1
       },
     });
 
-    let trs = await bfchainCore.transaction.createTransaction<IssueEntityMultiTransactionV1>(
-      IssueEntityMultiTransactionFactoryV1,
+    let trs = await bfchainCore.transaction.createTransaction<IssueEntityMultiTransaction>(
+      IssueEntityMultiTransactionFactory,
       txbody,
       {
         issueEntityMulti,

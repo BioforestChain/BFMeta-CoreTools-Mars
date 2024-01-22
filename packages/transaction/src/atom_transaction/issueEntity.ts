@@ -97,4 +97,4 @@ class MyIssueEntity extends TransactionBase<IssueEntityTransaction> {
   }
 }
 
-export const myIssueEntity = new MyIssueEntity();
+export const myIssueEntityV1 = new MyIssueEntity();
