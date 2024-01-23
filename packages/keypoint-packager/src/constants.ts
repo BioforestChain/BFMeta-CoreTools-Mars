@@ -6,6 +6,8 @@ export const enum MEMORY_FLAG {
 }
 
 export const enum ACCOUNT_MEMORY_STORAGE_KEYS {
+  MEMINFO_GENERATOR_MAP = "memInfo_generatorMap",
+  MEMINFO_SHARE_HOLDER_MAP = "memInfo_shareHolderMap",
   MEMINFO_ACCOUNTS_INFOS = "memInfo_accountsInfos",
   MEMINFO_ACCOUNTS_FROZEN_ASSETS = "memInfo_accountsFrozenAssets",
   MEMINFO_DELETED_FROZEN_ASSETS = "memInfo_deletedFrozenAssets",

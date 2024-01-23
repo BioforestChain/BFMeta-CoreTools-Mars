@@ -38,7 +38,7 @@ declare namespace BFChainCoreTools {
                 accountStatus: number;
                 producedblocks: number;
                 numberOfGeneratorEntities: number;
-                numberOfRewardEntities: number;
+                numberOfShareEntities: number;
                 assets: AssetsModel;
                 paidFee: bigint;
                 holdingRewards: bigint;
@@ -246,41 +246,8 @@ declare namespace BFChainCoreTools {
             }
         }
         namespace Ticks {
-            interface RoundDelegatesModel {
+            interface RoundGeneratorsModel {
                 [round: number]: string[];
-            }
-            interface BalanceAndTxRateModel {
-                [round: number]: bigint;
-            }
-            interface VoteRecordModel {
-                [address: string]: bigint;
-            }
-            interface VoteRecordsModel {
-                [address: string]: VoteRecordModel;
-            }
-            interface DelegateVotersModel {
-                [delegate: string]: {
-                    equity: bigint;
-                    address: string;
-                }[];
-            }
-            interface DelegatesVotersModel {
-                [height: number]: DelegateVotersModel;
-            }
-            interface VoteDappTrsTypeModel {
-                [type: string]: boolean;
-            }
-            interface VoteDappModel {
-                [dappid: string]: VoteDappTrsTypeModel;
-            }
-            interface VoteAccountsModel {
-                [address: string]: {
-                    beginBalance: bigint;
-                    count: number;
-                    equity?: bigint;
-                    dapp: VoteDappModel;
-                    height?: number;
-                };
             }
         }
     }
