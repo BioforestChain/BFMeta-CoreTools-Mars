@@ -1,6 +1,6 @@
 import * as path from "node:path";
 import { myGenesisBlock } from "./helper";
-import { BaseHelper, testnet, mainnet } from "./helper";
+import { BaseHelper, testnetBaseDataDemo, mainnetBaseDataDemo } from "./helper";
 import { BNID_TYPE, BFChainCore } from "@bfchain/core";
 import { CoreHelper } from "@bfchain/coretools-helper-core";
 import { BFChainSecret, SECRET_LANGUAGE_TYPE } from "@bfchain/coretools-secret";
@@ -17,7 +17,7 @@ export class GenerateGenesisBlock {
   private __beginEpochTime!: number;
   private __secretLanguage = SECRET_LANGUAGE_TYPE.ENGLISH;
   private __saveToFile = false;
-  private __baseData = testnet;
+  private __baseData = testnetBaseDataDemo;
 
   private __bfchainCore!: BFChainCore;
   private __bfchainSecret!: BFChainSecret;
@@ -58,7 +58,7 @@ export class GenerateGenesisBlock {
     }
 
     if (this.__netType === "mainnet") {
-      this.__baseData = mainnet;
+      this.__baseData = mainnetBaseDataDemo;
     }
 
     if (this.__randomMagic) {

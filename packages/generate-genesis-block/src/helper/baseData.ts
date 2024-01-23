@@ -1,6 +1,6 @@
 import { BNID_TYPE } from "@bfchain/core";
 
-export const testnet: BFChainCore.GenesisAssetJSON = {
+export const testnetBaseDataDemo: BFChainCore.GenesisAssetJSON = {
   chainName: "bfmetatest",
   assetType: "BFMTEST",
   magic: "00F0Y",
@@ -44,7 +44,7 @@ export const testnet: BFChainCore.GenesisAssetJSON = {
   assetChangeHash: "",
 };
 
-export const mainnet: BFChainCore.GenesisAssetJSON = {
+export const mainnetBaseDataDemo: BFChainCore.GenesisAssetJSON = {
   chainName: "bfmeta",
   assetType: "BFM",
   magic: "UUFFM",
