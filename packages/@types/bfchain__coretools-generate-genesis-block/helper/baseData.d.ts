@@ -1,2 +1,2 @@
-export declare const testnet: BFChainCore.GenesisAssetJSON;
-export declare const mainnet: BFChainCore.GenesisAssetJSON;
+export declare const testnetBaseDataDemo: BFChainCore.GenesisAssetJSON;
+export declare const mainnetBaseDataDemo: BFChainCore.GenesisAssetJSON;

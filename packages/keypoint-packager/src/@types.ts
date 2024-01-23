@@ -59,7 +59,7 @@ declare namespace BFChainCoreTools {
         /**持有的打块 entity 数量 */
         numberOfGeneratorEntities: number;
         /**持有的奖励 entity 数量 */
-        numberOfRewardEntities: number;
+        numberOfShareEntities: number;
         /**账户权益 */
         assets: AssetsModel;
         /**累计花费的手续费 */
@@ -313,49 +313,8 @@ declare namespace BFChainCoreTools {
     }
 
     namespace Ticks {
-      interface RoundDelegatesModel {
+      interface RoundGeneratorsModel {
         [round: number]: string[];
-      }
-
-      interface BalanceAndTxRateModel {
-        [round: number]: bigint;
-      }
-
-      interface VoteRecordModel {
-        [address: string]: bigint;
-      }
-
-      interface VoteRecordsModel {
-        [address: string]: VoteRecordModel;
-      }
-
-      interface DelegateVotersModel {
-        [delegate: string]: {
-          equity: bigint;
-          address: string;
-        }[];
-      }
-
-      interface DelegatesVotersModel {
-        [height: number]: DelegateVotersModel;
-      }
-
-      interface VoteDappTrsTypeModel {
-        [type: string]: boolean;
-      }
-
-      interface VoteDappModel {
-        [dappid: string]: VoteDappTrsTypeModel;
-      }
-
-      interface VoteAccountsModel {
-        [address: string]: {
-          beginBalance: bigint;
-          count: number;
-          equity?: bigint;
-          dapp: VoteDappModel;
-          height?: number;
-        };
       }
     }
   }

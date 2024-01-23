@@ -12,11 +12,15 @@ export declare class AccountKeypoint {
     private __memoryStorage;
     initMemoryStorage(): void;
     get getMemory(): <K extends ACCOUNT_MEMORY_STORAGE_KEYS>(key: K) => {
+        memInfo_generatorMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel>;
+        memInfo_shareHolderMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel>;
         memInfo_accountsInfos: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
         memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
         memInfo_deletedFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
     }[K];
     get getInactiveMemory(): <K extends ACCOUNT_MEMORY_STORAGE_KEYS>(key: K) => {
+        memInfo_generatorMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel>;
+        memInfo_shareHolderMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel>;
         memInfo_accountsInfos: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
         memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
         memInfo_deletedFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;

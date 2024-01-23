@@ -39,6 +39,14 @@ export class AccountKeypoint {
   }
 
   private __memoryStorage = new MemoryStorage<{
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GENERATOR_MAP]: Map<
+      string,
+      BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel
+    >;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_SHARE_HOLDER_MAP]: Map<
+      string,
+      BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel
+    >;
     [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS]: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
     [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_FROZEN_ASSETS]: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
     [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS]: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
@@ -50,6 +58,8 @@ export class AccountKeypoint {
    */
   initMemoryStorage() {
     const memoryStorage = this.__memoryStorage;
+    memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GENERATOR_MAP, new Map());
+    memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_SHARE_HOLDER_MAP, new Map());
     memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS, {});
     memoryStorage.initInactiveMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS, {});
 
@@ -141,6 +151,12 @@ export class AccountKeypoint {
     const { memInfoFilePaths, uselessMemInfoFilePaths } = this.__getCheckpointPaths(__path);
     // 2 读取所有备份信息内存.
     // 读取时加入 判断 inactive_memInfo 是否存在。存在需要恢复。
+    const __generatorMap = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GENERATOR_MAP,
+    );
+    const __shareHolderMap = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_SHARE_HOLDER_MAP,
+    );
     const __accountsInfos = memoryStorage.getMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS,
     );
@@ -163,29 +179,40 @@ export class AccountKeypoint {
         __backup;
 
       for (const address in memInfo_accountsInfos) {
-        if (!skiper(address)) {
-          __accountsInfos[address] = memInfo_accountsInfos[address];
-          numberOfAccountInfo++;
+        if (skiper(address)) {
+          continue;
         }
+        const accountInfo = memInfo_accountsInfos[address];
+        if (accountInfo.numberOfGeneratorEntities > 0) {
+          __generatorMap.set(address, accountInfo);
+        }
+        if (accountInfo.numberOfShareEntities > 0) {
+          __shareHolderMap.set(address, accountInfo);
+        }
+        __accountsInfos[address] = accountInfo;
+        numberOfAccountInfo++;
       }
 
       const limitedFrozenAsset = memInfo_accountsFrozenAssets.limited;
       for (const address in limitedFrozenAsset) {
-        if (!skiper(address)) {
-          __accountsFrozenAssets.limited[address] = limitedFrozenAsset[address];
+        if (skiper(address)) {
+          continue;
         }
+        __accountsFrozenAssets.limited[address] = limitedFrozenAsset[address];
       }
       const unlimitedFrozenAsset = memInfo_accountsFrozenAssets.unlimited;
       for (const address in unlimitedFrozenAsset) {
-        if (!skiper(address)) {
-          __accountsFrozenAssets.unlimited[address] = unlimitedFrozenAsset[address];
+        if (skiper(address)) {
+          continue;
         }
+        __accountsFrozenAssets.unlimited[address] = unlimitedFrozenAsset[address];
       }
 
       for (const address in memInfo_deletedFrozenAssets) {
-        if (!skiper(address)) {
-          __deletedFrozenAssets[address] = memInfo_deletedFrozenAssets[address];
+        if (skiper(address)) {
+          continue;
         }
+        __deletedFrozenAssets[address] = memInfo_deletedFrozenAssets[address];
       }
 
       logger.debug(`读取 ${filePath} 完成`);
@@ -211,32 +238,26 @@ export class AccountKeypoint {
       const { memInfo_accountsInfos, memInfo_accountsFrozenAssets } = __inactiveBackup;
 
       for (const address in memInfo_accountsInfos) {
-        if (__accountsInfos[address]) {
+        if (__accountsInfos[address] || skiper(address)) {
           continue;
         }
-        if (!skiper(address)) {
-          __inactiveAccountsInfos[address] = memInfo_accountsInfos[address];
-          numberOfAccountInfo++;
-        }
+        __inactiveAccountsInfos[address] = memInfo_accountsInfos[address];
+        numberOfAccountInfo++;
       }
 
       const limitedFrozenAsset = memInfo_accountsFrozenAssets.limited;
       for (const address in limitedFrozenAsset) {
-        if (__accountsFrozenAssets.limited[address]) {
+        if (__accountsFrozenAssets.limited[address] || skiper(address)) {
           continue;
         }
-        if (!skiper(address)) {
-          __inactiveAccountsFrozenAssets.limited[address] = limitedFrozenAsset[address];
-        }
+        __inactiveAccountsFrozenAssets.limited[address] = limitedFrozenAsset[address];
       }
       const unlimitedFrozenAsset = memInfo_accountsFrozenAssets.unlimited;
       for (const address in unlimitedFrozenAsset) {
-        if (__accountsFrozenAssets.unlimited[address]) {
+        if (__accountsFrozenAssets.unlimited[address] || skiper(address)) {
           continue;
         }
-        if (!skiper(address)) {
-          __inactiveAccountsFrozenAssets.unlimited[address] = unlimitedFrozenAsset[address];
-        }
+        __inactiveAccountsFrozenAssets.unlimited[address] = unlimitedFrozenAsset[address];
       }
 
       logger.debug(`读取 ${filePath} 完成`);
@@ -276,6 +297,12 @@ export class AccountKeypoint {
 
     // 2 读取所有备份信息内存.
     // 读取时加入 判断 inactive_memInfo 是否存在。存在需要恢复。
+    const __generatorMap = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GENERATOR_MAP,
+    );
+    const __shareHolderMap = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_SHARE_HOLDER_MAP,
+    );
     const __accountsInfos = memoryStorage.getMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS,
     );
@@ -298,7 +325,14 @@ export class AccountKeypoint {
         __backup;
 
       for (const address in memInfo_accountsInfos) {
-        __accountsInfos[address] = memInfo_accountsInfos[address];
+        const accountInfo = memInfo_accountsInfos[address];
+        if (accountInfo.numberOfGeneratorEntities > 0) {
+          __generatorMap.set(address, accountInfo);
+        }
+        if (accountInfo.numberOfShareEntities > 0) {
+          __shareHolderMap.set(address, accountInfo);
+        }
+        __accountsInfos[address] = accountInfo;
         numberOfAccountInfo++;
       }
 
