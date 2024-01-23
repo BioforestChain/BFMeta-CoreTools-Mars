@@ -15,7 +15,7 @@ import {
   myTransferAsset,
   mySetLnsRecordValue,
   myIssueEntityFactoryV1,
-  myIssueEntityV1,
+  myIssueEntity,
 } from "@bfchain/coretools-transaction";
 import { BFChainSecret } from "@bfchain/coretools-secret";
 import { QueneEventEmitter, Resolve } from "@bfchain/util";
@@ -222,7 +222,7 @@ export class MyGenesisBlock {
   ) {
     const entityId = `${factory.factoryId}_${factory.factoryId}${index}`;
     const createTrs = async (fee = "AUTO") => {
-      return await myIssueEntityV1.generateEntity(
+      return await myIssueEntity.generateEntity(
         {
           secret: sender.secret,
           secondSecret: sender.secondSecret,

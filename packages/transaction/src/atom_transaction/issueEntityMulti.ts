@@ -6,7 +6,7 @@ import {
   BFChainCore,
 } from "@bfchain/core";
 
-class MyIssueEntityMultiV1 extends TransactionBase<IssueEntityMultiTransaction> {
+class MyIssueEntityMulti extends TransactionBase<IssueEntityMultiTransaction> {
   async getTransactionWithoutSignature(
     argv: BFChainCoreTools.MyTransactionOptions,
     asset: BFChainCore.IssueEntityMultiAssetJSON,
@@ -97,4 +97,4 @@ class MyIssueEntityMultiV1 extends TransactionBase<IssueEntityMultiTransaction> 
   }
 }
 
-export const myIssueEntityMultiV1 = new MyIssueEntityMultiV1();
+export const myIssueEntityMulti = new MyIssueEntityMulti();
