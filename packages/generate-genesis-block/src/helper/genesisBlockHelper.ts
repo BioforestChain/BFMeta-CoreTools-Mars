@@ -9,6 +9,7 @@ import {
   BlockBaseStatisticsHelper,
   BFChainCore,
   Transaction,
+  IssueEntityFactoryTransactionV1,
 } from "@bfchain/core";
 import {
   myLocationName,
@@ -396,11 +397,14 @@ export class MyGenesisBlock {
     const statisticsInfoStr = `generateGenesisBlock`;
     const statisticsInfo = statistics.forceGetStatisticsInfoByBlock(taskname, statisticsInfoStr);
     const eventEmitter = new QueneEventEmitter() as BFChainCore.ApplyTransactionEventEmitter<{}>;
+    eventEmitter.blockRewardsGetter = async (height: number) => {
+      return bfchainCore.config.basicRewards;
+    };
     eventEmitter.taskname = taskname;
     statistics.bindApplyTransactionEventEmiter(eventEmitter, statisticsInfo);
     const { transactionHelper } = bfchainCore;
     const { magic, assetType } = bfchainCore.config;
-    let totalFee = BigInt(0);
+    let totalRewards = BigInt(bfchainCore.config.basicRewards);
     this.__setAccountAsset(magic, genesisAccount.address, assetType, baseData.genesisAmount);
     for (let i = 0; i < txWithIndexList.length; i++) {
       const { trs } = txWithIndexList[i];
@@ -412,14 +416,21 @@ export class MyGenesisBlock {
       transactionInBlock[transactionInBlock.length] = trsWithIndex;
       const { type, senderId, recipientId, fee } = trs;
       this.__setAccountAsset(magic, senderId, assetType, `-${fee}`);
-      totalFee += BigInt(fee);
+      totalRewards += BigInt(fee);
       if (type === transactionHelper.TRANSFER_ASSET) {
         const amount = (trs as TransferAssetTransaction).asset.transferAsset.amount;
         this.__setAccountAsset(magic, senderId, assetType, `-${amount}`);
         this.__setAccountAsset(magic, recipientId as string, assetType, amount);
       }
+      if (type === transactionHelper.ISSUE_ENTITY_FACTORY_V1) {
+        const destoryAmount =
+          bfchainCore.transactionHelper.calcDestroyMainAssetsOfIsseuEntityFactory(
+            (trs as IssueEntityFactoryTransactionV1).asset.issueEntityFactory.entityPrealnum,
+          );
+        this.__setAccountAsset(magic, senderId, assetType, `-${destoryAmount}`);
+      }
     }
-    this.__setAccountAsset(magic, genesisAccount.address, assetType, totalFee.toString());
+    this.__setAccountAsset(magic, genesisAccount.address, assetType, totalRewards.toString());
     baseData.assetChangeHash = await bfchainCore.blockHelper.calcAssetChangeHash(
       this.__accountsAssets,
     );
