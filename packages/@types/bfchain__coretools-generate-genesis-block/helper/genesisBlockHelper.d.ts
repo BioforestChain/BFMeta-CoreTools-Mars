@@ -16,13 +16,13 @@ export declare class MyGenesisBlock {
         genesisBlock: GenesisBlock;
         allAccount: {
             genesisAccount: BFChainCoreTools.AccountModel;
-            generators: BFChainCoreTools.AccountModel[];
+            genesisGenerators: BFChainCoreTools.AccountModel[];
         };
     }>;
     getGenesisBlock(): BFChainCore.GenesisBlockJSON;
     getAllAccount(): {
         genesisAccount: BFChainCoreTools.AccountModel;
-        generators: BFChainCoreTools.AccountModel[];
+        genesisGenerators: BFChainCoreTools.AccountModel[];
     };
     saveGenesisBlock(fileRootPath: string): void;
     saveAllAccounts(fileRootPath: string): void;

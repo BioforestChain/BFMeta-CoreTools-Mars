@@ -11,18 +11,18 @@ export declare class GenerateGenesisBlock {
     private __bfchainCore;
     private __bfchainSecret;
     private __genesisSecret;
-    private __delegatesSecret;
+    private __genesisGeneratorsSecrets;
     private __coreHelper;
     constructor(options?: BFChainCoreTools.GenerateBlockConfigOptins);
     private genesisSecret;
-    private delegatesSecret;
+    private genesisGeneratorsSecrets;
     get bfchainCore(): BFChainCore;
     get bfchainSecret(): BFChainSecret;
     generateGenesisBlock(baseData?: BFChainCore.GenesisAssetJSON, blockPerRound?: number, forgeInterval?: number, beginEpochTime?: number): Promise<{
         genesisBlock: import("@bfchain/core").GenesisBlock;
         allAccount: {
             genesisAccount: BFChainCoreTools.AccountModel;
-            generators: BFChainCoreTools.AccountModel[];
+            genesisGenerators: BFChainCoreTools.AccountModel[];
         };
     }>;
 }

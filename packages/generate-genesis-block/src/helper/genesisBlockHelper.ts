@@ -24,12 +24,12 @@ import { QueneEventEmitter, Resolve } from "@bfchain/util";
 export class MyGenesisBlock {
   private allAccount: {
     genesisAccount: BFChainCoreTools.AccountModel;
-    generators: BFChainCoreTools.AccountModel[];
+    genesisGenerators: BFChainCoreTools.AccountModel[];
   } = {
     genesisAccount: {
       secret: "",
     },
-    generators: [],
+    genesisGenerators: [],
   };
 
   private _txs: { [address: string]: number } = {};
@@ -275,17 +275,17 @@ export class MyGenesisBlock {
     baseData.bnid === "b" && (this.netType = "mainnet");
     const bfchainSecret = new BFChainSecret(bfchainCore.cryptoHelper);
     let genesisSecret = argv.genesisSecret;
-    let generatorsSecret = argv.generatorsSecret;
+    let genesisGeneratorsSecrets = argv.genesisGeneratorsSecrets;
     if (genesisSecret === undefined) {
       genesisSecret = await bfchainSecret.generatePassphrase(argv.lang);
     }
 
-    if (generatorsSecret === undefined) {
-      generatorsSecret = [];
+    if (genesisGeneratorsSecrets === undefined) {
+      genesisGeneratorsSecrets = [];
     }
 
     do {
-      if (!generatorsSecret.includes(genesisSecret)) {
+      if (!genesisGeneratorsSecrets.includes(genesisSecret)) {
         break;
       }
       genesisSecret = await bfchainSecret.generatePassphrase(argv.lang);
@@ -316,7 +316,7 @@ export class MyGenesisBlock {
     const totalGenerators = baseData.whetherToAllowGeneratorContinusElections
       ? baseData.blockPerRound
       : baseData.blockPerRound * 2;
-    const tempSecret = generatorsSecret.slice(0, totalGenerators);
+    const tempSecret = genesisGeneratorsSecrets.slice(0, totalGenerators);
     if (tempSecret.length < totalGenerators) {
       do {
         if (tempSecret.length === totalGenerators) {
@@ -352,7 +352,7 @@ export class MyGenesisBlock {
         username: `${baseData.chainName}${index + 1}`,
       };
       const d1 = Date.now();
-      this.allAccount["generators"].push(generator);
+      this.allAccount["genesisGenerators"].push(generator);
       const tempTrsWithIndexList: {
         index: number;
         trs: Transaction;

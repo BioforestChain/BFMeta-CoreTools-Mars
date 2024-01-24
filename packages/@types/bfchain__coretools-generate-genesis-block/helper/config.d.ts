@@ -14,9 +14,9 @@ export declare const config: {
     assetType: string;
     magic: string;
     genesisSecret: string;
-    delegatesSecret: string[];
+    genesisGeneratorsSecrets: string[];
     subchainGenesisSecret: string;
-    subchainDelegatesSecret: string[];
+    subchainGeneratorsSecret: string[];
     othersSecret: string[];
     assetAbbreviation: string;
     subAssetAbbreviation: string;

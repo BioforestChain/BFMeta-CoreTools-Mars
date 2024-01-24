@@ -23,7 +23,7 @@ export class GenerateGenesisBlock {
   private __bfchainSecret!: BFChainSecret;
 
   private __genesisSecret!: string;
-  private __delegatesSecret!: string[];
+  private __genesisGeneratorsSecrets!: string[];
 
   private __coreHelper = new CoreHelper();
 
@@ -35,7 +35,7 @@ export class GenerateGenesisBlock {
         randomMagic,
         secretLanguage,
         genesisSecret,
-        genesisGeneratorsSecret: genesisDelegatesSecret,
+        genesisGeneratorsSecrets,
         saveToFile,
         beginEpochTime,
       } = options;
@@ -45,15 +45,15 @@ export class GenerateGenesisBlock {
       secretLanguage !== undefined && (this.__secretLanguage = secretLanguage);
       saveToFile !== undefined && (this.__saveToFile = saveToFile);
       genesisSecret !== undefined && (this.__genesisSecret = genesisSecret);
-      genesisDelegatesSecret && (this.__delegatesSecret = genesisDelegatesSecret);
+      genesisGeneratorsSecrets && (this.__genesisGeneratorsSecrets = genesisGeneratorsSecrets);
       beginEpochTime && (this.__beginEpochTime = beginEpochTime);
 
       if (this.__useLocalSecret && genesisSecret === undefined) {
         this.__genesisSecret = config.genesisSecret;
       }
 
-      if (this.__useLocalSecret && !genesisDelegatesSecret) {
-        this.__delegatesSecret = config.delegatesSecret;
+      if (this.__useLocalSecret && !genesisGeneratorsSecrets) {
+        this.__genesisGeneratorsSecrets = config.genesisGeneratorsSecrets;
       }
     }
 
@@ -80,32 +80,32 @@ export class GenerateGenesisBlock {
     return this.__genesisSecret;
   }
 
-  private async delegatesSecret() {
-    if (!this.__delegatesSecret) {
-      this.__delegatesSecret = [] as any;
+  private async genesisGeneratorsSecrets() {
+    if (!this.__genesisGeneratorsSecrets) {
+      this.__genesisGeneratorsSecrets = [] as any;
     }
     const {
       __baseData: baseData,
       __secretLanguage: secretLanguage,
-      __delegatesSecret: _delegatesSecret,
+      __genesisGeneratorsSecrets: _genesisGeneratorsSecrets,
     } = this;
-    const generatorsCount = baseData.nextRoundGenerators.length * 2;
-    if (_delegatesSecret.length > generatorsCount) {
-      return _delegatesSecret.slice(0, generatorsCount);
+    const generatorsCount = baseData.blockPerRound * 2;
+    if (_genesisGeneratorsSecrets.length > generatorsCount) {
+      return _genesisGeneratorsSecrets.slice(0, generatorsCount);
     }
-    if (_delegatesSecret.length < generatorsCount) {
+    if (_genesisGeneratorsSecrets.length < generatorsCount) {
       const genesisSecret = await this.genesisSecret();
       do {
         const newSecret = await this.bfchainSecret.generatePassphrase(secretLanguage);
         if (newSecret !== genesisSecret) {
-          _delegatesSecret[_delegatesSecret.length] = newSecret;
+          _genesisGeneratorsSecrets[_genesisGeneratorsSecrets.length] = newSecret;
         }
-        if (_delegatesSecret.length === generatorsCount) {
+        if (_genesisGeneratorsSecrets.length === generatorsCount) {
           break;
         }
       } while (true);
     }
-    return this.__delegatesSecret;
+    return this.__genesisGeneratorsSecrets;
   }
 
   get bfchainCore() {
@@ -153,11 +153,11 @@ export class GenerateGenesisBlock {
     await bfchainCore.patchInstaller.changeHeight(Number.MAX_SAFE_INTEGER);
 
     const genesisSecret = await this.genesisSecret();
-    const delegatesSecret = await this.delegatesSecret();
+    const genesisGeneratorsSecrets = await this.genesisGeneratorsSecrets();
     const { genesisBlock, allAccount } = await myGenesisBlock.generateGenesisBlock(
       {
         genesisSecret,
-        generatorsSecret: delegatesSecret,
+        genesisGeneratorsSecrets: genesisGeneratorsSecrets,
         lang: secretLanguage,
       },
       baseData,

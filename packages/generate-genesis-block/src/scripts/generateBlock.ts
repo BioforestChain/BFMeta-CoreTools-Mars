@@ -42,15 +42,6 @@ async function generateGenesisBlock(
       15,
       new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
     );
-
-    const mainOptions: BFChainCoreTools.GenerateBlockConfigOptins = {
-      bnidType: BNID_TYPE.MAINNET,
-      useLocalSecret: true,
-      randomMagic: false,
-      secretLanguage: SECRET_LANGUAGE_TYPE.ENGLISH,
-    };
-
-    await generateGenesisBlock(mainOptions, undefined, undefined, undefined);
   } catch (e) {
     console.log(e);
   }

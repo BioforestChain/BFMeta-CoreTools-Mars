@@ -15,7 +15,7 @@ export const config = {
   magic: "5F720C81E82CFC99",
   genesisSecret:
     "nose install correct solar side latin focus churn mask nominee differ mosquito claw awake glass rare pond clump draw rent fiction muscle razor bacon",
-  delegatesSecret: [
+  genesisGeneratorsSecrets: [
     "scan pass carpet coral pumpkin spell present decrease veteran text flower pioneer top speak jaguar wreck ask always hazard good know gift uncle frost",
     "upgrade jump sugar congress glare expect other firm morning donate motor pride minute frame amount chimney wood gallery twelve barely dose blame convince enhance",
     "boost scorpion peanut output undo useful trash burden custom party click offer leisure magnet obscure drop gather blind predict walk since strike thumb minimum",
@@ -133,7 +133,7 @@ export const config = {
   ],
   subchainGenesisSecret:
     "agent spread right fetch exclude follow upon opera vibrant embark proud disease dry hotel into pupil sense print thunder now scatter help crawl cool",
-  subchainDelegatesSecret: [
+  subchainGeneratorsSecret: [
     "scout sad typical marriage ritual good merit truth defense oval gloom oxygen adult siren first member trust bleak unknown firm apple bid normal reflect",
     "cruel ridge comic lesson just tuna auction midnight calm funny clinic aunt myth fever flip bag cabbage lake potato hard gas noodle purpose secret",
     "tornado wire worth concert gate drastic innocent seminar twice video relief mind drastic cart cancel glare song bring observe monkey merry chase foam group",

@@ -10,7 +10,7 @@ declare namespace BFChainCoreTools {
 
   type GenerateBlockArgv = {
     genesisSecret?: string;
-    generatorsSecret?: string[];
+    genesisGeneratorsSecrets?: string[];
     lang: BFChainCoreTools.SECRET_LANGUAGE_TYPE;
   };
 
@@ -21,7 +21,7 @@ declare namespace BFChainCoreTools {
     beginEpochTime?: number;
     secretLanguage?: BFChainCoreTools.SECRET_LANGUAGE_TYPE;
     genesisSecret?: string;
-    genesisGeneratorsSecret?: string[];
+    genesisGeneratorsSecrets?: string[];
     saveToFile?: boolean;
   };
 }
