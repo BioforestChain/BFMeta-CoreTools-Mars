@@ -37,7 +37,7 @@ declare namespace BFChainCoreTools {
                 secondPublicKey?: string;
                 accountStatus: number;
                 producedblocks: number;
-                numberOfGeneratorEntities: number;
+                numberOfForgeEntities: number;
                 numberOfShareEntities: number;
                 assets: AssetsModel;
                 paidFee: bigint;

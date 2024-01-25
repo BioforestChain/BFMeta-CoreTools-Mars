@@ -305,7 +305,7 @@ export class MyGenesisBlock {
     txWithIndexList.push(await this.__getLocationNameTransaction(genesisAccount, bfchainCore));
     const entityFactory = await this.__getIssueEntityFactoryTransaction(
       genesisAccount,
-      "forging",
+      "forge",
       "1000",
       bfchainCore,
     );
@@ -341,7 +341,7 @@ export class MyGenesisBlock {
       if (nextRoundGenerators.length < baseData.blockPerRound) {
         nextRoundGenerators[nextRoundGenerators.length] = {
           address,
-          numberOfGeneratorEntities: 0,
+          numberOfForgeEntities: 0,
         };
       }
       const publicKey = await bfchainCore.accountBaseHelper.getPublicKeyStringFromSecret(secret);

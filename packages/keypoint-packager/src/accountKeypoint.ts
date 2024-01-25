@@ -183,7 +183,7 @@ export class AccountKeypoint {
           continue;
         }
         const accountInfo = memInfo_accountsInfos[address];
-        if (accountInfo.numberOfGeneratorEntities > 0) {
+        if (accountInfo.numberOfForgeEntities > 0) {
           __generatorMap.set(address, accountInfo);
         }
         if (accountInfo.numberOfShareEntities > 0) {
@@ -326,7 +326,7 @@ export class AccountKeypoint {
 
       for (const address in memInfo_accountsInfos) {
         const accountInfo = memInfo_accountsInfos[address];
-        if (accountInfo.numberOfGeneratorEntities > 0) {
+        if (accountInfo.numberOfForgeEntities > 0) {
           __generatorMap.set(address, accountInfo);
         }
         if (accountInfo.numberOfShareEntities > 0) {

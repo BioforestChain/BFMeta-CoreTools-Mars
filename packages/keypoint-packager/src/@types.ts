@@ -57,7 +57,7 @@ declare namespace BFChainCoreTools {
         /**已锻造区块数 */
         producedblocks: number;
         /**持有的打块 entity 数量 */
-        numberOfGeneratorEntities: number;
+        numberOfForgeEntities: number;
         /**持有的奖励 entity 数量 */
         numberOfShareEntities: number;
         /**账户权益 */
