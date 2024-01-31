@@ -488,7 +488,7 @@
     "@bfchain/core-typings" "10.0.19"
     "@bfchain/core-util-exception" "10.0.19"
 
-"@bfchain/core-typings@10.0.19", "@bfchain/core-typings@~10.0.19", "@bfchain/core-typings@~10.0.5":
+"@bfchain/core-typings@10.0.19", "@bfchain/core-typings@~10.0.19":
   version "10.0.19"
   resolved "http://192.168.250.245:4873/@bfchain/core-typings/-/core-typings-10.0.19.tgz#ea52fefe1c6b132024837b62cfa58ef2b74cdde8"
   integrity sha512-oq49QCAyagH4hKWrtGGjyOKBBr9xP4k8ucELsuintlKSLqcNsre/6XdbE1Kg7UF6rGe2B0+0wVxQiySIFVBLIg==
@@ -516,7 +516,7 @@
     "@bfchain/core-typings" "10.0.19"
     "@bfchain/core-util-exception-errorcode" "10.0.19"
 
-"@bfchain/core@~10.0.19", "@bfchain/core@~10.0.5":
+"@bfchain/core@~10.0.19":
   version "10.0.19"
   resolved "http://192.168.250.245:4873/@bfchain/core/-/core-10.0.19.tgz#66c0e97f7bee7fd499cf7322b942c09a877a0b90"
   integrity sha512-rWSwtJ6ABtJnrWUd2t0GKZm5RGdZOBX4vtL5Wfc6l3HQV8zt2vGp2o/dnqLAcTUoN2kfmhpBiRXiSgqu7rSfEQ==
@@ -536,134 +536,6 @@
     "@bfchain/core-typings" "10.0.19"
     "@bfchain/core-util-base58" "10.0.19"
     "@bfchain/core-util-exception" "10.0.19"
-
-"@bfchain/coretools-address-lns@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-address-lns/-/coretools-address-lns-5.0.5.tgz#79d7c14fc2e6c0379c908217224f8bc95993005d"
-  integrity sha512-w/ndFfJkGCBAb6XgFub18Hw9xhPQVxtGrQ1ojFPSOU0qGwE/8bGELq0RiC8n0dy18fqhsmgWuD5E8MK3U0OLHg==
-  dependencies:
-    "@bfchain/core" "~10.0.5"
-    "@bfchain/coretools-typings" "5.0.5"
-
-"@bfchain/coretools-database-reader@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-database-reader/-/coretools-database-reader-5.0.5.tgz#649a8ad437b9afbacb4561e0022004ae2ffcbe63"
-  integrity sha512-rV+ksXEyKKTwNGk28ENldEpptKlEzxInwBUBuoMzTT4agOPnX+MqbgJxC02UsbmKg8i3qgyMuKVRJzOVctWzHg==
-  dependencies:
-    "@bfchain/core" "~10.0.5"
-    "@bfchain/coretools-typings" "5.0.5"
-
-"@bfchain/coretools-duplex-nodejs-helper@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-duplex-nodejs-helper/-/coretools-duplex-nodejs-helper-5.0.5.tgz#841d78e2367c3cda06a9eb53d8e6e48149dae54c"
-  integrity sha512-wFBDq1AIygbdvq+GExok1uUz+oU4CPrGX/OHac0h+dDHz5JuOZRnQNCcqEhkA8bgdi/Ep0qOV8LXCiS54gY8DA==
-  dependencies:
-    "@bfchain/core" "~10.0.5"
-    "@bfchain/coretools-transaction" "5.0.5"
-    "@bfchain/coretools-typings" "5.0.5"
-    "@bfchain/duplex" "~5.0.3"
-    "@bfchain/protobuf" "~4.1.13"
-    "@bfchain/util" "~4.12.44"
-
-"@bfchain/coretools-generate-genesis-block-license@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-generate-genesis-block-license/-/coretools-generate-genesis-block-license-5.0.5.tgz#f2184ad99cb7b9f748ed0f0fcb1bca199b412c7f"
-  integrity sha512-IZudzKPN4PfLI42O7n/AyDxzt/jVq7N+gBzTirDrGylQtYulwpwgfiSob5HPZJacQEFuF6ERqzXvsZXsgzeYUA==
-  dependencies:
-    "@bfchain/core" "~10.0.5"
-    "@bfchain/coretools-generate-genesis-block" "5.0.5"
-    "@bfchain/coretools-helper-core" "5.0.5"
-    "@bfchain/coretools-typings" "5.0.5"
-    "@bfchain/license" "~4.0.6"
-    "@bfchain/protobuf" "~4.1.13"
-    "@bfchain/util" "~4.12.44"
-
-"@bfchain/coretools-generate-genesis-block@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-generate-genesis-block/-/coretools-generate-genesis-block-5.0.5.tgz#679a1ed90e32c6dc194b54c75700c2116c5e3b51"
-  integrity sha512-wYCbnujdgMBQOZfhis2gNL6SZB8PKyh3dsB++E2Fbhpi9qtb+EhVVbx6LyvDc46d0yZn98Lni5vmboJxohmthw==
-  dependencies:
-    "@bfchain/core" "~10.0.5"
-    "@bfchain/coretools-helper-core" "5.0.5"
-    "@bfchain/coretools-secret" "5.0.5"
-    "@bfchain/coretools-transaction" "5.0.5"
-    "@bfchain/coretools-typings" "5.0.5"
-    "@bfchain/protobuf" "~4.1.13"
-    "@bfchain/util" "~4.12.44"
-
-"@bfchain/coretools-helper-core@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-helper-core/-/coretools-helper-core-5.0.5.tgz#b3604e88fa7ebb3432748919b9bafd76d4391b99"
-  integrity sha512-TaSRnGdWYMJVZjHDo50K4vFBHqnzBdvmBe42xLdThSScHu9z2Q2tMRviEXtK0nmS4grgc/I3F8+BTr8QCYr0Qw==
-  dependencies:
-    "@bfchain/coretools-typings" "5.0.5"
-
-"@bfchain/coretools-helper@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-helper/-/coretools-helper-5.0.5.tgz#940ba31c3e13382c5425bda3c07aacc57e8b785e"
-  integrity sha512-c/CkzNsjeEh9YPKHnenNBAiaW6TI2MW5XA7b0s2tQG+0vlEnI8zp8n3zZvjNxXm9nvJkT2aUlZ0dXmtasetZng==
-  dependencies:
-    "@bfchain/coretools-helper-core" "5.0.5"
-    "@bfchain/coretools-typings" "5.0.5"
-
-"@bfchain/coretools-keypoint-packager@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-keypoint-packager/-/coretools-keypoint-packager-5.0.5.tgz#d88955fae00f1240a03c6168d6b2dc9d9ca2d055"
-  integrity sha512-8MujCBFtWjyEcer1iI28odRB8LErpr5H4mzTwPvERHy7Yk8u83fwl7fHTlZIpoNIR4o88oFQLA2Mpy8t97h5Ew==
-  dependencies:
-    "@bfchain/core" "~10.0.5"
-    "@bfchain/coretools-typings" "5.0.5"
-
-"@bfchain/coretools-obtain-genesis-info@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-obtain-genesis-info/-/coretools-obtain-genesis-info-5.0.5.tgz#c0d2df712e560bfb337eb42f5e93fa824459f884"
-  integrity sha512-b77swXUMSmPjuE4hopC/RWn1d+hV/RV+H0N8x+VBYqtzV6JSlDU7ajdTAPUbbCTmOh5/2hIWEUXgt3A0VSnoxA==
-  dependencies:
-    "@bfchain/coretools-helper-core" "5.0.5"
-    "@bfchain/coretools-typings" "5.0.5"
-    "@bfchain/license" "~4.0.6"
-
-"@bfchain/coretools-secret@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-secret/-/coretools-secret-5.0.5.tgz#609b538dada8c2eaf0580f3c0c76673e9ade34a0"
-  integrity sha512-5pQn1bkBtoJ0Xe9XxFz0vWISHBHG0EMrJdYuUDk9kDt6zV0j3DejrCpJGBVSKk1zhyHU5ft4Zw8Vz8xdO3axZg==
-  dependencies:
-    "@bfchain/core-typings" "~10.0.5"
-    "@bfchain/coretools-typings" "5.0.5"
-    bn.js "=4.11.8"
-    unorm "^1.4.1"
-
-"@bfchain/coretools-transaction@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-transaction/-/coretools-transaction-5.0.5.tgz#ba9c36ec0cfd1c5b90609a7bc6c6a7182e76edfa"
-  integrity sha512-43Iql11ofSqDH23q8MThe8KjTEDjCnLMPCQq+HMoJKvGa7w6dPhw0ijc1bfwLf3cNk7Z8Fy6ZRUZXACSRZxZ6w==
-  dependencies:
-    "@bfchain/core" "~10.0.5"
-    "@bfchain/coretools-typings" "5.0.5"
-    "@bfchain/protobuf" "~4.1.13"
-    "@bfchain/util" "~4.12.44"
-
-"@bfchain/coretools-typings@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools-typings/-/coretools-typings-5.0.5.tgz#451e38f00508b334d31939628209618876e89233"
-  integrity sha512-J7SodF0FJgvme3b25TsA5v/LGhhWGUGFJ3NoJU6q0Q+dsBECEw//xhy/P/RSkYKR2hpe7ViGAIGV3pXWnkyyyw==
-
-"@bfchain/coretools@5.0.5":
-  version "5.0.5"
-  resolved "http://192.168.250.245:4873/@bfchain/coretools/-/coretools-5.0.5.tgz#044be75ec45fd640e30b272e412a13c49aca25f6"
-  integrity sha512-hxgoz5ITXOdb7DxE9QoMpugue0Lm4QR1absFm4bVnZmvNqF1OlbgXVibLeHnRZ1PaXixwnG6zhQuLKLVFQo3eg==
-  dependencies:
-    "@bfchain/coretools-address-lns" "5.0.5"
-    "@bfchain/coretools-database-reader" "5.0.5"
-    "@bfchain/coretools-duplex-nodejs-helper" "5.0.5"
-    "@bfchain/coretools-generate-genesis-block" "5.0.5"
-    "@bfchain/coretools-generate-genesis-block-license" "5.0.5"
-    "@bfchain/coretools-helper" "5.0.5"
-    "@bfchain/coretools-keypoint-packager" "5.0.5"
-    "@bfchain/coretools-obtain-genesis-info" "5.0.5"
-    "@bfchain/coretools-secret" "5.0.5"
-    "@bfchain/coretools-transaction" "5.0.5"
-    "@bfchain/coretools-typings" "5.0.5"
 
 "@bfchain/devkit-ts-creator@^1.3.4":
   version "1.3.4"
