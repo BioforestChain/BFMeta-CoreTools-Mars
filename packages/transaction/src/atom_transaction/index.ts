@@ -3,6 +3,7 @@ export * from "./_txbase";
 export * from "./signature";
 
 export * from "./issueAsset";
+export * from "./increaseAsset";
 export * from "./transferAsset";
 export * from "./destroyAsset";
 export * from "./toExchangeAsset";
