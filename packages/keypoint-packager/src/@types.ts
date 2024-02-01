@@ -227,6 +227,7 @@ declare namespace BFChainCoreTools {
       /**entity factory */
       interface MemEntityFactoryModel {
         applyAddress: string;
+        genesisAddress: string;
         possessorAddress: string;
         sourceChainName: string;
         sourceChainMagic: string;
