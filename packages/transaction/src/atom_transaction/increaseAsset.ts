@@ -57,7 +57,7 @@ class MyIncreaseAsset extends TransactionBase<IncreaseAssetTransaction> {
       await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
     const txbody = this.getTransactionBody({
       version: argv.version || bfchainCore.config.version,
-      type: bfchainCore.transactionHelper.ISSUE_ASSET,
+      type: bfchainCore.transactionHelper.INCREASE_ASSET,
       senderId: address,
       senderPublicKey: publicKey,
       senderSecondPublicKey: secondPublicKey,
