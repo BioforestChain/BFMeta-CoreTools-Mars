@@ -48,7 +48,7 @@ class MyIncreaseAsset extends TransactionBase<IncreaseAssetTransaction> {
     );
   }
 
-  async generateAsset(
+  async generateIncreaseAsset(
     argv: BFChainCoreTools.MyTransactionArgv,
     increaseAsset: BFChainCore.IncreaseAssetJSON,
     bfchainCore: BFChainCore,
