@@ -86,10 +86,12 @@ declare namespace BFChainCoreTools {
       }
 
       interface FrozenAssetBaseModel extends FrozenAssetInfoModel {
+        /**冻结 ID */
+        frozenId: string;
+        /**冻结原因 */
+        frozenReason: BFChainCore.FROZEN_REASON;
         /**冻结的权益所属账户地址 */
         address: string;
-        /**冻结权益的事件签名 */
-        transactionSignature: string;
         /**开始冻结的区块高度 */
         minEffectiveHeight: number;
         /**解除冻结的区块高度 */
@@ -103,12 +105,8 @@ declare namespace BFChainCoreTools {
         addedHeight: number;
       }
 
-      interface AssetTypeFrozenAssetModel {
-        [assetType: string]: FrozenAssetModel;
-      }
-
       interface TransactionFrozenAssetModel {
-        [transactionSignature: string]: AssetTypeFrozenAssetModel;
+        [frozenId: string]: FrozenAssetModel;
       }
 
       interface AccountFrozenAssetsModel {

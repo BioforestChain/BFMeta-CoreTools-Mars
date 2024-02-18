@@ -13,6 +13,8 @@ export * from "./signForAsset";
 export * from "./registerChain";
 export * from "./emigrateAsset";
 export * from "./immigrateAsset";
+export * from "./stakeAsset";
+export * from "./unstakeAsset";
 export * from "./dapp";
 export * from "./dappPurchasing";
 export * from "./mark";

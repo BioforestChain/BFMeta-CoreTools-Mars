@@ -54,8 +54,9 @@ declare namespace BFChainCoreTools {
                 amount: bigint;
             }
             interface FrozenAssetBaseModel extends FrozenAssetInfoModel {
+                frozenId: string;
+                frozenReason: BFChainCore.FROZEN_REASON;
                 address: string;
-                transactionSignature: string;
                 minEffectiveHeight: number;
                 maxEffectiveHeight: number;
                 remainUnfrozenTimes?: number;
@@ -64,11 +65,8 @@ declare namespace BFChainCoreTools {
                 height: number;
                 addedHeight: number;
             }
-            interface AssetTypeFrozenAssetModel {
-                [assetType: string]: FrozenAssetModel;
-            }
             interface TransactionFrozenAssetModel {
-                [transactionSignature: string]: AssetTypeFrozenAssetModel;
+                [frozenId: string]: FrozenAssetModel;
             }
             interface AccountFrozenAssetsModel {
                 [address: string]: TransactionFrozenAssetModel;

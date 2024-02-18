@@ -1,0 +1,100 @@
+import { TransactionBase } from "./_txbase";
+import {
+  RANGE_TYPE,
+  UnstakeAssetTransaction,
+  UnstakeAssetTransactionFactory,
+  BFChainCore,
+} from "@bfchain/core";
+
+class MyUnstakeAsset extends TransactionBase<UnstakeAssetTransaction> {
+  async getTransactionWithoutSignature(
+    argv: BFChainCoreTools.MyTransactionOptions,
+    asset: BFChainCore.UnstakeAssetAssetJSON,
+    bfchainCore: BFChainCore,
+  ) {
+    const publicKey = argv.publicKey;
+    const address = await bfchainCore.accountBaseHelper.getAddressFromPublicKeyString(publicKey);
+    const txbody = this.getTransactionBody({
+      version: argv.version || bfchainCore.config.version,
+      type: bfchainCore.transactionHelper.UNSTAKE_ASSET,
+      senderId: address,
+      senderPublicKey: publicKey,
+      senderSecondPublicKey: argv.secondPublicKey,
+      recipientId: argv.recipientId,
+      rangeType: argv.rangeType || RANGE_TYPE.EMPTY,
+      range: argv.range || [],
+      timestamp: argv.timestamp,
+      fee: argv.fee,
+      remark: argv.remark,
+      dappid: argv.dappid || "",
+      lns: argv.lns || "",
+      sourceIP: argv.sourceIP || "",
+      fromMagic: argv.fromMagic || bfchainCore.config.magic,
+      toMagic: argv.toMagic || bfchainCore.config.magic,
+      applyBlockHeight: argv.applyBlockHeight,
+      effectiveBlockHeight:
+        argv.effectiveBlockHeight ||
+        argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+      storage: {
+        key: "stakeId",
+        value: asset.unstakeAsset.stakeId,
+      },
+    });
+
+    return await bfchainCore.transaction.createTransactionWithoutSignature<UnstakeAssetTransaction>(
+      UnstakeAssetTransactionFactory,
+      txbody,
+      asset,
+    );
+  }
+
+  async generateUnstakeAsset(
+    argv: BFChainCoreTools.MyTransactionArgv,
+    unstakeAsset: BFChainCore.UnstakeAssetJSON,
+    bfchainCore: BFChainCore,
+  ) {
+    const { address, publicKey, secondPublicKey, keypair, secondKeypair } =
+      await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
+    const txbody = this.getTransactionBody({
+      version: argv.version || bfchainCore.config.version,
+      type: bfchainCore.transactionHelper.STAKE_ASSET,
+      senderId: address,
+      senderPublicKey: publicKey,
+      senderSecondPublicKey: secondPublicKey,
+      recipientId: argv.recipientId,
+      rangeType: argv.rangeType || RANGE_TYPE.EMPTY,
+      range: argv.range || [],
+      timestamp: argv.timestamp,
+      fee: argv.fee,
+      remark: argv.remark,
+      dappid: argv.dappid || "",
+      lns: argv.lns || "",
+      sourceIP: argv.sourceIP || "",
+      fromMagic: argv.fromMagic || bfchainCore.config.magic,
+      toMagic: argv.toMagic || bfchainCore.config.magic,
+      applyBlockHeight: argv.applyBlockHeight,
+      effectiveBlockHeight:
+        argv.effectiveBlockHeight ||
+        argv.applyBlockHeight + bfchainCore.config.maxApplyAndConfirmedBlockHeightDiff,
+      storage: {
+        key: "stakeId",
+        value: unstakeAsset.stakeId,
+      },
+    });
+
+    let trs = await bfchainCore.transaction.createTransaction<UnstakeAssetTransaction>(
+      UnstakeAssetTransactionFactory,
+      txbody,
+      {
+        unstakeAsset,
+      },
+      keypair,
+      secondKeypair,
+      undefined,
+    );
+
+    return trs;
+  }
+}
+
+export const myUnstakeAsset = new MyUnstakeAsset();
