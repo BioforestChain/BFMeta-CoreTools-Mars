@@ -50,6 +50,7 @@ declare namespace BFChainCoreTools {
             }
             interface FrozenAssetInfoModel {
                 sourceChainMagic: string;
+                sourceChainName: string;
                 assetType: string;
                 amount: bigint;
             }

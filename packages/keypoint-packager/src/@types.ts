@@ -79,6 +79,8 @@ declare namespace BFChainCoreTools {
       interface FrozenAssetInfoModel {
         /**冻结的权益所属网络标识符 */
         sourceChainMagic: string;
+        /**冻结的权益所属链名 */
+        sourceChainName: string;
         /**冻结的权益类型 */
         assetType: string;
         /**冻结的权益数量 */
