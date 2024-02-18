@@ -8,6 +8,7 @@ import {
 } from "./constants";
 import { FileHelper } from "./fileHelper";
 import { MemoryStorage } from "./storage";
+import { FROZEN_REASON } from "@bfchain/core";
 
 @Injectable()
 export class AccountKeypoint {
@@ -50,6 +51,31 @@ export class AccountKeypoint {
     [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS]: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
     [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_FROZEN_ASSETS]: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
     [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS]: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GIFT_FROZEN_ASSETS_MAP]: Map<
+      /**frozenId:assetType */
+      string,
+      BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel
+    >;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_TRUST_FROZEN_ASSETS_MAP]: Map<
+      /**frozenId:assetType */
+      string,
+      BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel
+    >;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_STAKE_FROZEN_ASSETS_MAP]: Map<
+      /**frozenId:assetType */
+      string,
+      BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel
+    >;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ENTITY_FROZEN_ASSETS_MAP]: Map<
+      /**frozenId:assetType */
+      string,
+      BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel
+    >;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_EXCHANGE_FROZEN_ASSETS_MAP]: Map<
+      /**frozenId:assetType */
+      string,
+      BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel
+    >;
   }>(this.__fileHelper);
 
   /**
@@ -73,6 +99,23 @@ export class AccountKeypoint {
     });
 
     memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS, {});
+    memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GIFT_FROZEN_ASSETS_MAP, new Map());
+    memoryStorage.initMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_TRUST_FROZEN_ASSETS_MAP,
+      new Map(),
+    );
+    memoryStorage.initMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_STAKE_FROZEN_ASSETS_MAP,
+      new Map(),
+    );
+    memoryStorage.initMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ENTITY_FROZEN_ASSETS_MAP,
+      new Map(),
+    );
+    memoryStorage.initMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_EXCHANGE_FROZEN_ASSETS_MAP,
+      new Map(),
+    );
 
     this.__logger.debug(`Init account memory storage`);
   }
@@ -122,22 +165,69 @@ export class AccountKeypoint {
   private __getCheckpointPaths(checkpointPath: string) {
     const allFiles = fs.readdirSync(checkpointPath);
     const memInfoFilePaths: string[] = [];
-    const uselessMemInfoFilePaths: string[] = [];
     for (const file of allFiles) {
-      const includeUseless = file.includes(MEMORY_FLAG.USELESS);
       const includeMemInfo = file.includes(MEMORY_FLAG.MEMINFO);
-      if (includeUseless && includeMemInfo) {
-        uselessMemInfoFilePaths[uselessMemInfoFilePaths.length] = `${checkpointPath}/${file}`;
-      } else if (!includeUseless && includeMemInfo) {
+      if (includeMemInfo) {
         memInfoFilePaths[memInfoFilePaths.length] = `${checkpointPath}/${file}`;
       }
     }
     return {
       memInfoFilePaths,
-      uselessMemInfoFilePaths,
     };
   }
 
+  getFrozenAssetMapKey(frozenAsset: BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel) {
+    return `${frozenAsset.frozenId}:${frozenAsset.assetType}`;
+  }
+
+  private __restoreFrozenAssetsMap(
+    frozenAssets: BFChainCoreTools.KeypointPackager.Accounts.TransactionFrozenAssetModel,
+  ) {
+    const memoryStorage = this.__memoryStorage;
+    const giftFrozenAssetsMap = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GIFT_FROZEN_ASSETS_MAP,
+    );
+    const trustFrozenAssetsMap = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_TRUST_FROZEN_ASSETS_MAP,
+    );
+    const stakeFrozenAssetsMap = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_STAKE_FROZEN_ASSETS_MAP,
+    );
+    const entityFrozenAssetsMap = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ENTITY_FROZEN_ASSETS_MAP,
+    );
+    const exchangeFrozenAssetsMap = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_EXCHANGE_FROZEN_ASSETS_MAP,
+    );
+    for (const frozenId in frozenAssets) {
+      const typeFrozenAsset = frozenAssets[frozenId];
+      for (const assetType in typeFrozenAsset) {
+        const frozenAsset = typeFrozenAsset[assetType];
+        switch (frozenAsset.frozenReason) {
+          case FROZEN_REASON.GIFT: {
+            giftFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+            break;
+          }
+          case FROZEN_REASON.TRUST: {
+            trustFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+            break;
+          }
+          case FROZEN_REASON.STAKE: {
+            stakeFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+            break;
+          }
+          case FROZEN_REASON.ENTITY: {
+            entityFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+            break;
+          }
+          case FROZEN_REASON.EXCHANGE: {
+            exchangeFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+            break;
+          }
+        }
+      }
+    }
+  }
   private __restoreCheckPointWithSkiper(
     options: BFChainCoreTools.KeypointPackager.RestoreCheckPointOptions,
     skiper: (address: string) => boolean,
@@ -148,7 +238,7 @@ export class AccountKeypoint {
     const { dirName, inactiveDirName, lastBlockHeight } = options;
     const __path = this.__getCheckpointPath(dirName);
     // 1 读取所有的meminfo的文件名
-    const { memInfoFilePaths, uselessMemInfoFilePaths } = this.__getCheckpointPaths(__path);
+    const { memInfoFilePaths } = this.__getCheckpointPaths(__path);
     // 2 读取所有备份信息内存.
     // 读取时加入 判断 inactive_memInfo 是否存在。存在需要恢复。
     const __generatorMap = memoryStorage.getMemory(
@@ -166,6 +256,7 @@ export class AccountKeypoint {
     const __deletedFrozenAssets = memoryStorage.getMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS,
     );
+
     let numberOfAccountInfo = 0;
     const restoreActiveData = (filePath: string) => {
       logger.debug(`开始读取 ${filePath}`);
@@ -198,14 +289,18 @@ export class AccountKeypoint {
         if (skiper(address)) {
           continue;
         }
-        __accountsFrozenAssets.limited[address] = limitedFrozenAsset[address];
+        const frozenAssets = limitedFrozenAsset[address];
+        this.__restoreFrozenAssetsMap(frozenAssets);
+        __accountsFrozenAssets.limited[address] = frozenAssets;
       }
       const unlimitedFrozenAsset = memInfo_accountsFrozenAssets.unlimited;
       for (const address in unlimitedFrozenAsset) {
         if (skiper(address)) {
           continue;
         }
-        __accountsFrozenAssets.unlimited[address] = unlimitedFrozenAsset[address];
+        const frozenAssets = unlimitedFrozenAsset[address];
+        this.__restoreFrozenAssetsMap(frozenAssets);
+        __accountsFrozenAssets.unlimited[address] = frozenAssets;
       }
 
       for (const address in memInfo_deletedFrozenAssets) {
@@ -250,6 +345,8 @@ export class AccountKeypoint {
         if (__accountsFrozenAssets.limited[address] || skiper(address)) {
           continue;
         }
+        const frozenAssets = limitedFrozenAsset[address];
+        this.__restoreFrozenAssetsMap(frozenAssets);
         __inactiveAccountsFrozenAssets.limited[address] = limitedFrozenAsset[address];
       }
       const unlimitedFrozenAsset = memInfo_accountsFrozenAssets.unlimited;
@@ -257,15 +354,13 @@ export class AccountKeypoint {
         if (__accountsFrozenAssets.unlimited[address] || skiper(address)) {
           continue;
         }
-        __inactiveAccountsFrozenAssets.unlimited[address] = unlimitedFrozenAsset[address];
+        const frozenAssets = unlimitedFrozenAsset[address];
+        this.__restoreFrozenAssetsMap(frozenAssets);
+        __inactiveAccountsFrozenAssets.unlimited[address] = frozenAssets;
       }
 
       logger.debug(`读取 ${filePath} 完成`);
     };
-    // 如果存在旧版的不活跃数据则恢复
-    for (const uselessMemInfoFilePath of uselessMemInfoFilePaths) {
-      restoreInactiveData(uselessMemInfoFilePath);
-    }
     // 如果存在新版的不活跃数据则恢复
     if (inactiveDirName) {
       const __inactivePath = this.__getCheckpointPath(inactiveDirName);
@@ -293,7 +388,7 @@ export class AccountKeypoint {
     const { dirName, inactiveDirName, lastBlockHeight } = options;
     const __path = this.__getCheckpointPath(dirName);
     // 1 读取所有的meminfo的文件名
-    const { memInfoFilePaths, uselessMemInfoFilePaths } = this.__getCheckpointPaths(__path);
+    const { memInfoFilePaths } = this.__getCheckpointPaths(__path);
 
     // 2 读取所有备份信息内存.
     // 读取时加入 判断 inactive_memInfo 是否存在。存在需要恢复。
@@ -338,11 +433,15 @@ export class AccountKeypoint {
 
       const limitedFrozenAsset = memInfo_accountsFrozenAssets.limited;
       for (const address in limitedFrozenAsset) {
-        __accountsFrozenAssets.limited[address] = limitedFrozenAsset[address];
+        const frozenAssets = limitedFrozenAsset[address];
+        this.__restoreFrozenAssetsMap(frozenAssets);
+        __accountsFrozenAssets.limited[address] = frozenAssets;
       }
       const unlimitedFrozenAsset = memInfo_accountsFrozenAssets.unlimited;
       for (const address in unlimitedFrozenAsset) {
-        __accountsFrozenAssets.unlimited[address] = unlimitedFrozenAsset[address];
+        const frozenAssets = unlimitedFrozenAsset[address];
+        this.__restoreFrozenAssetsMap(frozenAssets);
+        __accountsFrozenAssets.unlimited[address] = frozenAssets;
       }
 
       for (const address in memInfo_deletedFrozenAssets) {
@@ -384,22 +483,22 @@ export class AccountKeypoint {
         if (__accountsFrozenAssets.limited[address]) {
           continue;
         }
-        __inactiveAccountsFrozenAssets.limited[address] = limitedFrozenAsset[address];
+        const frozenAssets = limitedFrozenAsset[address];
+        this.__restoreFrozenAssetsMap(frozenAssets);
+        __inactiveAccountsFrozenAssets.limited[address] = frozenAssets;
       }
       const unlimitedFrozenAsset = memInfo_accountsFrozenAssets.unlimited;
       for (const address in unlimitedFrozenAsset) {
         if (__accountsFrozenAssets.unlimited[address]) {
           continue;
         }
-        __inactiveAccountsFrozenAssets.unlimited[address] = unlimitedFrozenAsset[address];
+        const frozenAssets = unlimitedFrozenAsset[address];
+        this.__restoreFrozenAssetsMap(frozenAssets);
+        __inactiveAccountsFrozenAssets.unlimited[address] = frozenAssets;
       }
 
       logger.debug(`读取 ${filePath} 完成`);
     };
-    // 如果存在旧版的不活跃数据则恢复
-    for (const uselessMemInfoFilePath of uselessMemInfoFilePaths) {
-      restoreInactiveData(uselessMemInfoFilePath);
-    }
     // 如果存在新版的不活跃数据则恢复
     if (inactiveDirName) {
       const __inactivePath = this.__getCheckpointPath(inactiveDirName);

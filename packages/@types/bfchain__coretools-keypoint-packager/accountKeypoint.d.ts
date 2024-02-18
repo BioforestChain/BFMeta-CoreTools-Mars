@@ -13,17 +13,27 @@ export declare class AccountKeypoint {
     initMemoryStorage(): void;
     get getMemory(): <K extends ACCOUNT_MEMORY_STORAGE_KEYS>(key: K) => {
         memInfo_generatorMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel>;
-        memInfo_shareHolderMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel>;
+        meminfo_shareHolderMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel>;
         memInfo_accountsInfos: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
         memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
         memInfo_deletedFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
+        memInfo_giftFrozenAssetsMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel>;
+        memInfo_trustFrozenAssetsMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel>;
+        memInfo_stakeFrozenAssetsMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel>;
+        memInfo_entityFrozenAssetsMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel>;
+        memInfo_exchangeFrozenAssetsMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel>;
     }[K];
     get getInactiveMemory(): <K extends ACCOUNT_MEMORY_STORAGE_KEYS>(key: K) => {
         memInfo_generatorMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel>;
-        memInfo_shareHolderMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel>;
+        meminfo_shareHolderMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel>;
         memInfo_accountsInfos: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
         memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
         memInfo_deletedFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
+        memInfo_giftFrozenAssetsMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel>;
+        memInfo_trustFrozenAssetsMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel>;
+        memInfo_stakeFrozenAssetsMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel>;
+        memInfo_entityFrozenAssetsMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel>;
+        memInfo_exchangeFrozenAssetsMap: Map<string, BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel>;
     }[K];
     get backup(): (path: string) => void;
     get backupInactiveMemory(): (path: string) => void;
@@ -31,6 +41,8 @@ export declare class AccountKeypoint {
     setDeletedFrozenAssets(value: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel): void;
     private __getCheckpointPath;
     private __getCheckpointPaths;
+    getFrozenAssetMapKey(frozenAsset: BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel): string;
+    private __restoreFrozenAssetsMap;
     private __restoreCheckPointWithSkiper;
     private __restoreCheckPointWithoutSkiper;
     restoreCheckPoint(options: BFChainCoreTools.KeypointPackager.RestoreCheckPointOptions, skiper?: (address: string) => boolean): void;

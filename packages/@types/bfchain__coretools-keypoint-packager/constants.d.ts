@@ -6,10 +6,15 @@ export declare const enum MEMORY_FLAG {
 }
 export declare const enum ACCOUNT_MEMORY_STORAGE_KEYS {
     MEMINFO_GENERATOR_MAP = "memInfo_generatorMap",
-    MEMINFO_SHARE_HOLDER_MAP = "memInfo_shareHolderMap",
+    MEMINFO_SHARE_HOLDER_MAP = "meminfo_shareHolderMap",
     MEMINFO_ACCOUNTS_INFOS = "memInfo_accountsInfos",
     MEMINFO_ACCOUNTS_FROZEN_ASSETS = "memInfo_accountsFrozenAssets",
-    MEMINFO_DELETED_FROZEN_ASSETS = "memInfo_deletedFrozenAssets"
+    MEMINFO_DELETED_FROZEN_ASSETS = "memInfo_deletedFrozenAssets",
+    MEMINFO_GIFT_FROZEN_ASSETS_MAP = "memInfo_giftFrozenAssetsMap",
+    MEMINFO_TRUST_FROZEN_ASSETS_MAP = "memInfo_trustFrozenAssetsMap",
+    MEMINFO_STAKE_FROZEN_ASSETS_MAP = "memInfo_stakeFrozenAssetsMap",
+    MEMINFO_ENTITY_FROZEN_ASSETS_MAP = "memInfo_entityFrozenAssetsMap",
+    MEMINFO_EXCHANGE_FROZEN_ASSETS_MAP = "memInfo_exchangeFrozenAssetsMap"
 }
 export declare const enum ASSET_MEMORY_STORAGE_KEYS {
     MEMTEMP_MEM_ASSET = "memTemp_memAsset",

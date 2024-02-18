@@ -65,8 +65,11 @@ declare namespace BFChainCoreTools {
                 height: number;
                 addedHeight: number;
             }
+            interface TypeFrozenAssetModel {
+                [assetType: string]: FrozenAssetModel;
+            }
             interface TransactionFrozenAssetModel {
-                [frozenId: string]: FrozenAssetModel;
+                [frozenId: string]: TypeFrozenAssetModel;
             }
             interface AccountFrozenAssetsModel {
                 [address: string]: TransactionFrozenAssetModel;
