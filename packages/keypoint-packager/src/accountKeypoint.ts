@@ -176,46 +176,90 @@ export class AccountKeypoint {
     };
   }
 
-  getFrozenAssetMapKey(frozenAsset: BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel) {
-    return `${frozenAsset.frozenId}:${frozenAsset.assetType}`;
+  getFrozenAssetMapKey(frozenId: string, assetType: string) {
+    return `${frozenId}:${assetType}`;
   }
 
   storeFrozenAssetsMap(frozenAsset: BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel) {
     const memoryStorage = this.__memoryStorage;
+    const { frozenId, assetType } = frozenAsset;
     switch (frozenAsset.frozenReason) {
       case FROZEN_REASON.GIFT: {
         const giftFrozenAssetsMap = memoryStorage.getMemory(
           ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GIFT_FROZEN_ASSETS_MAP,
         );
-        giftFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+        giftFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenId, assetType), frozenAsset);
         break;
       }
       case FROZEN_REASON.TRUST: {
         const trustFrozenAssetsMap = memoryStorage.getMemory(
           ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_TRUST_FROZEN_ASSETS_MAP,
         );
-        trustFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+        trustFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenId, assetType), frozenAsset);
         break;
       }
       case FROZEN_REASON.STAKE: {
         const stakeFrozenAssetsMap = memoryStorage.getMemory(
           ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_STAKE_FROZEN_ASSETS_MAP,
         );
-        stakeFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+        stakeFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenId, assetType), frozenAsset);
         break;
       }
       case FROZEN_REASON.ENTITY: {
         const entityFrozenAssetsMap = memoryStorage.getMemory(
           ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ENTITY_FROZEN_ASSETS_MAP,
         );
-        entityFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+        entityFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenId, assetType), frozenAsset);
         break;
       }
       case FROZEN_REASON.EXCHANGE: {
         const exchangeFrozenAssetsMap = memoryStorage.getMemory(
           ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_EXCHANGE_FROZEN_ASSETS_MAP,
         );
-        exchangeFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+        exchangeFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenId, assetType), frozenAsset);
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
+  deleteFrozenAssetsMap(frozenId: string, frozenReason: FROZEN_REASON, assetType: string) {
+    const memoryStorage = this.__memoryStorage;
+    switch (frozenReason) {
+      case FROZEN_REASON.GIFT: {
+        const giftFrozenAssetsMap = memoryStorage.getMemory(
+          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GIFT_FROZEN_ASSETS_MAP,
+        );
+        giftFrozenAssetsMap.delete(this.getFrozenAssetMapKey(frozenId, assetType));
+        break;
+      }
+      case FROZEN_REASON.TRUST: {
+        const trustFrozenAssetsMap = memoryStorage.getMemory(
+          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_TRUST_FROZEN_ASSETS_MAP,
+        );
+        trustFrozenAssetsMap.delete(this.getFrozenAssetMapKey(frozenId, assetType));
+        break;
+      }
+      case FROZEN_REASON.STAKE: {
+        const stakeFrozenAssetsMap = memoryStorage.getMemory(
+          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_STAKE_FROZEN_ASSETS_MAP,
+        );
+        stakeFrozenAssetsMap.delete(this.getFrozenAssetMapKey(frozenId, assetType));
+        break;
+      }
+      case FROZEN_REASON.ENTITY: {
+        const entityFrozenAssetsMap = memoryStorage.getMemory(
+          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ENTITY_FROZEN_ASSETS_MAP,
+        );
+        entityFrozenAssetsMap.delete(this.getFrozenAssetMapKey(frozenId, assetType));
+        break;
+      }
+      case FROZEN_REASON.EXCHANGE: {
+        const exchangeFrozenAssetsMap = memoryStorage.getMemory(
+          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_EXCHANGE_FROZEN_ASSETS_MAP,
+        );
+        exchangeFrozenAssetsMap.delete(this.getFrozenAssetMapKey(frozenId, assetType));
         break;
       }
       default:

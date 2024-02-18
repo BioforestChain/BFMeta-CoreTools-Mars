@@ -1,5 +1,6 @@
 import { ModuleStroge } from "@bfchain/util";
 import { ACCOUNT_MEMORY_STORAGE_KEYS } from "./constants";
+import { FROZEN_REASON } from "@bfchain/core";
 export declare class AccountKeypoint {
     private __logger;
     private __checkpointRootPath;
@@ -41,8 +42,9 @@ export declare class AccountKeypoint {
     setDeletedFrozenAssets(value: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel): void;
     private __getCheckpointPath;
     private __getCheckpointPaths;
-    getFrozenAssetMapKey(frozenAsset: BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel): string;
+    getFrozenAssetMapKey(frozenId: string, assetType: string): string;
     storeFrozenAssetsMap(frozenAsset: BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel): void;
+    deleteFrozenAssetsMap(frozenId: string, frozenReason: FROZEN_REASON, assetType: string): void;
     private __restoreFrozenAssetsMap;
     private __restoreCheckPointWithSkiper;
     private __restoreCheckPointWithoutSkiper;
