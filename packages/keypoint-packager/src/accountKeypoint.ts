@@ -180,54 +180,60 @@ export class AccountKeypoint {
     return `${frozenAsset.frozenId}:${frozenAsset.assetType}`;
   }
 
+  storeFrozenAssetsMap(frozenAsset: BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel) {
+    const memoryStorage = this.__memoryStorage;
+    switch (frozenAsset.frozenReason) {
+      case FROZEN_REASON.GIFT: {
+        const giftFrozenAssetsMap = memoryStorage.getMemory(
+          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GIFT_FROZEN_ASSETS_MAP,
+        );
+        giftFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+        break;
+      }
+      case FROZEN_REASON.TRUST: {
+        const trustFrozenAssetsMap = memoryStorage.getMemory(
+          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_TRUST_FROZEN_ASSETS_MAP,
+        );
+        trustFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+        break;
+      }
+      case FROZEN_REASON.STAKE: {
+        const stakeFrozenAssetsMap = memoryStorage.getMemory(
+          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_STAKE_FROZEN_ASSETS_MAP,
+        );
+        stakeFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+        break;
+      }
+      case FROZEN_REASON.ENTITY: {
+        const entityFrozenAssetsMap = memoryStorage.getMemory(
+          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ENTITY_FROZEN_ASSETS_MAP,
+        );
+        entityFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+        break;
+      }
+      case FROZEN_REASON.EXCHANGE: {
+        const exchangeFrozenAssetsMap = memoryStorage.getMemory(
+          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_EXCHANGE_FROZEN_ASSETS_MAP,
+        );
+        exchangeFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
   private __restoreFrozenAssetsMap(
     frozenAssets: BFChainCoreTools.KeypointPackager.Accounts.TransactionFrozenAssetModel,
   ) {
-    const memoryStorage = this.__memoryStorage;
-    const giftFrozenAssetsMap = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GIFT_FROZEN_ASSETS_MAP,
-    );
-    const trustFrozenAssetsMap = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_TRUST_FROZEN_ASSETS_MAP,
-    );
-    const stakeFrozenAssetsMap = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_STAKE_FROZEN_ASSETS_MAP,
-    );
-    const entityFrozenAssetsMap = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ENTITY_FROZEN_ASSETS_MAP,
-    );
-    const exchangeFrozenAssetsMap = memoryStorage.getMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_EXCHANGE_FROZEN_ASSETS_MAP,
-    );
     for (const frozenId in frozenAssets) {
       const typeFrozenAsset = frozenAssets[frozenId];
       for (const assetType in typeFrozenAsset) {
-        const frozenAsset = typeFrozenAsset[assetType];
-        switch (frozenAsset.frozenReason) {
-          case FROZEN_REASON.GIFT: {
-            giftFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
-            break;
-          }
-          case FROZEN_REASON.TRUST: {
-            trustFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
-            break;
-          }
-          case FROZEN_REASON.STAKE: {
-            stakeFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
-            break;
-          }
-          case FROZEN_REASON.ENTITY: {
-            entityFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
-            break;
-          }
-          case FROZEN_REASON.EXCHANGE: {
-            exchangeFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenAsset), frozenAsset);
-            break;
-          }
-        }
+        this.storeFrozenAssetsMap(typeFrozenAsset[assetType]);
       }
     }
   }
+
   private __restoreCheckPointWithSkiper(
     options: BFChainCoreTools.KeypointPackager.RestoreCheckPointOptions,
     skiper: (address: string) => boolean,
