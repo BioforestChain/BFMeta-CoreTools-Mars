@@ -57,7 +57,7 @@ class MyUnstakeAsset extends TransactionBase<UnstakeAssetTransaction> {
       await this.getAccountBySecretAndSecondSecret(bfchainCore, argv.secret, argv.secondSecret);
     const txbody = this.getTransactionBody({
       version: argv.version || bfchainCore.config.version,
-      type: bfchainCore.transactionHelper.STAKE_ASSET,
+      type: bfchainCore.transactionHelper.UNSTAKE_ASSET,
       senderId: address,
       senderPublicKey: publicKey,
       senderSecondPublicKey: secondPublicKey,
