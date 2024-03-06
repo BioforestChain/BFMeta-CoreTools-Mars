@@ -1,16 +1,16 @@
 import { BNID_TYPE } from "@bfchain/core";
 
 export const testnetBaseDataDemo: BFChainCore.GenesisAssetJSON = {
-  chainName: "bfmetatest",
-  assetType: "BFMTEST",
+  chainName: "btgmeta",
+  assetType: "BTGM",
   magic: "00F0Y",
   bnid: BNID_TYPE.TESTNET,
-  maxSupply: "10000000000000000",
+  maxSupply: "420000000000000000000",
   basicRewards: "100000000",
-  beginEpochTime: new Date(new Date().setHours(0, 0, 0, 0)).getTime(),
+  beginEpochTime: new Date(new Date("2023-10-20").setHours(14, 0, 0, 0)).getTime(),
   // beginEpochTime: new Date(new Date("2022-11-1").setHours(22, 10, 0, 0)).getTime(),
-  genesisLocationName: "bfmtest.bfmetatest",
-  genesisAmount: "100000000000000",
+  genesisLocationName: "btgm.btgmeta",
+  genesisAmount: "210000000000000000000",
   minTransactionFeePerByte: {
     numerator: 3,
     denominator: 1,
@@ -38,22 +38,22 @@ export const testnetBaseDataDemo: BFChainCore.GenesisAssetJSON = {
   whetherToAllowGeneratorContinusElections: false,
   forgeInterval: 15,
   ports: {
-    port: 19000,
+    port: 19800,
   },
   nextRoundGenerators: [],
   assetChangeHash: "",
 };
 
 export const mainnetBaseDataDemo: BFChainCore.GenesisAssetJSON = {
-  chainName: "bfmeta",
-  assetType: "BFM",
+  chainName: "btgmeta",
+  assetType: "BTGM",
   magic: "UUFFM",
   bnid: BNID_TYPE.MAINNET,
-  maxSupply: "10000000000000000",
+  maxSupply: "420000000000000000000",
   basicRewards: "100000000",
-  beginEpochTime: new Date(new Date("2023-01-20").setHours(22, 10, 0, 0)).getTime(),
-  genesisLocationName: "bfm.bfmeta",
-  genesisAmount: "100000000000000",
+  beginEpochTime: new Date(new Date("2023-10-20").setHours(14, 0, 0, 0)).getTime(),
+  genesisLocationName: "btgm.btgmeta",
+  genesisAmount: "210000000000000000000",
   minTransactionFeePerByte: {
     numerator: 3,
     denominator: 1,
@@ -81,7 +81,7 @@ export const mainnetBaseDataDemo: BFChainCore.GenesisAssetJSON = {
   whetherToAllowGeneratorContinusElections: false,
   forgeInterval: 15,
   ports: {
-    port: 22000,
+    port: 28000,
   },
   nextRoundGenerators: [],
   assetChangeHash: "",
