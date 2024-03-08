@@ -136,6 +136,29 @@ declare namespace BFChainCoreTools {
           };
         };
       }
+
+      interface StakeAssetInfoModel {
+        /**质押 ID */
+        stakeId: string;
+        /**质押的权益所属网络标识符 */
+        sourceChainMagic: string;
+        /**质押的权益所属链名 */
+        sourceChainName: string;
+        /**质押的权益类型 */
+        assetType: string;
+        /**质押的权益数量 */
+        amount: bigint;
+        /**质押的权益所属账户地址 */
+        address: string;
+        /**开始解质押的区块高度 */
+        beginUnstakeHeight: number;
+      }
+      interface TransactionStakeAssetModel {
+        [stakeId: string]: StakeAssetInfoModel;
+      }
+      interface AccountStakeAssetsModel {
+        [address: string]: TransactionStakeAssetModel;
+      }
     }
 
     namespace Assets {

@@ -13,9 +13,9 @@ export const enum ACCOUNT_MEMORY_STORAGE_KEYS {
   MEMINFO_DELETED_FROZEN_ASSETS = "memInfo_deletedFrozenAssets",
   MEMINFO_GIFT_FROZEN_ASSETS_MAP = "memInfo_giftFrozenAssetsMap",
   MEMINFO_TRUST_FROZEN_ASSETS_MAP = "memInfo_trustFrozenAssetsMap",
-  MEMINFO_STAKE_FROZEN_ASSETS_MAP = "memInfo_stakeFrozenAssetsMap",
   MEMINFO_ENTITY_FROZEN_ASSETS_MAP = "memInfo_entityFrozenAssetsMap",
   MEMINFO_EXCHANGE_FROZEN_ASSETS_MAP = "memInfo_exchangeFrozenAssetsMap",
+  MEMINFO_ACCOUNTS_STAKE_ASSETS = "memInfo_accountsStakeAssets",
 }
 
 export const enum ASSET_MEMORY_STORAGE_KEYS {
