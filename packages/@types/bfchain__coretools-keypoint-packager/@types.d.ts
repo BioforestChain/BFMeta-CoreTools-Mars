@@ -89,6 +89,21 @@ declare namespace BFChainCoreTools {
                     };
                 };
             }
+            interface StakeAssetInfoModel {
+                stakeId: string;
+                sourceChainMagic: string;
+                sourceChainName: string;
+                assetType: string;
+                amount: bigint;
+                address: string;
+                beginUnstakeHeight: number;
+            }
+            interface TransactionStakeAssetModel {
+                [stakeId: string]: StakeAssetInfoModel;
+            }
+            interface AccountStakeAssetsModel {
+                [address: string]: TransactionStakeAssetModel;
+            }
         }
         namespace Assets {
             interface MemAssetsModel {

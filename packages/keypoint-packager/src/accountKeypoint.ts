@@ -61,11 +61,6 @@ export class AccountKeypoint {
       string,
       BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel
     >;
-    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_STAKE_FROZEN_ASSETS_MAP]: Map<
-      /**frozenId:assetType */
-      string,
-      BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel
-    >;
     [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ENTITY_FROZEN_ASSETS_MAP]: Map<
       /**frozenId:assetType */
       string,
@@ -76,6 +71,7 @@ export class AccountKeypoint {
       string,
       BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel
     >;
+    [ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_STAKE_ASSETS]: BFChainCoreTools.KeypointPackager.Accounts.AccountStakeAssetsModel;
   }>(this.__fileHelper);
 
   /**
@@ -104,10 +100,7 @@ export class AccountKeypoint {
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_TRUST_FROZEN_ASSETS_MAP,
       new Map(),
     );
-    memoryStorage.initMemory(
-      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_STAKE_FROZEN_ASSETS_MAP,
-      new Map(),
-    );
+
     memoryStorage.initMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ENTITY_FROZEN_ASSETS_MAP,
       new Map(),
@@ -116,6 +109,8 @@ export class AccountKeypoint {
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_EXCHANGE_FROZEN_ASSETS_MAP,
       new Map(),
     );
+
+    memoryStorage.initMemory(ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_STAKE_ASSETS, {});
 
     this.__logger.debug(`Init account memory storage`);
   }
@@ -198,13 +193,6 @@ export class AccountKeypoint {
         trustFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenId, assetType), frozenAsset);
         break;
       }
-      case FROZEN_REASON.STAKE: {
-        const stakeFrozenAssetsMap = memoryStorage.getMemory(
-          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_STAKE_FROZEN_ASSETS_MAP,
-        );
-        stakeFrozenAssetsMap.set(this.getFrozenAssetMapKey(frozenId, assetType), frozenAsset);
-        break;
-      }
       case FROZEN_REASON.ENTITY: {
         const entityFrozenAssetsMap = memoryStorage.getMemory(
           ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ENTITY_FROZEN_ASSETS_MAP,
@@ -239,13 +227,6 @@ export class AccountKeypoint {
           ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_TRUST_FROZEN_ASSETS_MAP,
         );
         trustFrozenAssetsMap.delete(this.getFrozenAssetMapKey(frozenId, assetType));
-        break;
-      }
-      case FROZEN_REASON.STAKE: {
-        const stakeFrozenAssetsMap = memoryStorage.getMemory(
-          ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_STAKE_FROZEN_ASSETS_MAP,
-        );
-        stakeFrozenAssetsMap.delete(this.getFrozenAssetMapKey(frozenId, assetType));
         break;
       }
       case FROZEN_REASON.ENTITY: {
@@ -306,6 +287,9 @@ export class AccountKeypoint {
     const __deletedFrozenAssets = memoryStorage.getMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS,
     );
+    const __accountsStakeAssets = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_STAKE_ASSETS,
+    );
 
     let numberOfAccountInfo = 0;
     const restoreActiveData = (filePath: string) => {
@@ -315,9 +299,14 @@ export class AccountKeypoint {
         memInfo_accountsInfos: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
         memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
         memInfo_deletedFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
+        memInfo_accountsStakeAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountStakeAssetsModel;
       } = (v8 as any).deserialize(buf);
-      const { memInfo_accountsInfos, memInfo_accountsFrozenAssets, memInfo_deletedFrozenAssets } =
-        __backup;
+      const {
+        memInfo_accountsInfos,
+        memInfo_accountsFrozenAssets,
+        memInfo_deletedFrozenAssets,
+        memInfo_accountsStakeAssets,
+      } = __backup;
 
       for (const address in memInfo_accountsInfos) {
         if (skiper(address)) {
@@ -352,12 +341,17 @@ export class AccountKeypoint {
         this.__restoreFrozenAssetsMap(frozenAssets);
         __accountsFrozenAssets.unlimited[address] = frozenAssets;
       }
-
       for (const address in memInfo_deletedFrozenAssets) {
         if (skiper(address)) {
           continue;
         }
         __deletedFrozenAssets[address] = memInfo_deletedFrozenAssets[address];
+      }
+      for (const address in memInfo_accountsStakeAssets) {
+        if (skiper(address)) {
+          continue;
+        }
+        __accountsStakeAssets[address] = memInfo_accountsStakeAssets[address];
       }
 
       logger.debug(`读取 ${filePath} 完成`);
@@ -457,6 +451,9 @@ export class AccountKeypoint {
     const __deletedFrozenAssets = memoryStorage.getMemory(
       ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_DELETED_FROZEN_ASSETS,
     );
+    const __accountsStakeAssets = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_STAKE_ASSETS,
+    );
     let numberOfAccountInfo = 0;
     const resotreActiveData = (filePath: string) => {
       logger.debug(`开始读取 ${filePath}`);
@@ -465,9 +462,14 @@ export class AccountKeypoint {
         memInfo_accountsInfos: BFChainCoreTools.KeypointPackager.Accounts.AccountsInfosModel;
         memInfo_accountsFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountsFrozenAssetsModel;
         memInfo_deletedFrozenAssets: BFChainCoreTools.KeypointPackager.Accounts.DeletedFrozenAssetsModel;
+        memInfo_accountsStakeAssets: BFChainCoreTools.KeypointPackager.Accounts.AccountStakeAssetsModel;
       } = (v8 as any).deserialize(buf);
-      const { memInfo_accountsInfos, memInfo_accountsFrozenAssets, memInfo_deletedFrozenAssets } =
-        __backup;
+      const {
+        memInfo_accountsInfos,
+        memInfo_accountsFrozenAssets,
+        memInfo_deletedFrozenAssets,
+        memInfo_accountsStakeAssets,
+      } = __backup;
 
       for (const address in memInfo_accountsInfos) {
         const accountInfo = memInfo_accountsInfos[address];
@@ -480,7 +482,6 @@ export class AccountKeypoint {
         __accountsInfos[address] = accountInfo;
         numberOfAccountInfo++;
       }
-
       const limitedFrozenAsset = memInfo_accountsFrozenAssets.limited;
       for (const address in limitedFrozenAsset) {
         const frozenAssets = limitedFrozenAsset[address];
@@ -493,9 +494,11 @@ export class AccountKeypoint {
         this.__restoreFrozenAssetsMap(frozenAssets);
         __accountsFrozenAssets.unlimited[address] = frozenAssets;
       }
-
       for (const address in memInfo_deletedFrozenAssets) {
         __deletedFrozenAssets[address] = memInfo_deletedFrozenAssets[address];
+      }
+      for (const address in memInfo_accountsStakeAssets) {
+        __accountsStakeAssets[address] = memInfo_accountsStakeAssets[address];
       }
 
       logger.debug(`读取 ${filePath} 完成`);
