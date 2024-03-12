@@ -97,6 +97,7 @@ declare namespace BFChainCoreTools {
                 amount: bigint;
                 address: string;
                 beginUnstakeHeight: number;
+                height: number;
             }
             interface TransactionStakeAssetModel {
                 [stakeId: string]: StakeAssetInfoModel;

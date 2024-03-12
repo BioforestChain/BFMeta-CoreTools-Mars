@@ -152,6 +152,7 @@ declare namespace BFChainCoreTools {
         address: string;
         /**开始解质押的区块高度 */
         beginUnstakeHeight: number;
+        height: number;
       }
       interface TransactionStakeAssetModel {
         [stakeId: string]: StakeAssetInfoModel;
