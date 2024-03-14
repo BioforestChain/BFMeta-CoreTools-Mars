@@ -70,7 +70,7 @@ export class GenerateGenesisBlock {
 
     const { forgeInterval, maxTPSPerBlock } = this.__baseData;
 
-    this.__baseData.maxApplyAndConfirmedBlockHeightDiff = (3600 * 24 * 1) / forgeInterval;
+    // this.__baseData.maxApplyAndConfirmedBlockHeightDiff = (3600 * 24 * 1) / forgeInterval;
   }
 
   private async genesisSecret() {
@@ -142,7 +142,7 @@ export class GenerateGenesisBlock {
     blockPerRound && (baseData.blockPerRound = blockPerRound);
     if (forgeInterval !== undefined) {
       baseData.forgeInterval = forgeInterval;
-      baseData.maxApplyAndConfirmedBlockHeightDiff = (3600 * 24 * 30) / forgeInterval;
+      // baseData.maxApplyAndConfirmedBlockHeightDiff = (3600 * 24 * 30) / forgeInterval;
     }
     if (beginEpochTime !== undefined) {
       baseData.beginEpochTime = beginEpochTime;
