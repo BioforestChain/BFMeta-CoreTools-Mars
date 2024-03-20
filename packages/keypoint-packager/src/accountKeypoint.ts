@@ -380,7 +380,14 @@ export class AccountKeypoint {
         if (__accountsInfos[address] || skiper(address)) {
           continue;
         }
-        __inactiveAccountsInfos[address] = memInfo_accountsInfos[address];
+        const accountInfo = memInfo_accountsInfos[address];
+        if (accountInfo.numberOfForgeEntities > 0) {
+          __generatorMap.set(address, accountInfo);
+        }
+        if (accountInfo.numberOfShareEntities > 0) {
+          __shareHolderMap.set(address, accountInfo);
+        }
+        __inactiveAccountsInfos[address] = accountInfo;
         numberOfAccountInfo++;
       }
 
