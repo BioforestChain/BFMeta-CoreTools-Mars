@@ -71,7 +71,7 @@ declare namespace BFChainCoreTools {
         /**账户变动区块高度 */
         height: number;
         /**账户创建高度 */
-        createHeight: number;
+        createHeight?: number;
       }
 
       interface AccountsInfosModel {
