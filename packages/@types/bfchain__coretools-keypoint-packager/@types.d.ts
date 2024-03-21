@@ -44,6 +44,7 @@ declare namespace BFChainCoreTools {
                 holdingRewards: bigint;
                 forgingRewards: bigint;
                 height: number;
+                createHeight: number;
             }
             interface AccountsInfosModel {
                 [address: string]: AccountInfoModel;
