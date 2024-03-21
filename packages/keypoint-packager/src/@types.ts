@@ -70,6 +70,8 @@ declare namespace BFChainCoreTools {
         forgingRewards: bigint;
         /**账户变动区块高度 */
         height: number;
+        /**账户创建高度 */
+        createHeight: number;
       }
 
       interface AccountsInfosModel {
