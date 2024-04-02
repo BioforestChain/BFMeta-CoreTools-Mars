@@ -41,6 +41,13 @@ export class DatabaseReader {
         }
         break;
       }
+      case transactionHelper.INCREASE_ASSET: {
+        addressSet.add(
+          (transaction as BFChainCore.Transaction<BFChainCore.IncreaseAssetAssetJSON>).asset
+            .increaseAsset.applyAddress,
+        );
+        break;
+      }
       case transactionHelper.SIGN_FOR_ASSET: {
         const { trustSenderId, trustAsset } = (
           transaction as BFChainCore.Transaction<BFChainCore.SignForAssetAssetJSON>
