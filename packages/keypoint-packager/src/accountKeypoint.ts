@@ -259,6 +259,27 @@ export class AccountKeypoint {
     }
   }
 
+  storeAccountInfo(accountInfo: BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel) {
+    const memoryStorage = this.__memoryStorage;
+    const accountsInfos = memoryStorage.getMemory(
+      ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_ACCOUNTS_INFOS,
+    );
+    const { address } = accountInfo;
+    accountsInfos[address] = accountInfo;
+    if (accountInfo.numberOfForgeEntities > 0) {
+      const generatorMap = memoryStorage.getMemory(
+        ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_GENERATOR_MAP,
+      );
+      generatorMap.set(address, accountInfo);
+    }
+    if (accountInfo.numberOfShareEntities > 0) {
+      const shareHolderMap = memoryStorage.getMemory(
+        ACCOUNT_MEMORY_STORAGE_KEYS.MEMINFO_SHARE_HOLDER_MAP,
+      );
+      shareHolderMap.set(address, accountInfo);
+    }
+  }
+
   private __restoreCheckPointWithSkiper(
     options: BFChainCoreTools.KeypointPackager.RestoreCheckPointOptions,
     skiper: (address: string) => boolean,
