@@ -46,6 +46,7 @@ export declare class AccountKeypoint {
     storeFrozenAssetsMap(frozenAsset: BFChainCoreTools.KeypointPackager.Accounts.FrozenAssetModel): void;
     deleteFrozenAssetsMap(frozenId: string, frozenReason: FROZEN_REASON, assetType: string): void;
     private __restoreFrozenAssetsMap;
+    storeAccountInfo(accountInfo: BFChainCoreTools.KeypointPackager.Accounts.AccountInfoModel): void;
     private __restoreCheckPointWithSkiper;
     private __restoreCheckPointWithoutSkiper;
     restoreCheckPoint(options: BFChainCoreTools.KeypointPackager.RestoreCheckPointOptions, skiper?: (address: string) => boolean): void;
