@@ -246,6 +246,7 @@ export class MyGenesisBlock {
           entityFactoryPossessor,
           entityFactory: factory,
           taxAssetPrealnum: "0",
+          taxAssetRecipientId: sender.address,
         },
         bfchainCore,
       );

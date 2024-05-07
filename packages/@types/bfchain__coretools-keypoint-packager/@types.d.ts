@@ -216,6 +216,7 @@ declare namespace BFChainCoreTools {
                 factoryId: string;
                 entityId: string;
                 taxAssetPrealnum: string;
+                taxAssetRecipientId: string;
                 entityFrozenAssetPrealnum: string;
                 status: BFChainCore.ASSET_STATUS;
                 maxFrozenBlockHeight: number;
