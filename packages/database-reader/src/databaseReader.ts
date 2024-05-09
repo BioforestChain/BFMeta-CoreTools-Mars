@@ -59,12 +59,29 @@ export class DatabaseReader {
         addressSet.add(trustSenderId);
         break;
       }
-      case transactionHelper.ISSUE_ENTITY:
-        addressSet.add(
-          (transaction as BFChainCore.Transaction<BFChainCore.IssueEntityAssetJSON>).asset
-            .issueEntity.entityFactoryPossessor,
-        );
+      case transactionHelper.ISSUE_ENTITY: {
+        const { issueEntity } = (
+          transaction as BFChainCore.Transaction<BFChainCore.IssueEntityAssetJSON>
+        ).asset;
+        addressSet.add(issueEntity.entityFactoryPossessor);
+        if (issueEntity.taxAssetRecipientId) {
+          addressSet.add(issueEntity.taxAssetRecipientId);
+        }
         break;
+      }
+      case transactionHelper.ISSUE_ENTITY_MULTI: {
+        const { issueEntityMulti } = (
+          transaction as BFChainCore.Transaction<BFChainCore.IssueEntityMultiAssetJSON>
+        ).asset;
+        addressSet.add(issueEntityMulti.entityFactoryPossessor);
+        const { entityStructList } = issueEntityMulti;
+        for (const entityStruct of entityStructList) {
+          if (entityStruct.taxAssetRecipientId) {
+            addressSet.add(entityStruct.taxAssetRecipientId);
+          }
+        }
+        break;
+      }
       case transactionHelper.DESTROY_ENTITY:
         const { entityFactoryApplicant, entityFactoryPossessor } = (
           transaction as BFChainCore.Transaction<BFChainCore.DestroyEntityAssetJSON>
