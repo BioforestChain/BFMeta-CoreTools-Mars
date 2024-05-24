@@ -412,7 +412,7 @@ export class MyGenesisBlock {
     statistics.bindApplyTransactionEventEmiter(eventEmitter, statisticsInfo);
     const { transactionHelper } = bfchainCore;
     const { magic, assetType } = bfchainCore.config;
-    let totalRewards = BigInt(bfchainCore.config.basicRewards);
+    let totalRewards = BigInt(await eventEmitter.blockRewardsGetter(1));
     this.__setAccountAsset(magic, genesisAccount.address, assetType, baseData.genesisAmount);
     for (let i = 0; i < txWithIndexList.length; i++) {
       const { trs } = txWithIndexList[i];
