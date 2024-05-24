@@ -399,7 +399,14 @@ export class MyGenesisBlock {
     const statisticsInfo = statistics.forceGetStatisticsInfoByBlock(taskname, statisticsInfoStr);
     const eventEmitter = new QueneEventEmitter() as BFChainCore.ApplyTransactionEventEmitter<{}>;
     eventEmitter.blockRewardsGetter = async (height: number) => {
-      return bfchainCore.config.basicRewards;
+      const { maxSupply, genesisAmount, basicRewards } = bfchainCore.config;
+      const diff = BigInt(maxSupply) - BigInt(genesisAmount);
+      const _basicRewards = BigInt(basicRewards);
+      return diff > BigInt(0)
+        ? diff >= _basicRewards
+          ? basicRewards.toString()
+          : diff.toString()
+        : "0";
     };
     eventEmitter.taskname = taskname;
     statistics.bindApplyTransactionEventEmiter(eventEmitter, statisticsInfo);
