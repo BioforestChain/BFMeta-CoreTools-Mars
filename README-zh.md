@@ -1,4 +1,5 @@
 # BFMeta-CoreTools-Mars（中文）
+英文版请参见 [README](README.md)。
 
 ## 简介
 面向 BFMeta 链的工具型 monorepo，提供创世块/授权生成、交易构建、密钥与链运维相关工具。基于 Lerna + Yarn workspaces，配合 `bdk-mono` 自动生成 CJS/ESM/@types 配置。

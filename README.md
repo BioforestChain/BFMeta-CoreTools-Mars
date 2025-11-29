@@ -1,4 +1,5 @@
 # BFMeta-CoreTools-Mars (English)
+For Chinese version please see [README-zh](README-zh.md).
 
 ## Overview
 Tooling monorepo for BFMeta: genesis block/license generation, transaction builders, key and ops utilities. Uses Lerna + Yarn workspaces; `bdk-mono` auto-generates CJS/ESM/@types configs.
